@@ -1,0 +1,11 @@
+config BLUEZ_UTILS
+	tristate
+	prompt "bluez-utils"
+	select ALSA_LIB
+	select BLUEZ_LIBS
+	select DBUS
+	help
+	  For details about this project see the homepage on
+
+		http://www.bluez.org
+
