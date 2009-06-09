@@ -58,8 +58,7 @@ ALSA_LIB_ENV 	:=  $(CROSS_ENV)
 ALSA_LIB_AUTOCONF := $(CROSS_AUTOCONF_USR) \
 	--disable-dependency-tracking \
 	--disable-python \
-	--with-debug=no \
-	--with-alsa-devdir=/dev
+	--with-debug=no
 
 ifdef PTXCONF_ALSA_LIB_STATIC
 ALSA_LIB_AUTOCONF += --enable-static --disable-shared
