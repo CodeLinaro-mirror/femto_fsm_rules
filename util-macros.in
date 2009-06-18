@@ -1,0 +1,5 @@
+config UTIL_MACROS
+	tristate
+	prompt "util-macros"
+	help
+	  FIXME

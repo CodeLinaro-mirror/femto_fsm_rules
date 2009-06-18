@@ -17,10 +17,10 @@ PACKAGES-$(PTXCONF_XORG_LIB_SM) += xorg-lib-sm
 #
 # Paths and names
 #
-XORG_LIB_SM_VERSION	:= 1.0.3
-XORG_LIB_SM		:= libSM-$(XORG_LIB_SM_VERSION)
+XORG_LIB_SM_VERSION	:= 1.1.0
+XORG_LIB_SM				:= libSM-$(XORG_LIB_SM_VERSION)
 XORG_LIB_SM_SUFFIX	:= tar.bz2
-XORG_LIB_SM_URL		:= $(PTXCONF_SETUP_XORGMIRROR)/X11R7.3/src/lib/$(XORG_LIB_SM).$(XORG_LIB_SM_SUFFIX)
+XORG_LIB_SM_URL		:= http://ftp.x.org/pub/individual/lib/$(XORG_LIB_SM).$(XORG_LIB_SM_SUFFIX)
 XORG_LIB_SM_SOURCE	:= $(SRCDIR)/$(XORG_LIB_SM).$(XORG_LIB_SM_SUFFIX)
 XORG_LIB_SM_DIR		:= $(BUILDDIR)/$(XORG_LIB_SM)
 
@@ -67,7 +67,8 @@ XORG_LIB_SM_ENV 	:= $(CROSS_ENV)
 XORG_LIB_SM_AUTOCONF := \
 	$(CROSS_AUTOCONF_USR) \
 	$(XORG_OPTIONS_TRANS) \
-	--disable-dependency-tracking
+	--disable-dependency-tracking\
+	--without-libuuid
 
 $(STATEDIR)/xorg-lib-sm.prepare: $(xorg-lib-sm_prepare_deps_default)
 	@$(call targetinfo, $@)

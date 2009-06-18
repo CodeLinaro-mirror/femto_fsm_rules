@@ -62,8 +62,8 @@ LIBPCIACCESS_ENV 	:= $(CROSS_ENV)
 #
 # autoconf
 #
-LIBPCIACCESS_AUTOCONF := $(CROSS_AUTOCONF_USR) \
-	--disable-dependency-tracking
+LIBPCIACCESS_AUTOCONF := $(CROSS_AUTOCONF_USR)\
+					--disable-dependency-tracking
 
 ifdef PTXCONF_LIBPCIACCESS_STATIC
 LIBPCIACCESS_AUTOCONF += --enable-shared=no
@@ -125,6 +125,7 @@ ifndef PTXCONF_LIBPCIACCESS_STATIC
 	@$(call install_fixup, libpciaccess,DEPENDS,)
 	@$(call install_fixup, libpciaccess,DESCRIPTION,missing)
 
+	@$(call install_copy, libpciaccess, 0, 0, 0755, $(LIBPCIACCESS_DIR)/src/scanpci, $(XORG_PREFIX)/bin/scanpci)
 	@$(call install_copy, libpciaccess, 0, 0, 0644, \
 		$(LIBPCIACCESS_DIR)/src/.libs/libpciaccess.so.0.10.2, \
 		/usr/lib/libpciaccess.so.0.10.2)
@@ -132,7 +133,7 @@ ifndef PTXCONF_LIBPCIACCESS_STATIC
 		/usr/lib/libpciaccess.so.0)
 	@$(call install_link, libpciaccess, libpciaccess.so.0.10.2, \
 		/usr/lib/libpciaccess.so)
-
+	
 	@$(call install_finish, libpciaccess)
 endif
 

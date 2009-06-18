@@ -17,12 +17,12 @@ PACKAGES-$(PTXCONF_XORG_LIB_XDAMAGE) += xorg-lib-xdamage
 #
 # Paths and names
 #
-XORG_LIB_XDAMAGE_VERSION	:= 1.0.4
-XORG_LIB_XDAMAGE		:= libXdamage-$(XORG_LIB_XDAMAGE_VERSION)
+XORG_LIB_XDAMAGE_VERSION	:= 1.1.1
+XORG_LIB_XDAMAGE				:= libXdamage-$(XORG_LIB_XDAMAGE_VERSION)
 XORG_LIB_XDAMAGE_SUFFIX		:= tar.bz2
-XORG_LIB_XDAMAGE_URL		:= $(PTXCONF_SETUP_XORGMIRROR)/X11R7.3/src/lib/$(XORG_LIB_XDAMAGE).$(XORG_LIB_XDAMAGE_SUFFIX)
+XORG_LIB_XDAMAGE_URL			:= http://ftp.x.org/pub/individual/lib/$(XORG_LIB_XDAMAGE).$(XORG_LIB_XDAMAGE_SUFFIX)
 XORG_LIB_XDAMAGE_SOURCE		:= $(SRCDIR)/$(XORG_LIB_XDAMAGE).$(XORG_LIB_XDAMAGE_SUFFIX)
-XORG_LIB_XDAMAGE_DIR		:= $(BUILDDIR)/$(XORG_LIB_XDAMAGE)
+XORG_LIB_XDAMAGE_DIR			:= $(BUILDDIR)/$(XORG_LIB_XDAMAGE)
 
 
 # ----------------------------------------------------------------------------
@@ -115,15 +115,15 @@ $(STATEDIR)/xorg-lib-xdamage.targetinstall: $(xorg-lib-xdamage_targetinstall_dep
 	@$(call install_fixup, xorg-lib-xdamage,DESCRIPTION,missing)
 
 	@$(call install_copy, xorg-lib-xdamage, 0, 0, 0644, \
-		$(XORG_LIB_XDAMAGE_DIR)/src/.libs/libXdamage.so.1.0.0, \
-		$(XORG_LIBDIR)/libXdamage.so.1.0.0)
+		$(XORG_LIB_XDAMAGE_DIR)/src/.libs/libXdamage.so.1.1.0, \
+		$(XORG_LIBDIR)/libXdamage.so.1.1.0)
 
 	@$(call install_link, xorg-lib-xdamage, \
-		libXdamage.so.1.0.0, \
+		libXdamage.so.1.1.0, \
 		$(XORG_LIBDIR)/libXdamage.so.1)
 
 	@$(call install_link, xorg-lib-xdamage, \
-		libXdamage.so.1.0.0, \
+		libXdamage.so.1.1.0, \
 		$(XORG_LIBDIR)/libXdamage.so)
 
 	@$(call install_finish, xorg-lib-xdamage)

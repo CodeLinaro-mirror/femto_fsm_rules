@@ -17,12 +17,13 @@ PACKAGES-$(PTXCONF_LIBDRM) += libdrm
 #
 # Paths and names
 #
-LIBDRM_VERSION	:= 2.3.0
-LIBDRM		:= libdrm-$(LIBDRM_VERSION)
-LIBDRM_SUFFIX	:= tar.gz
-LIBDRM_URL	:= http://dri.freedesktop.org/libdrm/$(LIBDRM).$(LIBDRM_SUFFIX)
-LIBDRM_SOURCE	:= $(SRCDIR)/$(LIBDRM).$(LIBDRM_SUFFIX)
-LIBDRM_DIR	:= $(BUILDDIR)/$(LIBDRM)
+LIBDRM_VERSION	 := 2.4.11
+LIBDRM			 := libdrm-$(LIBDRM_VERSION)
+LIBDRM_SUFFIX	 := tar.gz
+LIBDRM_FILENAME := "?p=le%2Fmesa%2Fdrm.git;a=snapshot;h=829c19a73abe83bd80627fe4e0c0829a220f30e8;sf=tgz"
+LIBDRM_URL		 := "http://git-android.quicinc.com/$(LIBDRM_FILENAME)"
+LIBDRM_SOURCE	 := $(SRCDIR)/$(LIBDRM).$(LIBDRM_SUFFIX)
+LIBDRM_DIR		 := $(BUILDDIR)/$(LIBDRM)
 
 
 # ----------------------------------------------------------------------------
@@ -34,6 +35,7 @@ libdrm_get: $(STATEDIR)/libdrm.get
 $(STATEDIR)/libdrm.get: $(libdrm_get_deps_default)
 	@$(call targetinfo, $@)
 	@$(call touch, $@)
+	$(shell mv -f "$(SRCDIR)/index.html$(call remove_quotes,$(LIBDRM_FILENAME))" $(LIBDRM_SOURCE))
 
 $(LIBDRM_SOURCE):
 	@$(call targetinfo, $@)
@@ -49,6 +51,9 @@ $(STATEDIR)/libdrm.extract: $(libdrm_extract_deps_default)
 	@$(call targetinfo, $@)
 	@$(call clean, $(LIBDRM_DIR))
 	@$(call extract, LIBDRM)
+	if [ -d $(BUILDDIR)/drm ]; then \
+		mv -f $(BUILDDIR)/drm $(BUILDDIR)/$(LIBDRM); \
+	fi
 	@$(call patchin, LIBDRM)
 	@$(call touch, $@)
 
@@ -115,11 +120,11 @@ $(STATEDIR)/libdrm.targetinstall: $(libdrm_targetinstall_deps_default)
 	@$(call install_fixup, libdrm,DESCRIPTION,missing)
 
 	@$(call install_copy, libdrm, 0, 0, 0755, \
-		$(LIBDRM_DIR)/libdrm/.libs/libdrm.so.2.3.0, \
-		/usr/lib/libdrm.so.2.3.0)
+		$(LIBDRM_DIR)/libdrm/.libs/libdrm.so.2.4.0, \
+		/usr/lib/libdrm.so.2.4.0)
 
-	@$(call install_link, libdrm, libdrm.so.2.3.0, /usr/lib/libdrm.so.2)
-	@$(call install_link, libdrm, libdrm.so.2.3.0, /usr/lib/libdrm.so)
+	@$(call install_link, libdrm, libdrm.so.2.4.0, /usr/lib/libdrm.so.2)
+	@$(call install_link, libdrm, libdrm.so.2.4.0, /usr/lib/libdrm.so)
 
 	@$(call install_finish, libdrm)
 

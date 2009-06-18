@@ -20,10 +20,10 @@ PACKAGES-$(PTXCONF_MESALIB) += mesalib
 #
 # Paths and names
 #
-MESALIB_VERSION	:= 7.0.3
+MESALIB_VERSION	:= 7.4.2
 MESALIB		:= MesaLib-$(MESALIB_VERSION)
 MESALIB_SUFFIX	:= tar.bz2
-MESALIB_URL	:= $(PTXCONF_SETUP_SFMIRROR)/mesa3d/$(MESALIB).$(MESALIB_SUFFIX)
+MESALIB_URL	:= http://nchc.dl.sourceforge.net/sourceforge/mesa3d/$(MESALIB).$(MESALIB_SUFFIX)
 MESALIB_SOURCE	:= $(SRCDIR)/$(MESALIB).$(MESALIB_SUFFIX)
 MESALIB_DIR	:= $(BUILDDIR)/Mesa-$(MESALIB_VERSION)
 
@@ -39,8 +39,20 @@ $(MESALIB_SOURCE):
 # Prepare
 # ----------------------------------------------------------------------------
 
+MESALIB_PATH  := PATH=$(CROSS_PATH)
+MESALIB_ENV   := $(CROSS_ENV)
+
+#
+# autoconf
+#
+MESALIB_AUTOCONF := $(CROSS_AUTOCONF_USR)\
+
 $(STATEDIR)/mesalib.prepare:
 	@$(call targetinfo)
+	@$(call clean, $(MESALIB_DIR)/config.cache)
+	cd $(MESALIB_DIR) && \
+	$(MESALIB_PATH) $(MESALIB_ENV)\
+	./configure $(MESALIB_AUTOCONF)
 	@$(call touch)
 
 # ----------------------------------------------------------------------------
@@ -49,6 +61,7 @@ $(STATEDIR)/mesalib.prepare:
 
 $(STATEDIR)/mesalib.compile:
 	@$(call targetinfo)
+	cd $(MESALIB_DIR) && $(MESALIB_PATH) $(MAKE) $(PARALLELMFLAGS)
 	@$(call touch)
 
 # ----------------------------------------------------------------------------
@@ -58,6 +71,7 @@ $(STATEDIR)/mesalib.compile:
 $(STATEDIR)/mesalib.install:
 	@$(call targetinfo)
 	cp -a $(MESALIB_DIR)/include/*  $(SYSROOT)/usr/include/
+	@$(call install, MESALIB)
 	@$(call touch)
 
 # ----------------------------------------------------------------------------
