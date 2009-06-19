@@ -20,8 +20,8 @@ PACKAGES-$(PTXCONF_LIBDRM) += libdrm
 LIBDRM_VERSION	 := 2.4.11
 LIBDRM			 := libdrm-$(LIBDRM_VERSION)
 LIBDRM_SUFFIX	 := tar.gz
-LIBDRM_FILENAME := "?p=le%2Fmesa%2Fdrm.git;a=snapshot;h=829c19a73abe83bd80627fe4e0c0829a220f30e8;sf=tgz"
-LIBDRM_URL		 := "http://git-android.quicinc.com/$(LIBDRM_FILENAME)"
+LIBDRM_FILENAME := "$(call remove_quotes, $(PTXCONF_LIBDRM_FILENAME))"
+LIBDRM_URL		 := "$(call remove_quotes, $(PTXCONF_LIBDRM_URL))/$(LIBDRM_FILENAME)"
 LIBDRM_SOURCE	 := $(SRCDIR)/$(LIBDRM).$(LIBDRM_SUFFIX)
 LIBDRM_DIR		 := $(BUILDDIR)/$(LIBDRM)
 
