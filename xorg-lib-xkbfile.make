@@ -18,11 +18,11 @@ PACKAGES-$(PTXCONF_XORG_LIB_XKBFILE) += xorg-lib-xkbfile
 # Paths and names
 #
 XORG_LIB_XKBFILE_VERSION	:= 1.0.5
-XORG_LIB_XKBFILE				:= libxkbfile-$(XORG_LIB_XKBFILE_VERSION)
+XORG_LIB_XKBFILE		:= libxkbfile-$(XORG_LIB_XKBFILE_VERSION)
 XORG_LIB_XKBFILE_SUFFIX		:= tar.bz2
-XORG_LIB_XKBFILE_URL			:= http://ftp.x.org/pub/individual/lib/$(XORG_LIB_XKBFILE).$(XORG_LIB_XKBFILE_SUFFIX)
+XORG_LIB_XKBFILE_URL		:= http://ftp.x.org/pub/individual/lib/$(XORG_LIB_XKBFILE).$(XORG_LIB_XKBFILE_SUFFIX)
 XORG_LIB_XKBFILE_SOURCE		:= $(SRCDIR)/$(XORG_LIB_XKBFILE).$(XORG_LIB_XKBFILE_SUFFIX)
-XORG_LIB_XKBFILE_DIR			:= $(BUILDDIR)/$(XORG_LIB_XKBFILE)
+XORG_LIB_XKBFILE_DIR		:= $(BUILDDIR)/$(XORG_LIB_XKBFILE)
 
 
 # ----------------------------------------------------------------------------

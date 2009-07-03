@@ -18,11 +18,11 @@ PACKAGES-$(PTXCONF_XORG_LIB_XDAMAGE) += xorg-lib-xdamage
 # Paths and names
 #
 XORG_LIB_XDAMAGE_VERSION	:= 1.1.1
-XORG_LIB_XDAMAGE				:= libXdamage-$(XORG_LIB_XDAMAGE_VERSION)
+XORG_LIB_XDAMAGE		:= libXdamage-$(XORG_LIB_XDAMAGE_VERSION)
 XORG_LIB_XDAMAGE_SUFFIX		:= tar.bz2
-XORG_LIB_XDAMAGE_URL			:= http://ftp.x.org/pub/individual/lib/$(XORG_LIB_XDAMAGE).$(XORG_LIB_XDAMAGE_SUFFIX)
+XORG_LIB_XDAMAGE_URL		:= http://ftp.x.org/pub/individual/lib/$(XORG_LIB_XDAMAGE).$(XORG_LIB_XDAMAGE_SUFFIX)
 XORG_LIB_XDAMAGE_SOURCE		:= $(SRCDIR)/$(XORG_LIB_XDAMAGE).$(XORG_LIB_XDAMAGE_SUFFIX)
-XORG_LIB_XDAMAGE_DIR			:= $(BUILDDIR)/$(XORG_LIB_XDAMAGE)
+XORG_LIB_XDAMAGE_DIR		:= $(BUILDDIR)/$(XORG_LIB_XDAMAGE)
 
 
 # ----------------------------------------------------------------------------

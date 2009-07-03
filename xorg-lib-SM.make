@@ -18,7 +18,7 @@ PACKAGES-$(PTXCONF_XORG_LIB_SM) += xorg-lib-sm
 # Paths and names
 #
 XORG_LIB_SM_VERSION	:= 1.1.0
-XORG_LIB_SM				:= libSM-$(XORG_LIB_SM_VERSION)
+XORG_LIB_SM		:= libSM-$(XORG_LIB_SM_VERSION)
 XORG_LIB_SM_SUFFIX	:= tar.bz2
 XORG_LIB_SM_URL		:= http://ftp.x.org/pub/individual/lib/$(XORG_LIB_SM).$(XORG_LIB_SM_SUFFIX)
 XORG_LIB_SM_SOURCE	:= $(SRCDIR)/$(XORG_LIB_SM).$(XORG_LIB_SM_SUFFIX)

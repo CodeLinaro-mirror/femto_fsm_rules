@@ -18,7 +18,7 @@ PACKAGES-$(PTXCONF_XORG_SERVER) += xorg-server
 # Paths and names
 #
 XORG_SERVER_VERSION	:= 1.6.0
-XORG_SERVER				:= xorg-server-$(XORG_SERVER_VERSION)
+XORG_SERVER		:= xorg-server-$(XORG_SERVER_VERSION)
 XORG_SERVER_SUFFIX	:= tar.bz2
 XORG_SERVER_URL		:= http://ftp.x.org/pub/individual/xserver/$(XORG_SERVER).$(XORG_SERVER_SUFFIX)
 XORG_SERVER_SOURCE	:= $(SRCDIR)/$(XORG_SERVER).$(XORG_SERVER_SUFFIX)
@@ -60,6 +60,7 @@ xorg-server_prepare: $(STATEDIR)/xorg-server.prepare
 XORG_SERVER_PATH	:=  PATH=$(CROSS_PATH)
 XORG_SERVER_ENV 	:=  $(CROSS_ENV) \
 	ac_cv_sys_linker_h=yes 
+XORG_SERVER_CFLAGS   := CFLAGS='-march=armv7a'
 #	ac_cv_file__usr_share_sgml_X11_defs_ent=no
 
 # FIXME: not all processors upports MTRR. Geode GX1 not for example. But it
@@ -399,7 +400,7 @@ $(STATEDIR)/xorg-server.prepare: $(xorg-server_prepare_deps_default)
 	@$(call targetinfo, $@)
 	@$(call clean, $(XORG_SERVER_DIR)/config.cache)
 	cd $(XORG_SERVER_DIR) && \
-		$(XORG_SERVER_PATH) $(XORG_SERVER_ENV) \
+		$(XORG_SERVER_PATH) $(XORG_SERVER_ENV) $(XORG_SERVER_CFLAGS) \
 		./configure $(XORG_SERVER_AUTOCONF)
 	@$(call touch, $@)
 

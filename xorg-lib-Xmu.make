@@ -18,11 +18,11 @@ PACKAGES-$(PTXCONF_XORG_LIB_XMU) += xorg-lib-xmu
 # Paths and names
 #
 XORG_LIB_XMU_VERSION	:= 1.0.4
-XORG_LIB_XMU			:= libXmu-$(XORG_LIB_XMU_VERSION)
+XORG_LIB_XMU		:= libXmu-$(XORG_LIB_XMU_VERSION)
 XORG_LIB_XMU_SUFFIX	:= tar.bz2
-XORG_LIB_XMU_URL		:= http://ftp.x.org/pub/individual/lib/$(XORG_LIB_XMU).$(XORG_LIB_XMU_SUFFIX)
+XORG_LIB_XMU_URL	:= http://ftp.x.org/pub/individual/lib/$(XORG_LIB_XMU).$(XORG_LIB_XMU_SUFFIX)
 XORG_LIB_XMU_SOURCE	:= $(SRCDIR)/$(XORG_LIB_XMU).$(XORG_LIB_XMU_SUFFIX)
-XORG_LIB_XMU_DIR		:= $(BUILDDIR)/$(XORG_LIB_XMU)
+XORG_LIB_XMU_DIR	:= $(BUILDDIR)/$(XORG_LIB_XMU)
 
 
 # ----------------------------------------------------------------------------

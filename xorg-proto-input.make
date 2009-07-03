@@ -18,11 +18,11 @@ PACKAGES-$(PTXCONF_XORG_PROTO_INPUT) += xorg-proto-input
 # Paths and names
 #
 XORG_PROTO_INPUT_VERSION	:= 1.5.0
-XORG_PROTO_INPUT				:= inputproto-$(XORG_PROTO_INPUT_VERSION)
+XORG_PROTO_INPUT		:= inputproto-$(XORG_PROTO_INPUT_VERSION)
 XORG_PROTO_INPUT_SUFFIX		:= tar.bz2
-XORG_PROTO_INPUT_URL			:= http://ftp.x.org/pub/individual/proto/$(XORG_PROTO_INPUT).$(XORG_PROTO_INPUT_SUFFIX)
+XORG_PROTO_INPUT_URL		:= http://ftp.x.org/pub/individual/proto/$(XORG_PROTO_INPUT).$(XORG_PROTO_INPUT_SUFFIX)
 XORG_PROTO_INPUT_SOURCE		:= $(SRCDIR)/$(XORG_PROTO_INPUT).$(XORG_PROTO_INPUT_SUFFIX)
-XORG_PROTO_INPUT_DIR			:= $(BUILDDIR)/$(XORG_PROTO_INPUT)
+XORG_PROTO_INPUT_DIR		:= $(BUILDDIR)/$(XORG_PROTO_INPUT)
 
 
 # ----------------------------------------------------------------------------

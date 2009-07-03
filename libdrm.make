@@ -18,13 +18,12 @@ PACKAGES-$(PTXCONF_LIBDRM) += libdrm
 # Paths and names
 #
 LIBDRM_VERSION	 := 2.4.11
-LIBDRM			 := libdrm-$(LIBDRM_VERSION)
+LIBDRM		 := libdrm-$(LIBDRM_VERSION)
 LIBDRM_SUFFIX	 := tar.gz
-LIBDRM_FILENAME := "$(call remove_quotes, $(PTXCONF_LIBDRM_FILENAME))"
-LIBDRM_URL		 := "$(call remove_quotes, $(PTXCONF_LIBDRM_URL))/$(LIBDRM_FILENAME)"
+LIBDRM_FILENAME  := "$(call remove_quotes, $(PTXCONF_LIBDRM_FILENAME))"
+LIBDRM_URL	 := "$(call remove_quotes, $(PTXCONF_LIBDRM_URL))/$(LIBDRM_FILENAME)"
 LIBDRM_SOURCE	 := $(SRCDIR)/$(LIBDRM).$(LIBDRM_SUFFIX)
-LIBDRM_DIR		 := $(BUILDDIR)/$(LIBDRM)
-
+LIBDRM_DIR	 := $(BUILDDIR)/$(LIBDRM)
 
 # ----------------------------------------------------------------------------
 # Get
@@ -65,6 +64,7 @@ libdrm_prepare: $(STATEDIR)/libdrm.prepare
 
 LIBDRM_PATH	:=  PATH=$(CROSS_PATH)
 LIBDRM_ENV 	:=  $(CROSS_ENV)
+LIBDRM_CFLAGS    := CFLAGS='-march=armv7a'
 
 #
 # autoconf
@@ -75,7 +75,7 @@ $(STATEDIR)/libdrm.prepare: $(libdrm_prepare_deps_default)
 	@$(call targetinfo, $@)
 	@$(call clean, $(LIBDRM_DIR)/config.cache)
 	cd $(LIBDRM_DIR) && \
-		$(LIBDRM_PATH) $(LIBDRM_ENV) \
+		$(LIBDRM_PATH) $(LIBDRM_ENV) $(LIBDRM_CFLAGS)  \
 		./configure $(LIBDRM_AUTOCONF)
 	@$(call touch, $@)
 

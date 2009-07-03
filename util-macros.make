@@ -10,7 +10,7 @@ PACKAGES-$(PTXCONF_UTIL_MACROS) += util-macros
 # Paths and names
 #
 UTIL_MACROS_VERSION	:= 1.2.1
-UTIL_MACROS				:= util-macros-$(UTIL_MACROS_VERSION)
+UTIL_MACROS		:= util-macros-$(UTIL_MACROS_VERSION)
 UTIL_MACROS_SUFFIX	:= tar.gz
 UTIL_MACROS_URL		:= http://ftp.x.org/pub/individual/util/$(UTIL_MACROS).$(UTIL_MACROS_SUFFIX)
 UTIL_MACROS_SOURCE	:= $(SRCDIR)/$(UTIL_MACROS).$(UTIL_MACROS_SUFFIX)

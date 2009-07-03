@@ -18,11 +18,11 @@ PACKAGES-$(PTXCONF_XORG_LIB_XTRANS) += xorg-lib-xtrans
 # Paths and names
 #
 XORG_LIB_XTRANS_VERSION	:= 1.2.3
-XORG_LIB_XTRANS			:= xtrans-$(XORG_LIB_XTRANS_VERSION)
+XORG_LIB_XTRANS		:= xtrans-$(XORG_LIB_XTRANS_VERSION)
 XORG_LIB_XTRANS_SUFFIX	:= tar.bz2
-XORG_LIB_XTRANS_URL		:= http://ftp.x.org/pub/individual/lib/$(XORG_LIB_XTRANS).$(XORG_LIB_XTRANS_SUFFIX)
+XORG_LIB_XTRANS_URL	:= http://ftp.x.org/pub/individual/lib/$(XORG_LIB_XTRANS).$(XORG_LIB_XTRANS_SUFFIX)
 XORG_LIB_XTRANS_SOURCE	:= $(SRCDIR)/$(XORG_LIB_XTRANS).$(XORG_LIB_XTRANS_SUFFIX)
-XORG_LIB_XTRANS_DIR		:= $(BUILDDIR)/$(XORG_LIB_XTRANS)
+XORG_LIB_XTRANS_DIR	:= $(BUILDDIR)/$(XORG_LIB_XTRANS)
 
 
 # ----------------------------------------------------------------------------

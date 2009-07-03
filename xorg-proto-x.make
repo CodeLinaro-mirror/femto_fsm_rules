@@ -18,11 +18,11 @@ PACKAGES-$(PTXCONF_XORG_PROTO_X) += xorg-proto-x
 # Paths and names
 #
 XORG_PROTO_X_VERSION 	:= 7.0.13
-XORG_PROTO_X				:= xproto-$(XORG_PROTO_X_VERSION)
-XORG_PROTO_X_SUFFIX		:= tar.bz2
-XORG_PROTO_X_URL			:= http://ftp.x.org/pub/individual/proto/$(XORG_PROTO_X).$(XORG_PROTO_X_SUFFIX)
-XORG_PROTO_X_SOURCE		:= $(SRCDIR)/$(XORG_PROTO_X).$(XORG_PROTO_X_SUFFIX)
-XORG_PROTO_X_DIR			:= $(BUILDDIR)/$(XORG_PROTO_X)
+XORG_PROTO_X		:= xproto-$(XORG_PROTO_X_VERSION)
+XORG_PROTO_X_SUFFIX	:= tar.bz2
+XORG_PROTO_X_URL	:= http://ftp.x.org/pub/individual/proto/$(XORG_PROTO_X).$(XORG_PROTO_X_SUFFIX)
+XORG_PROTO_X_SOURCE	:= $(SRCDIR)/$(XORG_PROTO_X).$(XORG_PROTO_X_SUFFIX)
+XORG_PROTO_X_DIR	:= $(BUILDDIR)/$(XORG_PROTO_X)
 
 
 # ----------------------------------------------------------------------------

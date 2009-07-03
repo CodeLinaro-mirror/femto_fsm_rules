@@ -18,11 +18,11 @@ PACKAGES-$(PTXCONF_XORG_PROTO_RANDR) += xorg-proto-randr
 # Paths and names
 #
 XORG_PROTO_RANDR_VERSION	:= 1.2.99.3
-XORG_PROTO_RANDR				:= randrproto-$(XORG_PROTO_RANDR_VERSION)
+XORG_PROTO_RANDR		:= randrproto-$(XORG_PROTO_RANDR_VERSION)
 XORG_PROTO_RANDR_SUFFIX		:= tar.bz2
-XORG_PROTO_RANDR_URL			:= http://ftp.x.org/pub/individual/proto/$(XORG_PROTO_RANDR).$(XORG_PROTO_RANDR_SUFFIX)
+XORG_PROTO_RANDR_URL		:= http://ftp.x.org/pub/individual/proto/$(XORG_PROTO_RANDR).$(XORG_PROTO_RANDR_SUFFIX)
 XORG_PROTO_RANDR_SOURCE		:= $(SRCDIR)/$(XORG_PROTO_RANDR).$(XORG_PROTO_RANDR_SUFFIX)
-XORG_PROTO_RANDR_DIR			:= $(BUILDDIR)/$(XORG_PROTO_RANDR)
+XORG_PROTO_RANDR_DIR		:= $(BUILDDIR)/$(XORG_PROTO_RANDR)
 
 
 # ----------------------------------------------------------------------------
