@@ -20,9 +20,15 @@ PACKAGES-$(PTXCONF_LIBDRM) += libdrm
 LIBDRM_VERSION	 := 2.4.11
 LIBDRM		 := libdrm-$(LIBDRM_VERSION)
 LIBDRM_SUFFIX	 := tar.gz
+LIBDRM_SRC_PATH  := $(call remove_quotes, $(PTXCONF_LIBDRM_SRC_PATH))
+ifneq "$(LIBDRM_SRC_PATH)" ""
+LIBDRM_URL       := file://$(LIBDRM_SRC_PATH)
+else
+# use downloaded drm
 LIBDRM_FILENAME  := "$(call remove_quotes, $(PTXCONF_LIBDRM_FILENAME))"
 LIBDRM_URL	 := "$(call remove_quotes, $(PTXCONF_LIBDRM_URL))/$(LIBDRM_FILENAME)"
 LIBDRM_SOURCE	 := $(SRCDIR)/$(LIBDRM).$(LIBDRM_SUFFIX)
+endif
 LIBDRM_DIR	 := $(BUILDDIR)/$(LIBDRM)
 
 # ----------------------------------------------------------------------------
@@ -34,11 +40,15 @@ libdrm_get: $(STATEDIR)/libdrm.get
 $(STATEDIR)/libdrm.get: $(libdrm_get_deps_default)
 	@$(call targetinfo, $@)
 	@$(call touch, $@)
+ifeq "$(LIBDRM_SRC_PATH)" ""
 	$(shell mv -f "$(SRCDIR)/index.html$(call remove_quotes,$(LIBDRM_FILENAME))" $(LIBDRM_SOURCE))
+endif
 
 $(LIBDRM_SOURCE):
 	@$(call targetinfo, $@)
+ifeq "$(LIBDRM_SRC_PATH)" ""
 	@$(call get, LIBDRM)
+endif
 
 # ----------------------------------------------------------------------------
 # Extract
@@ -49,11 +59,22 @@ libdrm_extract: $(STATEDIR)/libdrm.extract
 $(STATEDIR)/libdrm.extract: $(libdrm_extract_deps_default)
 	@$(call targetinfo, $@)
 	@$(call clean, $(LIBDRM_DIR))
+ifneq "$(LIBDRM_SRC_PATH)" ""
+# if a local path is provided, ptxdist doesn't create
+# this directory (follow $$DEST in Rules.make extract routine) 
+# before trying to create a symlink to the local LIBDRM
+# so we have to do it
+	@[ -d $(BUILDDIR) ] || mkdir -p $(BUILDDIR)
+endif
 	@$(call extract, LIBDRM)
+ifeq "$(LIBDRM_SRC_PATH)" ""
 	if [ -d $(BUILDDIR)/drm ]; then \
 		mv -f $(BUILDDIR)/drm $(BUILDDIR)/$(LIBDRM); \
 	fi
 	@$(call patchin, LIBDRM)
+else 
+	@echo "using local drm: $(LIBDRM_SRC_PATH)"
+endif
 	@$(call touch, $@)
 
 # ----------------------------------------------------------------------------
