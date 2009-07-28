@@ -1,0 +1,7 @@
+config ADB
+	bool
+	default y
+    	prompt "Android Debug Bridge"
+    	help
+      	Provides connectivity over USB for running a shell, transferring files, etc.
+
