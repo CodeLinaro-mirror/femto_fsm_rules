@@ -18,28 +18,19 @@ PACKAGES-$(PTXCONF_MTD_UTILS) += mtd-utils
 # Paths and names
 #
 MTD_UTILS_VERSION	:= 20080508
-MTD_UTILS		   := mtd-utils
+MTD_UTILS		:= mtd-utils
 MTD_UTILS_SUFFIX	:= orig.tar.gz
-MTD_UTILS_FILENAME := "$(call remove_quotes, $(PTXCONF_MTD_UTILS_FILENAME))"
+MTD_UTILS_SRC_PATH      := $(call remove_quotes, $(PTXCONF_MTD_UTILS_SRC_PATH))
+ifneq "$(MTD_UTILS_SRC_PATH)" ""
+MTD_UTILS_URL           := file://$(MTD_UTILS_SRC_PATH)
+else
+# use downloaded mtd-utils
+MTD_UTILS_FILENAME      := "$(call remove_quotes, $(PTXCONF_MTD_UTILS_FILENAME))"
 MTD_UTILS_URL 		:= "$(call remove_quotes, $(PTXCONF_MTD_UTILS_URL))/$(MTD_UTILS_FILENAME)"
 MTD_UTILS_SOURCE	:= $(SRCDIR)/$(MTD_UTILS).$(MTD_UTILS_SUFFIX)
+endif
 MTD_UTILS_DIR		:= $(BUILDDIR)/$(MTD_UTILS)
 
-# XXX this is just wrong
-# $2 defaults to the src directory... do not set
-fix_broken_mtd_get = \
-    URL="$($(strip $(1))_URL)";     \
-    SRC="$(strip $(2))";            \
-    SRC=$${SRC:-$(SRCDIR)};         \
-    [ -d $$SRC ] || mkdir -p $$SRC; \
-        $(WGET) -O $(MTD_UTILS_SOURCE) -P $$SRC $$URL;     \
-        [ $$? -eq 0 ] || {          \
-            echo;                   \
-            echo "Could not get packet via http!";  \
-            echo "URL: $$URL";      \
-            echo;                   \
-            exit -1;                \
-            };
 # ----------------------------------------------------------------------------
 # Get
 # ----------------------------------------------------------------------------
@@ -49,12 +40,16 @@ mtd-utils_get: $(STATEDIR)/mtd-utils.get
 $(STATEDIR)/mtd-utils.get: $(mtd-utils_get_deps_default)
 	@$(call targetinfo, $@)
 	@$(call touch, $@)
+ifeq "$(MTD_UTILS_SRC_PATH)" ""
 # ptxdist expects mtd-utils-20080508.orig.tar.gz
 	$(shell mv -f "$(SRCDIR)/index.html$(call remove_quotes,$(MTD_UTILS_FILENAME))" $(MTD_UTILS_SOURCE))
+endif
 
 $(MTD_UTILS_SOURCE):
 	@$(call targetinfo, $@)
+ifeq "$(MTD_UTILS_SRC_PATH)" ""
 	@$(call get, MTD_UTILS)
+endif
 
 # ----------------------------------------------------------------------------
 # Extract
@@ -65,8 +60,22 @@ mtd-utils_extract: $(STATEDIR)/mtd-utils.extract
 $(STATEDIR)/mtd-utils.extract: $(mtd-utils_extract_deps_default)
 	@$(call targetinfo, $@)
 	@$(call clean, $(MTD_UTILS_DIR))
+ifneq "$(MTD_UTILS_SRC_PATH)" ""
+# if a local path is provided, ptxdist doesn't create
+# this directory (follow $$DEST in Rules.make extract routine) 
+# before trying to create a symlink to the local MTD_UTILS
+# so we have to do it
+	@[ -d $(BUILDDIR) ] || mkdir -p $(BUILDDIR)
+endif
 	@$(call extract, MTD_UTILS)
+ifeq "$(MTD_UTILS_SRC_PATH)" ""
+	if [ -d $(BUILDDIR)/mtd-utils ]; then \
+		mv -f $(BUILDDIR)/mtd-utils $(BUILDDIR)/$(MTD_UTILS); \
+	fi
 	@$(call patchin, MTD_UTILS)
+else 
+	@echo "using local mtd utils: $(MTD_UTILS_SRC_PATH)"
+endif
 	@$(call touch, $@)
 
 # ----------------------------------------------------------------------------
