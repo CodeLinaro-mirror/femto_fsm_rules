@@ -31,6 +31,23 @@ MTD_UTILS_SOURCE	:= $(SRCDIR)/$(MTD_UTILS).$(MTD_UTILS_SUFFIX)
 endif
 MTD_UTILS_DIR		:= $(BUILDDIR)/$(MTD_UTILS)
 
+ifeq "$(MTD_UTILS_SRC_PATH)" ""
+# XXX this is just wrong
+# $2 defaults to the src directory... do not set
+fix_broken_mtd_get = \
+    URL="$($(strip $(1))_URL)";     \
+    SRC="$(strip $(2))";            \
+    SRC=$${SRC:-$(SRCDIR)};         \
+    [ -d $$SRC ] || mkdir -p $$SRC; \
+        $(WGET) -O $(MTD_UTILS_SOURCE) -P $$SRC $$URL;     \
+        [ $$? -eq 0 ] || {          \
+            echo;                   \
+            echo "Could not get packet via http!";  \
+            echo "URL: $$URL";      \
+            echo;                   \
+            exit -1;                \
+            };
+endif
 # ----------------------------------------------------------------------------
 # Get
 # ----------------------------------------------------------------------------
@@ -69,9 +86,6 @@ ifneq "$(MTD_UTILS_SRC_PATH)" ""
 endif
 	@$(call extract, MTD_UTILS)
 ifeq "$(MTD_UTILS_SRC_PATH)" ""
-	if [ -d $(BUILDDIR)/mtd-utils ]; then \
-		mv -f $(BUILDDIR)/mtd-utils $(BUILDDIR)/$(MTD_UTILS); \
-	fi
 	@$(call patchin, MTD_UTILS)
 else 
 	@echo "using local mtd utils: $(MTD_UTILS_SRC_PATH)"
