@@ -10,13 +10,21 @@ PACKAGES-$(PTXCONF_ADB) += adb
 #
 # Paths and names
 #
-ADB_VERSION	:= 1.0.0
-ADB		:= adb-$(ADB_VERSION)
-ADB_FILENAME	:= "$(call remove_quotes, $(PTXCONF_ADB_FILENAME))"
-ADB_URL 	:= "$(call remove_quotes, $(PTXCONF_ADB_URL))/$(ADB_FILENAME)"
-ADB_SUFFIX	:= tar.gz
-ADB_SOURCE	:= $(SRCDIR)/$(ADB).$(ADB_SUFFIX)
-ADB_DIR 	:= $(BUILDDIR)/$(ADB)
+ADB_VERSION	 := 1.0.0
+ADB		 := adb-$(ADB_VERSION)
+ADB_SUFFIX	 := tar.gz
+ADB_DIR	         := $(BUILDDIR)/$(ADB)
+ADB_SRC_PATH     := $(call remove_quotes, $(PTXCONF_ADB_SRC_PATH))
+ifneq "$(ADB_SRC_PATH)" ""
+ADB_URL          := file://$(ADB_SRC_PATH)
+ADB_SRCDIR       := $(PTXDIST_WORKSPACE)/../opensource/system/core
+else
+# use downloaded adb
+ADB_FILENAME     := "$(call remove_quotes, $(PTXCONF_ADB_FILENAME))"
+ADB_URL	         := "$(call remove_quotes, $(PTXCONF_ADB_URL))/$(ADB_FILENAME)"
+ADB_SOURCE	 := $(SRCDIR)/$(ADB).$(ADB_SUFFIX)
+ADB_SRCDIR       := $(ADB_DIR)
+endif
 
 # ----------------------------------------------------------------------------
 # Get
@@ -26,11 +34,15 @@ adb_get: $(STATEDIR)/adb.get
 $(STATEDIR)/adb.get: $(adb_get_deps_default)
 	@$(call targetinfo, $@)
 	@$(call touch, $@)
+ifeq "$(ADB_SRC_PATH)" ""
 	$(shell mv -f "$(SRCDIR)/index.html$(call remove_quotes,$(ADB_FILENAME))" $(ADB_SOURCE))
+endif
 
 $(ADB_SOURCE):
-	@$(call targetinfo)
+	@$(call targetinfo, $@)
+ifeq "$(ADB_SRC_PATH)" ""
 	@$(call get, ADB)
+endif
 
 # ----------------------------------------------------------------------------
 # Extract
@@ -42,10 +54,15 @@ $(STATEDIR)/adb.extract: $(adb_extract_deps_default)
 	@$(call targetinfo, $@)
 	@$(call clean, $(ADB_DIR))
 	@$(call extract, ADB)
+ifeq "$(ADB_SRC_PATH)" ""
+# git.source.android.com untars adb to msm7k
+	@echo "using adb $(PTXCONF_ADB_COMMIT_ID)"
 	if [ -d $(BUILDDIR)/core ]; then \
 		mv -f $(BUILDDIR)/core $(BUILDDIR)/$(ADB); \
 	fi
-	@$(call patchin, ADB)
+else 
+	@echo "using local adb: $(ADB_SRC_PATH)"
+endif
 	@$(call touch, $@)
 
 
@@ -77,9 +94,9 @@ $(STATEDIR)/adb.prepare:
 
 $(STATEDIR)/adb.compile:
 	@$(call targetinfo)
-	$(ADB_ENV) $(ADB_PATH) $(MAKE) $(ADB_MAKEVARS) -f $(ADB_DIR)/libcutils/libcutils.mk
-	$(ADB_ENV) $(ADB_PATH) $(MAKE) $(ADB_MAKEVARS) -f $(ADB_DIR)/adb/adb.mk
-	cd $(ADB_DIR)/toolbox && $(ADB_ENV) $(ADB_PATH) $(MAKE) $(ADB_MAKEVARS) -f $(ADB_DIR)/toolbox/toolbox.mk
+	$(ADB_ENV) $(ADB_PATH) $(MAKE) $(ADB_MAKEVARS) -f $(ADB_SRCDIR)/libcutils/libcutils.mk
+	$(ADB_ENV) $(ADB_PATH) $(MAKE) $(ADB_MAKEVARS) -f $(ADB_SRCDIR)/adb/adb.mk
+	$(ADB_ENV) $(ADB_PATH) $(MAKE) $(ADB_MAKEVARS) -f $(ADB_SRCDIR)/toolbox/toolbox.mk
 	@$(call touch)
 
 # ----------------------------------------------------------------------------
