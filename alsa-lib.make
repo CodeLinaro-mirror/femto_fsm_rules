@@ -20,7 +20,7 @@ PACKAGES-$(PTXCONF_ALSA_LIB) += alsa-lib
 ALSA_LIB_SUFFIX		:= tar.bz2
 
 ifdef PTXCONF_ALSA_LIB_FULL
-ALSA_LIB_VERSION	:= 1.0.19
+ALSA_LIB_VERSION	:= 1.0.17
 ALSA_LIB		:= alsa-lib-$(ALSA_LIB_VERSION)
 #ALSA_LIB_URL		:= ftp://ftp.alsa-project.org/pub/lib/$(ALSA_LIB).$(ALSA_LIB_SUFFIX)
 ALSA_LIB_URL		:= ftp://ftp.task.gda.pl/pub/linux/misc/alsa/lib/$(ALSA_LIB).$(ALSA_LIB_SUFFIX)
