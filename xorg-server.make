@@ -17,7 +17,7 @@ PACKAGES-$(PTXCONF_XORG_SERVER) += xorg-server
 #
 # Paths and names
 #
-XORG_SERVER_VERSION	:= 1.6.0
+XORG_SERVER_VERSION	:= 1.6.2
 XORG_SERVER		:= xorg-server-$(XORG_SERVER_VERSION)
 XORG_SERVER_SUFFIX	:= tar.bz2
 XORG_SERVER_URL		:= http://ftp.x.org/pub/individual/xserver/$(XORG_SERVER).$(XORG_SERVER_SUFFIX)

@@ -9,7 +9,7 @@ PACKAGES-$(PTXCONF_DRI2PROTO) += dri2proto
 #
 # Paths and names
 #
-DRI2PROTO_VERSION	:= 1.99.3
+DRI2PROTO_VERSION	:= 2.1
 DRI2PROTO		:= dri2proto-$(DRI2PROTO_VERSION)
 DRI2PROTO_SUFFIX	:= tar.gz
 DRI2PROTO_URL		:= http://ftp.x.org/pub/individual/proto/$(DRI2PROTO).$(DRI2PROTO_SUFFIX)
