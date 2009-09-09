@@ -85,7 +85,7 @@ libdrm_prepare: $(STATEDIR)/libdrm.prepare
 
 LIBDRM_PATH	:=  PATH=$(CROSS_PATH)
 LIBDRM_ENV 	:=  $(CROSS_ENV)
-LIBDRM_CFLAGS    := CFLAGS='-march=armv7a'
+LIBDRM_CFLAGS    := CFLAGS='-march=armv7-a'
 
 #
 # autoconf

@@ -60,7 +60,7 @@ xorg-server_prepare: $(STATEDIR)/xorg-server.prepare
 XORG_SERVER_PATH	:=  PATH=$(CROSS_PATH)
 XORG_SERVER_ENV 	:=  $(CROSS_ENV) \
 	ac_cv_sys_linker_h=yes 
-XORG_SERVER_CFLAGS   := CFLAGS='-march=armv7a'
+XORG_SERVER_CFLAGS   := CFLAGS='-march=armv7-a'
 #	ac_cv_file__usr_share_sgml_X11_defs_ent=no
 
 # FIXME: not all processors upports MTRR. Geode GX1 not for example. But it
