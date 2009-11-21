@@ -21,8 +21,7 @@ ALSA_UTILS_VERSION	:= 1.0.17
 ALSA_UTILS		:= alsa-utils-$(ALSA_UTILS_VERSION)
 ALSA_UTILS_SUFFIX	:= tar.bz2
 #ALSA_UTILS_URL		:= ftp://ftp.alsa-project.org/pub/utils/$(ALSA_UTILS).$(ALSA_UTILS_SUFFIX)
-#ALSA_UTILS_URL		:= ftp://ftp.task.gda.pl/pub/linux/misc/alsa/utils/$(ALSA_UTILS).$(ALSA_UTILS_SUFFIX)
-ALSA_UTILS_URL		:= ftp://ftp.task.gda.pl/vol/zfs2/ftp.alsa-project.org/pub/utils/$(ALSA_UTILS).$(ALSA_UTILS_SUFFIX)
+ALSA_UTILS_URL		:= ftp://ftp.task.gda.pl/pub/linux/misc/alsa/utils/$(ALSA_UTILS).$(ALSA_UTILS_SUFFIX)
 ALSA_UTILS_SOURCE	:= $(SRCDIR)/$(ALSA_UTILS).$(ALSA_UTILS_SUFFIX)
 ALSA_UTILS_DIR		:= $(BUILDDIR)/$(ALSA_UTILS)
 
