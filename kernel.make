@@ -371,6 +371,7 @@ kernel_clean:
 	rm -rf $(STATEDIR)/kernel.*
 	rm -rf $(PKGDIR)/kernel_*
 	rm -rf $(KERNEL_DIR)
+	rm -rf $(KERNEL_OBJDIR)
 ifeq ($(PTXCONF_GCOV_SUPPORT),y)
 	rm -rf $(PTXDIST_WORKSPACE)/patches/$(GCOV_PATCH)
 endif
