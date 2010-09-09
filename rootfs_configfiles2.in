@@ -1,0 +1,44 @@
+# ----------------------------------------------------------------------------
+menu "config files                  "
+# ----------------------------------------------------------------------------
+
+#
+# /etc/release
+#
+menuconfig ROOTFS_RELEASE
+	depends on ROOTFS
+	bool
+	prompt "/etc/release                 "
+	default n
+	help
+	  Installs a generic /etc/release file.
+
+	choice
+		prompt "Kind of /etc/release"
+		depends on ROOTFS_RELEASE
+		default ROOTFS_GENERIC_RELEASE
+
+		config ROOTFS_GENERIC_RELEASE
+			bool
+			prompt "Use generic"
+			help
+			  Installs a generic /etc/release file.
+			  See <ptxdist-install>/generic/release
+
+		config ROOTFS_USER_RELEASE
+			bool
+			prompt "User defined"
+			help
+			  This uses a user defined /etc/release. PTXdist uses
+			  file projectroot/etc/release in your local project
+
+	endchoice
+
+	config ROOTFS_ETC_RELEASE
+		depends on ROOTFS_RELEASE
+		depends on ROOTFS_GENERIC_RELEASE
+		string
+		default ptx
+		prompt "set release in /etc/release"
+
+endmenu
