@@ -227,10 +227,10 @@ $(STATEDIR)/kernel.prepare: $(KERNEL_CONFIG) $(STATEDIR)/cross-module-init-tools
 	@$(call targetinfo, $@)
 
 	@if [ -f $(KERNEL_CONFIG) ]; then				\
-		@echo "Using kernel config file: $(KERNEL_CONFIG)";	\
+		echo "Using kernel config file: $(KERNEL_CONFIG)";	\
 		install -m 644 $(KERNEL_CONFIG) $(KERNEL_OBJDIR)/.config; 	\
 	else								\
-		@echo "ERROR: No such kernel config: $(KERNEL_CONFIG)";	\
+		echo "ERROR: No such kernel config: $(KERNEL_CONFIG)";	\
 		exit 1;							\
 	fi
 
@@ -285,7 +285,7 @@ $(STATEDIR)/kernel.targetinstall:
 	done
 
 	@if test \! -e $(IMAGEDIR)/linuximage; then				\
-		@echo "$(PTXCONF_KERNEL_IMAGE) not found, maybe bzImage on ARM";	\
+		echo "$(PTXCONF_KERNEL_IMAGE) not found, maybe bzImage on ARM";	\
 		exit 1;								\
 	fi
 
@@ -387,7 +387,7 @@ kernel_oldconfig kernel_menuconfig: $(STATEDIR)/kernel.extract
 	@cd $(KERNEL_DIR) && \
 		$(KERNEL_PATH) $(KERNEL_ENV) $(MAKE) $(KERNEL_MAKEVARS) $(subst kernel_,,$@)
 	@if cmp -s $(KERNEL_OBJDIR)/.config $(KERNEL_CONFIG); then \
-		@echo "kernel configuration unchanged"; \
+		echo "kernel configuration unchanged"; \
 	else \
 		cp -f $(KERNEL_OBJDIR)/.config $(KERNEL_CONFIG); \
 	fi
