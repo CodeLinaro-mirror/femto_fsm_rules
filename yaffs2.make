@@ -25,7 +25,7 @@ get_yaffs2_cvs = \
         echo "Command: cvs $(QUIET_FLAG) -d $(HOST_YAFFS2_URL) checkout -D $(HOST_YAFFS2_VERSION) yaffs2";      \
         echo;                   \
         exit -1;                \
-        };
+        }
 
 tar_and_remove =	\
     pwd;	\
@@ -36,7 +36,7 @@ tar_and_remove =	\
 	echo;	\
 	exit -1;	\
     };	\
-    rm -rf yaffs2;
+    rm -rf yaffs2
 
 # ----------------------------------------------------------------------------
 # Get
@@ -53,8 +53,10 @@ QUIET_FLAG := -Q
 
 $(HOST_YAFFS2_SOURCE):
 	@$(call targetinfo, $@)
-	@$(call get_yaffs2_cvs)
-	@$(call tar_and_remove)
+	if ! wget "http://$(LOCAL_MIRROR)/sources/$(HOST_YAFFS2).$(HOST_YAFFS2_SUFFIX)" -O "$(HOST_YAFFS2_SOURCE)"; then \
+		$(call get_yaffs2_cvs); \
+		$(call tar_and_remove); \
+	fi
 
 # ----------------------------------------------------------------------------
 # Extract
