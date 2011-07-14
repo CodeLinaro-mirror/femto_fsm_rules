@@ -35,7 +35,6 @@ KERNEL			:= linux-$(KERNEL_VERSION)
 KERNEL_SUFFIX	:= tar.gz
 KERNEL_TESTING	 = $(subst rc,testing/,$(findstring rc,$(KERNEL_VERSION)))
 
-
 KERNEL_SRC_PATH := $(call remove_quotes, $(PTXCONF_KERNEL_SRC_PATH))
 
 # use source controlled copy by overriding KERNEL_URL
@@ -226,6 +225,7 @@ $(KERNEL_CONFIG):
 $(STATEDIR)/kernel.prepare: $(KERNEL_CONFIG) $(STATEDIR)/cross-module-init-tools.install
 	@$(call targetinfo, $@)
 
+ifndef PTXCONF_KERNEL_SAVEDEFCONFIG
 	@if [ -f $(KERNEL_CONFIG) ]; then				\
 		echo "Using kernel config file: $(KERNEL_CONFIG)";	\
 		install -m 644 $(KERNEL_CONFIG) $(KERNEL_OBJDIR)/.config; 	\
@@ -233,6 +233,14 @@ $(STATEDIR)/kernel.prepare: $(KERNEL_CONFIG) $(STATEDIR)/cross-module-init-tools
 		echo "ERROR: No such kernel config: $(KERNEL_CONFIG)";	\
 		exit 1;							\
 	fi
+else
+	@if [ -f $(KERNEL_CONFIG) ]; then				\
+		echo "Using kernel savedefconfig file: $(KERNEL_CONFIG)";	\
+	else								\
+		echo "ERROR: No such kernel config: $(KERNEL_CONFIG)";	\
+		exit 1;							\
+	fi
+endif
 
 ifdef PTXCONF_KLIBC
 # tell the kernel where our spec file for initramfs is
@@ -240,11 +248,20 @@ ifdef PTXCONF_KLIBC
 		$(KERNEL_OBJDIR)/.config
 endif
 
+ifndef PTXCONF_KERNEL_SAVEDEFCONFIG
 	cd $(KERNEL_DIR) && $(KERNEL_PATH) $(KERNEL_ENV) $(MAKE) \
 		-f Makefile $(KERNEL_MAKEVARS) oldconfig
 
 	cp -f $(KERNEL_OBJDIR)/.config $(KERNEL_CONFIG)
+else
+	cd $(KERNEL_DIR) && $(KERNEL_PATH) $(KERNEL_ENV) $(MAKE) \
+		-f Makefile $(KERNEL_MAKEVARS) $(KERNEL_DEFCONFIG)
 
+	cd $(KERNEL_DIR) && $(KERNEL_PATH) $(KERNEL_ENV) $(MAKE) \
+		-f Makefile $(KERNEL_MAKEVARS) savedefconfig
+
+	cp -f $(KERNEL_OBJDIR)/defconfig $(KERNEL_CONFIG)
+endif
 	@$(call touch, $@)
 
 # ----------------------------------------------------------------------------
@@ -381,16 +398,33 @@ endif
 # ----------------------------------------------------------------------------
 
 kernel_oldconfig kernel_menuconfig: $(STATEDIR)/kernel.extract
+
+ifndef PTXCONF_KERNEL_SAVEDEFCONFIG
 	@if test -e $(KERNEL_CONFIG); then \
 		cp -f $(KERNEL_CONFIG) $(KERNEL_OBJDIR)/.config; \
 	fi
-	@cd $(KERNEL_DIR) && \
-		$(KERNEL_PATH) $(KERNEL_ENV) $(MAKE) $(KERNEL_MAKEVARS) $(subst kernel_,,$@)
+	@cd $(KERNEL_DIR) && $(KERNEL_PATH) $(KERNEL_ENV) $(MAKE) \
+			$(KERNEL_MAKEVARS) $(subst kernel_,,$@)
 	@if cmp -s $(KERNEL_OBJDIR)/.config $(KERNEL_CONFIG); then \
 		echo "kernel configuration unchanged"; \
 	else \
 		cp -f $(KERNEL_OBJDIR)/.config $(KERNEL_CONFIG); \
 	fi
+else
+	@cd $(KERNEL_DIR) && $(KERNEL_PATH) $(KERNEL_ENV) $(MAKE) \
+			$(KERNEL_MAKEVARS) $(KERNEL_DEFCONFIG)
 
+	@cd $(KERNEL_DIR) && $(KERNEL_PATH) $(KERNEL_ENV) $(MAKE) \
+			$(KERNEL_MAKEVARS) $(subst kernel_,,$@)
+
+	@cd $(KERNEL_DIR) &&  $(KERNEL_PATH) $(KERNEL_ENV) $(MAKE) \
+			$(KERNEL_MAKEVARS) savedefconfig
+
+	@if cmp -s $(KERNEL_OBJDIR)/defconfig $(KERNEL_CONFIG); then \
+		echo "kernel configuration unchanged"; \
+	else \
+		cp -f $(KERNEL_OBJDIR)/defconfig $(KERNEL_CONFIG); \
+	fi
+endif
 
 # vim: syntax=make
