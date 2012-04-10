@@ -1,0 +1,6 @@
+config LIBRELP
+	bool
+        default y
+        prompt "librelp"
+        help
+         LibRelp library for rsyslog reliable transport http://www.librelp.com

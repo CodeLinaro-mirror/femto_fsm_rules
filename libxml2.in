@@ -1,0 +1,7 @@
+config LIBXML2
+        select ZLIB
+        bool
+        prompt "libxml2"
+        help
+          For details about this project see the homepage at
+          http://www.xmlsoft.org

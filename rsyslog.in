@@ -1,0 +1,18 @@
+config RSYSLOG
+        select LIBRELP
+        select ZLIB
+        bool
+        prompt "rsyslog"
+        help
+          For details about this project see the homepage at
+                http://www.rsyslog.com
+
+
+config RSYSLOG_CUSTOM_CONFIG
+	depends on RSYSLOG
+        bool
+        prompt "Custom config files for rsyslog"
+        help
+          Use custom configuration for rsyslog instead of the ones
+	  that come with the package.
+
