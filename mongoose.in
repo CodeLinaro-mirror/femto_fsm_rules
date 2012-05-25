@@ -1,0 +1,7 @@
+config MONGOOSE
+	bool
+	default n
+	prompt "mongoose"
+	help
+	  For details about this project see the homepage at
+		http://code.google.com/p/mongoose/
