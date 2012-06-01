@@ -1,6 +1,6 @@
 config LIBXMLRPC
 	bool
-        default y
+        default n
         prompt "libxmlrpc"
         help
          XmlRpc library based on http://xmlrpc.org implementations
