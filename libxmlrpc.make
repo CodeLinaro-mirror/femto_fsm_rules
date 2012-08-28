@@ -12,76 +12,92 @@ PACKAGES-$(PTXCONF_LIBXMLRPC) += libxmlrpc
 #
 # Paths and names
 #
-LIBXMLRPC_VERSION	:= 0.7
-LIBXMLRPC		:= xmlrpc-$(LIBXMLRPC_VERSION)
-LIBXMLRPC_SRCDIR	:= $(PTXDIST_WORKSPACE)/../opensource/libxmlrpc
-LIBXMLRPC_URL		:= file://$(LIBXMLRPC_SRCDIR)
-LIBXMLRPC_DIR		:= $(BUILDDIR)/$(LIBXMLRPC)
-LIBXMLRPC_PATH		:= PATH=$(CROSS_PATH)
-LIBXMLRPC_ENV 		:= $(CROSS_ENV)
-
-LIBXMLRPC_MAKEVARS += -C $(LIBXMLRPC_DIR)
-LIBXMLRPC_MAKEVARS += -f $(LIBXMLRPC_SRCDIR)/Makefile
-LIBXMLRPC_MAKEVARS += SRCDIR=$(LIBXMLRPC_SRCDIR)
-LIBXMLRPC_MAKEVARS += OBJDIR=$(LIBXMLRPC_DIR)
-
+LIBXMLRPC_VERSION	:= advanced
+LIBXMLRPC_LIBSUFFIX	:= 3
+LIBXMLRPC_PREFIX	:= xmlrpc-c
+LIBXMLRPC_SUFFIX	:= tar.gz
+LIBXMLRPC		:= $(LIBXMLRPC_VERSION).$(LIBXMLRPC_SUFFIX)
+LIBXMLRPC_URL		:= http://xmlrpc-c.svn.sourceforge.net/viewvc/$(LIBXMLRPC_PREFIX)/$(LIBXMLRPC)
+LIBXMLRPC_SOURCE	:= $(SRCDIR)/$(LIBXMLRPC)
+LIBXMLRPC_DIR		:= $(BUILDDIR)/$(LIBXMLRPC_PREFIX)/$(LIBXMLRPC_VERSION)
 
 # ----------------------------------------------------------------------------
 # Get
 # ----------------------------------------------------------------------------
 
-$(LIBXMLRPC_SOURCE):
+libxmlrpc_get: $(STATEDIR)/libxmlrpc.get
+
+$(STATEDIR)/libxmlrpc.get: $(libxmlrpc_get_deps_default)
 	@$(call targetinfo, $@)
 	@$(call touch, $@)
 
+$(LIBXMLRPC_SOURCE):
+	@$(call targetinfo)
+	@$(call get, LIBXMLRPC)
 
 # ----------------------------------------------------------------------------
 # Extract
 # ----------------------------------------------------------------------------
 
+libxmlrpc_extract: $(STATEDIR)/libxmlrpc.extract
+
 $(STATEDIR)/libxmlrpc.extract:
-	@$(call targetinfo, $@)
-	@mkdir -p $(LIBXMLRPC_DIR)
-	@$(call extract, LIBXMLRPC)
+	@$(call targetinfo)
+	@$(call clean, $(LIBXMLRPC_DIR))
+	@$(call extract, LIBXMLRPC, $(BUILDDIR)/$(LIBXMLRPC_PREFIX) )
 	@$(call touch, $@)
 
 # ----------------------------------------------------------------------------
 # Prepare
 # ----------------------------------------------------------------------------
 
+libxmlrpc_prepare: $(STATEDIR)/libxmlrpc.prepare
+
+LIBXMLRPC_PATH	   := PATH=$(CROSS_PATH)
+LIBXMLRPC_ENV 	   := $(CROSS_ENV)
+LIBXMLRPC_MAKEVARS += -I $(PTXCONF_SYSROOT_TARGET)/usr/include/libxml2
+
+# autoconf
+
+LIBXMLRPC_AUTOCONF := $(CROSS_AUTOCONF_USR)
+
 $(STATEDIR)/libxmlrpc.prepare:
 	@$(call targetinfo, $@)
+	@$(call clean, $(LIBXMLRPC_DIR)/config.cache)
+	cd $(LIBXMLRPC_DIR) && \
+		./configure --disable-wininet-client --disable-curl-client \
+		--disable-cgi-server --disable-libwww-client \
+		--enable-libxml2-backend $(LIBXMLRPC_AUTOCONF) $(LIBXMLRPC_PATH)
 	@$(call touch, $@)
 
 # ----------------------------------------------------------------------------
 # Compile
 # ----------------------------------------------------------------------------
 
+libxmlrpc_compile: $(STATEDIR)/libxmlrpc.compile
+
 $(STATEDIR)/libxmlrpc.compile:
 	@$(call targetinfo, $@)
-	$(LIBXMLRPC_ENV) $(LIBXMLRPC_PATH) $(MAKE) $(LIBXMLRPC_MAKEVARS)
+	cd $(LIBXMLRPC_DIR) && $(LIBXMLRPC_ENV) $(LIBXMLRPC_PATH) $(MAKE) $(LIBXMLRPC_MAKEVARS) $(PARALLELMFLAGS)
 	@$(call touch, $@)
 
 # ----------------------------------------------------------------------------
 # Install
 # ----------------------------------------------------------------------------
 
+libxmlrpc_install: $(STATEDIR)/libxmlrpc.install
+
 $(STATEDIR)/libxmlrpc.install:
 	@$(call targetinfo, $@)
-
-# hdrs
-	@mkdir -p $(PTXCONF_SYSROOT_TARGET)/usr/include/xmlrpc
-	@cp -f $(LIBXMLRPC_SRCDIR)/src/*.h $(PTXCONF_SYSROOT_TARGET)/usr/include/xmlrpc
-
-# lib
-	@cp -f $(LIBXMLRPC_DIR)/libxmlrpc.so.$(LIBXMLRPC_VERSION) $(PTXCONF_SYSROOT_TARGET)/usr/lib/libxmlrpc.so
-
+	@$(call install, LIBXMLRPC)
 	@$(call touch, $@)
 
 
 # ----------------------------------------------------------------------------
 # Target-Install
 # ----------------------------------------------------------------------------
+
+libxmlrpc_targetinstall: $(STATEDIR)/libxmlrpc.targetinstall
 
 $(STATEDIR)/libxmlrpc.targetinstall:
 	@$(call targetinfo)
@@ -95,9 +111,20 @@ $(STATEDIR)/libxmlrpc.targetinstall:
 	@$(call install_fixup, libxmlrpc,DEPENDS,)
 	@$(call install_fixup, libxmlrpc,DESCRIPTION,missing)
 
-	@$(call install_copy, libxmlrpc, 0, 0, 0644, $(LIBXMLRPC_DIR)/libxmlrpc.so.$(LIBXMLRPC_VERSION), /usr/lib/libxmlrpc.so.$(LIBXMLRPC_VERSION), y)
-	@$(call install_link, libxmlrpc, libxmlrpc.so.$(LIBXMLRPC_VERSION), /usr/lib/libxmlrpc.so.0)
-	@$(call install_link, libxmlrpc, libxmlrpc.so.$(LIBXMLRPC_VERSION), /usr/lib/libxmlrpc.so)
+	@$(call install_copy, libxmlrpc, 0, 0, 0644, $(LIBXMLRPC_DIR)/src/libxmlrpc.so, $(PTXCONF_QCOM_LIB_INSTALL_PATH)/libxmlrpc.so, y)
+	$(call install_link, libxmlrpc, libxmlrpc.so, $(PTXCONF_QCOM_LIB_INSTALL_PATH)/libxmlrpc.so.$(LIBXMLRPC_LIBSUFFIX))
+
+	@$(call install_copy, libxmlrpc, 0, 0, 0644, $(LIBXMLRPC_DIR)/src/libxmlrpc_server_abyss.so, $(PTXCONF_QCOM_LIB_INSTALL_PATH)/libxmlrpc_server_abyss.so, y)
+	$(call install_link, libxmlrpc, libxmlrpc_server_abyss.so, $(PTXCONF_QCOM_LIB_INSTALL_PATH)/libxmlrpc_server_abyss.so.$(LIBXMLRPC_LIBSUFFIX))
+
+	@$(call install_copy, libxmlrpc, 0, 0, 0644, $(LIBXMLRPC_DIR)/lib/libutil/libxmlrpc_util.so, $(PTXCONF_QCOM_LIB_INSTALL_PATH)/libxmlrpc_util.so, y)
+	$(call install_link, libxmlrpc, libxmlrpc_util.so, $(PTXCONF_QCOM_LIB_INSTALL_PATH)/libxmlrpc_util.so.$(LIBXMLRPC_LIBSUFFIX))
+
+	@$(call install_copy, libxmlrpc, 0, 0, 0644, $(LIBXMLRPC_DIR)/src/libxmlrpc_server.so, $(PTXCONF_QCOM_LIB_INSTALL_PATH)/libxmlrpc_server.so, y)
+	$(call install_link, libxmlrpc, libxmlrpc_server.so, $(PTXCONF_QCOM_LIB_INSTALL_PATH)/libxmlrpc_server.so.$(LIBXMLRPC_LIBSUFFIX))
+
+	@$(call install_copy, libxmlrpc, 0, 0, 0644, $(LIBXMLRPC_DIR)/lib/abyss/src/libxmlrpc_abyss.so, $(PTXCONF_QCOM_LIB_INSTALL_PATH)/libxmlrpc_abyss.so, y)
+	$(call install_link, libxmlrpc, libxmlrpc_abyss.so, $(PTXCONF_QCOM_LIB_INSTALL_PATH)/libxmlrpc_abyss.so.$(LIBXMLRPC_LIBSUFFIX))
 
 	@$(call install_finish, libxmlrpc)
 
@@ -109,7 +136,7 @@ $(STATEDIR)/libxmlrpc.targetinstall:
 
 libxmlrpc_clean:
 	rm -rf $(STATEDIR)/libxmlrpc.*
-	rm -rf $(PKGDIR)/libxmlrpc_*
+	rm -rf $(PKGDIR)/libxmlrpc*.*
 	rm -rf $(LIBXMLRPC_DIR)
 
 # vim: syntax=make

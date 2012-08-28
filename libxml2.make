@@ -66,6 +66,7 @@ LIBXML2_ENV	:= $(CROSS_ENV)
 #
 LIBXML2_AUTOCONF := \
 	$(CROSS_AUTOCONF_USR) \
+	--prefix=$(SYSROOT)/usr \
 	--oldincludedir=$(SYSROOT)/usr/include
 
 ifdef PTXCONF_LIBXML2_C14N
@@ -299,7 +300,7 @@ libxml2_install: $(STATEDIR)/libxml2.install
 
 $(STATEDIR)/libxml2.install: $(libxml2_install_deps_default)
 	@$(call targetinfo, $@)
-	@$(call install, LIBXML2)
+	cd $(LIBXML2_DIR) && $(LIBXML2_PATH) $(MAKE) install
 	install -D $(LIBXML2_DIR)/xml2-config $(PTXCONF_SYSROOT_CROSS)/bin/xml2-config
 	@$(call touch, $@)
 

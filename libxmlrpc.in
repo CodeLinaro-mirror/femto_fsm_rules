@@ -1,4 +1,5 @@
 config LIBXMLRPC
+        select LIBXML2
 	bool
         default n
         prompt "libxmlrpc"
