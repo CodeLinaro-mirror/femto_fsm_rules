@@ -13,7 +13,7 @@ PACKAGES-$(PTXCONF_MONGOOSE) += mongoose
 #
 # Paths and names
 #
-MONGOOSE_VERSION        := 3.0
+MONGOOSE_VERSION        := 3.2
 MONGOOSE_PREFIX         := mongoose
 MONGOOSE                := $(MONGOOSE_PREFIX)-$(MONGOOSE_VERSION)
 MONGOOSE_SUFFIX         := tgz
