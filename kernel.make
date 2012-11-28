@@ -218,6 +218,11 @@ endif
 
 KERNEL_IMAGE	:= $(PTXCONF_KERNEL_IMAGE)
 
+# For exporting kernel headers.
+KERNEL_HDRVARS := \
+	$(KERNEL_MAKEVARS) \
+	INSTALL_HDR_PATH=$(PTXCONF_SYSROOT_TARGET)/usr
+
 $(KERNEL_CONFIG):
 
 $(STATEDIR)/kernel.prepare: $(KERNEL_CONFIG) $(STATEDIR)/cross-module-init-tools.install
@@ -284,6 +289,9 @@ $(STATEDIR)/kernel.compile:
 $(STATEDIR)/kernel.install:
 	@$(call targetinfo, $@)
 	@$(call touch, $@)
+# Export the kernel headers for use in user space
+	@cd $(KERNEL_DIR) && \
+	$(KERNEL_PATH) $(MAKE) $(KERNEL_HDRVARS) headers_install
 
 # ----------------------------------------------------------------------------
 # Target-Install
