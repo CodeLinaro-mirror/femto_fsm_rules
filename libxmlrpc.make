@@ -78,7 +78,7 @@ libxmlrpc_compile: $(STATEDIR)/libxmlrpc.compile
 
 $(STATEDIR)/libxmlrpc.compile:
 	@$(call targetinfo, $@)
-	cd $(LIBXMLRPC_DIR) && $(LIBXMLRPC_ENV) $(LIBXMLRPC_PATH) $(MAKE) $(LIBXMLRPC_MAKEVARS) $(PARALLELMFLAGS)
+	cd $(LIBXMLRPC_DIR) && $(LIBXMLRPC_ENV) $(LIBXMLRPC_PATH) $(MAKE) $(LIBXMLRPC_MAKEVARS)
 	@$(call touch, $@)
 
 # ----------------------------------------------------------------------------
