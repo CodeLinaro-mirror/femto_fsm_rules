@@ -1,6 +1,13 @@
 # ----------------------------------------------------------------------------
-menu "config files                  "
+menu "Additional config files       "
 # ----------------------------------------------------------------------------
+
+config ROOTFS_EXTENSIONS
+	bool
+	select ROOTFS if ROOTFS_EXTENSIONS
+	prompt "Install additional files in rootfs"
+	help
+	  Install additional files in rootfs
 
 #
 # /etc/release
@@ -40,5 +47,14 @@ menuconfig ROOTFS_RELEASE
 		string
 		default ptx
 		prompt "set release in /etc/release"
+
+# ntp
+#
+config INETUTILS_NTP
+	bool
+	depends on ROOTFS_EXTENSIONS
+	prompt "install ntp entry in /etc/services"
+	help
+	  This option adds the ntp entry in /etc/services.
 
 endmenu
