@@ -224,6 +224,9 @@ KERNEL_HDRVARS := \
 	$(KERNEL_MAKEVARS) \
 	INSTALL_HDR_PATH=$(KERNEL_HDR_STAGE)
 
+# these are sane default
+KERNEL_IMAGE_PATH_y := $(KERNEL_IMAGE_PATH)
+
 $(KERNEL_CONFIG):
 
 $(STATEDIR)/kernel.prepare: $(KERNEL_CONFIG) $(STATEDIR)/cross-module-init-tools.install
