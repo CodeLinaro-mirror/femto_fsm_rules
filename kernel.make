@@ -104,6 +104,8 @@ kernel_gcov_patch_get = 						\
 		 series $(GCOV_PATCH_LIST)
 endif
 
+KERNEL_DTBS := $(call remove_quotes, $(PTXCONF_KERNEL_DTBS_LIST))
+
 # ----------------------------------------------------------------------------
 # Get
 # ----------------------------------------------------------------------------
@@ -278,7 +280,8 @@ endif
 $(STATEDIR)/kernel.compile:
 	@$(call targetinfo, $@)
 	cd $(KERNEL_DIR) && cd `pwd -P` && $(KERNEL_PATH) $(MAKE) \
-		$(KERNEL_MAKEVARS) $(KERNEL_IMAGE) $(PTXCONF_KERNEL_MODULES_BUILD)
+		$(KERNEL_MAKEVARS) $(KERNEL_IMAGE) \
+		$(PTXCONF_KERNEL_MODULES_BUILD) $(KERNEL_DTBS)
 	@echo "Stripping symbols from vmlinux"
 	cd $(KERNEL_OBJDIR) && $(COMPILER_PREFIX)strip --strip-all -o vmlinux.stripped vmlinux    
 # create busybox .init_enable_core, target_type
