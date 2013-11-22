@@ -104,7 +104,12 @@ kernel_gcov_patch_get = 						\
 		 series $(GCOV_PATCH_LIST)
 endif
 
-KERNEL_DTBS := $(call remove_quotes, $(PTXCONF_KERNEL_DTBS_LIST))
+ifdef PTXCONF_KERNEL_DTBS_LIST
+ifneq (PTXCONF_KERNEL_DTBS_LIST),"")
+KERNEL_DTBS := dtbs
+endif
+endif
+
 
 # ----------------------------------------------------------------------------
 # Get
@@ -284,9 +289,8 @@ $(STATEDIR)/kernel.compile:
 		$(PTXCONF_KERNEL_MODULES_BUILD) $(KERNEL_DTBS)
 	@echo "Stripping symbols from vmlinux"
 	cd $(KERNEL_OBJDIR) && $(COMPILER_PREFIX)strip --strip-all -o vmlinux.stripped vmlinux    
-# create busybox .init_enable_core, target_type
+# create busybox .init_enable_core 
 	touch $(PTXDIST_WORKSPACE)/projectroot/.init_enable_core
-	echo $(TARGET_TYPE) > $(PTXDIST_WORKSPACE)/projectroot/etc/target_type
 	@$(call touch, $@)
 
 # ----------------------------------------------------------------------------
@@ -380,9 +384,8 @@ ifdef PTXCONF_KERNEL_MODULES_INSTALL
 		done
 
 # XXX move to generic rootfs handler
-# install .init_enable core, target_type
+# install .init_enable core
 	$(call install_copy, kernel-modules, 0, 0, 0644, $(PTXDIST_WORKSPACE)/projectroot/.init_enable_core, /.init_enable_core, n)
-	$(call install_copy, kernel-modules, 0, 0, 0644, $(PTXDIST_WORKSPACE)/projectroot/etc/target_type, /etc/target_type, n)
 
 ifeq ($(PTXCONF_GCOV_SUPPORT),y)
 # install gcov scripts into /home
