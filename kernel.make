@@ -299,11 +299,12 @@ $(STATEDIR)/kernel.compile:
 
 $(STATEDIR)/kernel.install:
 	@$(call targetinfo, $@)
-	@$(call touch, $@)
 # Export the kernel headers for use in user space
 	@cd $(KERNEL_DIR) && \
 	$(KERNEL_PATH) $(MAKE) $(KERNEL_HDRVARS) headers_install
 	cp -rf $(KERNEL_HDR_STAGE)/include $(PTXCONF_SYSROOT_TARGET)/usr
+	cp -rf $(KERNEL_OBJDIR)/drivers $(PTXCONF_SYSROOT_TARGET)/
+	@$(call touch, $@)
 
 # ----------------------------------------------------------------------------
 # Target-Install
