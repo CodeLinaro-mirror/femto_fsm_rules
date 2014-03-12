@@ -1,0 +1,4 @@
+config HOST_LIBSELINUX
+    bool
+    default n
+    prompt "libselinux"

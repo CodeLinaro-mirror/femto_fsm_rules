@@ -1,0 +1,5 @@
+config HOST_SYSTEM_CORE_LIBZIPFILE
+    bool
+    default n
+    select HOST_ZLIB
+    prompt "System core libzipfile"

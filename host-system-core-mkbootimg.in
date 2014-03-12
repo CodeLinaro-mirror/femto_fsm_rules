@@ -1,0 +1,7 @@
+config HOST_SYSTEM_CORE_MKBOOTIMG
+    bool
+    default n
+    select HOST_SYSTEM_CORE_LIBMINCRYPT
+    prompt "mkbootimg"
+    help
+      Creates mkbootimg

@@ -1,0 +1,7 @@
+config HOST_DEVICE_COMMON_DTBTOOL
+    bool
+    default n
+    prompt "dtbtool"
+    help
+      Creates dtbtool
+
