@@ -1,0 +1,6 @@
+config HOST_SYSTEM_CORE_LIBSPARSE
+    bool
+    default n
+    select HOST_ZLIB
+    prompt "System core libsparse"
+

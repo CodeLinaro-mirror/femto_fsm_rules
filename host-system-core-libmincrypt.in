@@ -1,0 +1,4 @@
+config HOST_SYSTEM_CORE_LIBMINCRYPT
+    bool
+    default n
+    prompt "System core libmincrypt"

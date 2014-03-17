@@ -1,0 +1,11 @@
+config HOST_SYSTEM_CORE_FASTBOOT
+    bool
+    default n
+    select HOST_ZLIB
+    select HOST_SYSTEM_EXTRAS_EXT4_UTILS
+    select HOST_SYSTEM_CORE_LIBSPARSE
+    select HOST_SYSTEM_CORE_LIBZIPFILE
+    select HOST_LIBSELINUX
+    prompt "fastboot"
+    help
+      Creates fastboot
