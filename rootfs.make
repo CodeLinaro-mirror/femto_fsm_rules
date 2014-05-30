@@ -34,6 +34,8 @@ $(STATEDIR)/rootfs.targetinstall:
 #	#
 #	# install directories in rootfs
 #	#
+	@$(call install_copy, rootfs, 0, 0, 0755, /)
+	@$(call install_copy, rootfs, 0, 0, 0755, /lib)
 ifdef PTXCONF_ROOTFS_DEV
 	@$(call install_copy, rootfs, 0, 0, 0755, /dev)
 endif
@@ -256,5 +258,4 @@ endif
 	@$(call install_finish, rootfs)
 
 	@$(call touch)
-
 # vim: syntax=make
