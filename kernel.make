@@ -229,7 +229,7 @@ KERNEL_IMAGE	:= $(PTXCONF_KERNEL_IMAGE)
 KERNEL_HDR_STAGE := $(KERNEL_OBJDIR)/staging
 KERNEL_HDRVARS := \
 	$(KERNEL_MAKEVARS) \
-	INSTALL_HDR_PATH=$(KERNEL_HDR_STAGE)
+	INSTALL_HDR_PATH=$(KERNEL_HDR_STAGE)/usr
 
 # these are sane default
 KERNEL_IMAGE_PATH_y := $(KERNEL_IMAGE_PATH)
@@ -302,8 +302,7 @@ $(STATEDIR)/kernel.install:
 # Export the kernel headers for use in user space
 	@cd $(KERNEL_DIR) && \
 	$(KERNEL_PATH) $(MAKE) $(KERNEL_HDRVARS) headers_install
-	cp -rf $(KERNEL_HDR_STAGE)/include $(PTXCONF_SYSROOT_TARGET)/usr
-	cp -rf $(KERNEL_OBJDIR)/drivers $(PTXCONF_SYSROOT_TARGET)/
+	cp -rf $(KERNEL_HDR_STAGE)/* $(PTXCONF_SYSROOT_TARGET)
 	@$(call touch, $@)
 
 # ----------------------------------------------------------------------------
