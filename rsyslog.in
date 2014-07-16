@@ -16,3 +16,14 @@ config RSYSLOG_CUSTOM_CONFIG
           Use custom configuration for rsyslog instead of the ones
 	  that come with the package.
 
+
+config RSYSLOG__RC_D_LINK
+        depends on RSYSLOG_CUSTOM_CONFIG
+        string
+        prompt "link name in /etc/rc.d"
+        default ""
+        help
+          Enter the name of the rsyslog start link in /etc/init.d; this should
+          be something like "S50rsyslogd". An empty string means that no link
+          is created.
+
