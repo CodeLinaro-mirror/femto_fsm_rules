@@ -133,7 +133,7 @@ ifdef PTXCONF_ROOTFS_PASSWD
 	@$(call install_alternative, rootfs, 0, 0, 0644, /etc/passwd)
 endif
 ifdef PTXCONF_ROOTFS_SHADOW
-	@$(call install_alternative, rootfs, 0, 0, 0640, /etc/shadow)
+	@$(call install_alternative, rootfs, 0, 0, 0600, /etc/shadow)
 endif
 ifdef PTXCONF_ROOTFS_GROUP
 	@$(call install_alternative, rootfs, 0, 0, 0644, /etc/group)
