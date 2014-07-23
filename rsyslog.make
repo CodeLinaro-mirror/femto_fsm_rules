@@ -156,6 +156,12 @@ ifeq ($(PTXCONF_RSYSLOG_CUSTOM_CONFIG),y)
 		$(RSYSLOG_INIT), \
 		/etc/init.d/rsyslogd);
 
+ifneq ($(PTXCONF_RSYSLOG__RC_D_LINK),"")
+	@$(call install_link, rsyslog, \
+		../init.d/rsyslogd, \
+		/etc/rc.d/$(PTXCONF_RSYSLOG__RC_D_LINK))
+endif
+
 	@$(call install_copy, rsyslog, 0, 0, 0755, \
 		$(RSYSLOG_ROTATE), \
 		/etc/log_rotation_script);
