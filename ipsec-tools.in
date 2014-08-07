@@ -1,0 +1,11 @@
+config IPSEC_TOOLS
+	bool
+	default n
+	select KERNEL
+	select OPENSSL
+	select FLEX
+	prompt "ipsec-tools"
+	help
+	  Select this option to build and package ipsec-tools package for
+	  the target. Only setkey and libipsec are installed.
+
