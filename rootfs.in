@@ -170,6 +170,14 @@ config ROOTFS_TMP
 	  Create a /tmp directory in the root filesystem.
 	  You should say yes here.
 
+config ROOTFS_QTI
+	bool
+	prompt "/local & /opt"
+	default n
+	help
+	  Create a /local & /opt directories in the root filesystem.
+	  You should say yes here.
+
 config ROOTFS_VAR
 	bool
 	prompt "/var"
