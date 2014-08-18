@@ -289,6 +289,13 @@ endif
 ifdef PTXCONF_INITMETHOD_BBINIT
 ifdef PTXCONF_DROPBEAR_STARTSCRIPT
 	@$(call install_alternative, dropbear, 0, 0, 0755, /etc/init.d/dropbear, n)
+ifdef PTXCONF_QTI_INTERNAL_BUILD
+	@$(call install_replace, dropbear, /etc/init.d/dropbear, \
+		@OPTIONS@, "")
+else
+	@$(call install_replace, dropbear, /etc/init.d/dropbear, \
+		@OPTIONS@, "-s")
+endif
 	@$(call install_replace, dropbear, /etc/init.d/dropbear, \
 		@KEYDIR@, $(PTXCONF_DROPBEAR_KEY_DIR))
 	@$(call install_alternative, dropbear, 0, 0, 0755, /etc/rc.once.d/dropbear, n)
