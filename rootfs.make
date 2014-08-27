@@ -36,6 +36,8 @@ $(STATEDIR)/rootfs.targetinstall:
 #	#
 	@$(call install_copy, rootfs, 0, 0, 0755, /)
 	@$(call install_copy, rootfs, 0, 0, 0755, /lib)
+	@$(call install_copy, rootfs, 0, 0, 0755, /etc)
+	@$(call install_copy, rootfs, 0, 0, 0755, /bin)
 ifdef PTXCONF_ROOTFS_DEV
 	@$(call install_copy, rootfs, 0, 0, 0755, /dev)
 endif
