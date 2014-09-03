@@ -109,7 +109,7 @@ $(STATEDIR)/openssl.compile:
 
 $(STATEDIR)/openssl.install:
 	@$(call targetinfo)
-	$(OPENSSL_PATH) make -C $(OPENSSL_DIR) install $(OPENSSL_CONF_ENV)
+	$(OPENSSL_PATH) make -C $(OPENSSL_DIR) install $(OPENSSL_CONF_ENV) $(OPENSSL_MAKE_VARS)
 	@$(call touch)
 
 # ----------------------------------------------------------------------------
