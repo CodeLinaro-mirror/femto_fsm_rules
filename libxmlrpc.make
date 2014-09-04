@@ -58,6 +58,7 @@ libxmlrpc_prepare: $(STATEDIR)/libxmlrpc.prepare
 LIBXMLRPC_PATH	   := PATH=$(CROSS_PATH)
 LIBXMLRPC_ENV 	   := $(CROSS_ENV)
 LIBXMLRPC_MAKEVARS += -I $(PTXCONF_SYSROOT_TARGET)/usr/include/libxml2
+LIBXMLRPC_MAKEVARS += -j1
 
 # autoconf
 
