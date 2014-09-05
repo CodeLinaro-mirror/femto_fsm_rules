@@ -41,11 +41,18 @@ boost_prepare: $(STATEDIR)/boost.prepare
 BOOST_PATH	:=  PATH=$(CROSS_PATH)
 BOOST_ENV 	:=  $(CROSS_ENV)
 
+BOOST_JAM_JFLAG := $(PARALLELMFLAGS)
+ifeq ($(BOOST_JAM_JFLAG),-j)
+NCPUS := $(shell grep -cE '^(processor|cpu  )' /proc/cpuinfo)
+BOOST_JAM_JFLAG := -j$(shell echo $$(( $(NCPUS) * 2 )) )
+endif
+
 # they reinvent their own wheel^Hmake: jam
 # -q: quit on error
 # -d: debug level, default=1
 BOOST_JAM	:= \
 	$(BOOST_DIR)/tools/jam/src/bjam \
+	$(BOOST_JAM_JFLAG) \
 	-d1 \
 	-q \
 	--toolset=gcc \
