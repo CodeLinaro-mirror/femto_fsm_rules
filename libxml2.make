@@ -18,8 +18,8 @@ PACKAGES-$(PTXCONF_LIBXML2) += libxml2
 #
 # Paths and names
 #
-LIBXML2_VERSION	:= 2.7.7
-LIBXML2_MD5	:= 9abc9959823ca9ff904f1fbcf21df066
+LIBXML2_VERSION	:= 2.9.1
+LIBXML2_MD5	:= 9c0cfef285d5c4a5c80d00904ddab380
 LIBXML2		:= libxml2-$(LIBXML2_VERSION)
 LIBXML2_SUFFIX	:= tar.gz
 LIBXML2_SOURCE	:= $(SRCDIR)/$(LIBXML2).$(LIBXML2_SUFFIX)
@@ -36,6 +36,7 @@ LIBXML2_URL := \
 
 LIBXML2_PATH	:= PATH=$(CROSS_PATH)
 LIBXML2_ENV	:= $(CROSS_ENV)
+LIBXML2_XML2_CONFIG := $(LIBXML2_DIR)/xml2-config.in
 
 #
 # autoconf
@@ -96,6 +97,16 @@ else
 LIBXML2_AUTOCONF += --without-zlib
 endif
 
+#
+# Replace the prefix line for xml2-config.in file
+#
+$(STATEDIR)/libxml2.prepare:
+	@$(call targetinfo, $@)
+	sed -i -e 's/prefix=@prefix@/prefix=$${SYSROOT}@prefix@/' $(LIBXML2_XML2_CONFIG)
+	cd $(LIBXML2_DIR) && \
+                $(LIBXML2_PATH) $(LIBXML2_ENV) \
+                ./configure $(LIBXML2_AUTOCONF)
+	@$(call touch, $@)
 # ----------------------------------------------------------------------------
 # Target-Install
 # ----------------------------------------------------------------------------
