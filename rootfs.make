@@ -133,11 +133,17 @@ ifdef PTXCONF_ROOTFS_QTI
 	@$(call install_copy, rootfs, 0, 0, 0755, /local/qcom/bin/tests)
 	@$(call install_copy, rootfs, 0, 0, 0755, /local/qcom/lib)
 	@$(call install_copy, rootfs, 0, 71,0770, /local/qcom/cfg)
+	@$(call install_copy, rootfs, 0, 0, 0644, \
+		$(PTXDIST_WORKSPACE)/projectroot/opt/qcom/version, \
+		/local/qcom/version)
 	@$(call install_copy, rootfs, 0, 0, 0755, /opt)
 	@$(call install_copy, rootfs, 0, 0, 0755, /opt/qcom)
 	@$(call install_copy, rootfs, 0, 0, 0755, /opt/qcom/bin)
 	@$(call install_copy, rootfs, 0, 0, 0755, /opt/qcom/bin/tests)
 	@$(call install_copy, rootfs, 0, 0, 0755, /opt/qcom/lib)
+	@$(call install_copy, rootfs, 0, 0, 0644, \
+		$(PTXDIST_WORKSPACE)/projectroot/opt/qcom/version, \
+		/opt/qcom/version)
 endif
 
 
