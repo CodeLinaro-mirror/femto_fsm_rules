@@ -154,6 +154,13 @@ DEV_HELPER-$(PTXCONF_UDEV_PERSISTENT_USB)		+= usb-db
 DEV_HELPER-$(PTXCONF_UDEV_PERSISTENT_USB)		+= usb_id
 endif
 
+$(STATEDIR)/udev.prepare:
+	@$(call targetinfo, $@)
+	@echo Removing scsi headers files sysroot. sg.h and scsi_ioctl.h should come from glibc
+	rm -rf $(PTXCONF_SYSROOT_TARGET)/usr/include/scsi/*
+	@$(call world/prepare, UDEV)
+	@$(call touch, $@)
+
 # ----------------------------------------------------------------------------
 # Target-Install
 # ----------------------------------------------------------------------------
