@@ -39,12 +39,14 @@ UDEV_LICENSE	:= GPLv2
 # Prepare
 # ----------------------------------------------------------------------------
 
+UDEV_LIBC_DIR := $(shell $(CROSS_CC) --print-sysroot)
+
 #
 # autoconf
 #
 UDEV_CONF_ENV := \
 	$(CROSS_ENV) \
-	CPPFLAGS="-I$(PTXCONF_SYSROOT_TARGET)/include $(CROSS_CPPFLAGS)"
+	CPPFLAGS="-isysroot=/dev/null -I$(UDEV_LIBC_DIR)/usr/include -I$(PTXCONF_SYSROOT_TARGET)/include -I$(PTXCONF_SYSROOT_TARGET)/usr/include $(CROSS_CPPFLAGS)"
 
 UDEV_CONF_TOOL	:= autoconf
 UDEV_CONF_OPT	:= \
@@ -153,13 +155,6 @@ DEV_HELPER-$(PTXCONF_UDEV_PERSISTENT_PCI)		+= pci-db
 DEV_HELPER-$(PTXCONF_UDEV_PERSISTENT_USB)		+= usb-db
 DEV_HELPER-$(PTXCONF_UDEV_PERSISTENT_USB)		+= usb_id
 endif
-
-$(STATEDIR)/udev.prepare:
-	@$(call targetinfo, $@)
-	@echo Removing scsi headers files sysroot. sg.h and scsi_ioctl.h should come from glibc
-	rm -rf $(PTXCONF_SYSROOT_TARGET)/usr/include/scsi/*
-	@$(call world/prepare, UDEV)
-	@$(call touch, $@)
 
 # ----------------------------------------------------------------------------
 # Target-Install
