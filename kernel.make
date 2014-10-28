@@ -231,6 +231,18 @@ KERNEL_HDRVARS := \
 	$(KERNEL_MAKEVARS) \
 	INSTALL_HDR_PATH=$(KERNEL_HDR_STAGE)/usr
 
+ifdef PTXCONF_KERNEL_HDRS_EXCLUDE_LIST
+ifneq (PTXCONF_KERNEL_HDRS_EXCLUDE_LIST),"")
+KERNEL_HDRS_EXCLUDE := \
+	$(call strip,$(call remove_quotes,$(PTXCONF_KERNEL_HDRS_EXCLUDE_LIST)))
+endif
+endif
+
+define exclude_kernel_headers
+cd $(KERNEL_HDR_STAGE)
+$(foreach hdr,$(KERNEL_HDRS_EXCLUDE),find -name $(hdr) | xargs rm -v;)
+endef
+
 # these are sane default
 KERNEL_IMAGE_PATH_y := $(KERNEL_IMAGE_PATH)
 
@@ -302,6 +314,8 @@ $(STATEDIR)/kernel.install:
 # Export the kernel headers for use in user space
 	@cd $(KERNEL_DIR) && \
 	$(KERNEL_PATH) $(MAKE) $(KERNEL_HDRVARS) headers_install
+# Remove any headers that are on the exclude list
+	@$(call exclude_kernel_headers)
 	cp -rf $(KERNEL_HDR_STAGE)/* $(PTXCONF_SYSROOT_TARGET)
 	@$(call touch, $@)
 
