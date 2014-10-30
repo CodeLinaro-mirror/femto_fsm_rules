@@ -1,7 +1,7 @@
 # -*-makefile-*-
-# $Id: template 5041 2006-03-09 08:45:49Z mkl $
 #
 # Copyright (C) 2006 by Robert Schwebel
+#               2009 by Marc Kleine-Budde <mkl@pengutronix.de>
 #
 # See CREDITS for details about who has contributed to this project.
 #
@@ -17,112 +17,101 @@ PACKAGES-$(PTXCONF_BOOST) += boost
 #
 # Paths and names
 #
-BOOST_VERSION	:= 1_37_0
+BOOST_VERSION	:= 1_51_0
+BOOST_MD5	:= 4b6bd483b692fd138aef84ed2c8eb679
 BOOST		:= boost_$(BOOST_VERSION)
 BOOST_SUFFIX	:= tar.bz2
-BOOST_URL	:= $(PTXCONF_SETUP_SFMIRROR)/boost/$(BOOST).$(BOOST_SUFFIX)
+BOOST_URL	:= $(call ptx/mirror, SF, boost/$(BOOST).$(BOOST_SUFFIX))
 BOOST_SOURCE	:= $(SRCDIR)/$(BOOST).$(BOOST_SUFFIX)
 BOOST_DIR	:= $(BUILDDIR)/$(BOOST)
-
-# ----------------------------------------------------------------------------
-# Get
-# ----------------------------------------------------------------------------
-
-$(BOOST_SOURCE):
-	@$(call targetinfo)
-	@$(call get, BOOST)
 
 # ----------------------------------------------------------------------------
 # Prepare
 # ----------------------------------------------------------------------------
 
-boost_prepare: $(STATEDIR)/boost.prepare
-
-BOOST_PATH	:=  PATH=$(CROSS_PATH)
-BOOST_ENV 	:=  $(CROSS_ENV)
-
-BOOST_JAM_JFLAG := $(PARALLELMFLAGS)
-ifeq ($(BOOST_JAM_JFLAG),-j)
-NCPUS := $(shell grep -cE '^(processor|cpu  )' /proc/cpuinfo)
-BOOST_JAM_JFLAG := -j$(shell echo $$(( $(NCPUS) * 2 )) )
+ifneq ($(PTXCONF_BOOST_INST_NOMT_DBG)$(PTXCONF_BOOST_INST_MT_DBG),)
+JAM_LIB_DEBUG	:= debug
+endif
+ifneq ($(PTXCONF_BOOST_INST_NOMT_RED)$(PTXCONF_BOOST_INST_MT_RED),)
+JAM_LIB_RELEASE	:= release
+endif
+ifneq ($(PTXCONF_BOOST_INST_NOMT_DBG)$(PTXCONF_BOOST_INST_NOMT_RED),)
+JAM_LIB_SINGLE	:= single
+endif
+ifneq ($(PTXCONF_BOOST_INST_MT_DBG)$(PTXCONF_BOOST_INST_MT_RED),)
+JAM_LIB_MULTI	:= multi
 endif
 
 # they reinvent their own wheel^Hmake: jam
 # -q: quit on error
 # -d: debug level, default=1
 BOOST_JAM	:= \
-	$(BOOST_DIR)/tools/jam/src/bjam \
-	$(BOOST_JAM_JFLAG) \
-	-d1 \
+	$(BOOST_DIR)/b2 \
+	--user-config=user-config.jam \
 	-q \
-	--toolset=gcc \
+	-d0 \
+	--layout=tagged \
 	-sNO_BZIP2=0 \
 	-sZLIB_INCLUDE=$(SYSROOT)/usr/include \
 	-sZLIB_LIBPATH=$(SYSROOT)/usr/lib \
-	variant=debug,profile \
-	threading=single,multi \
-	link=shared
+	variant=$(subst $(space),$(comma),$(strip $(JAM_LIB_DEBUG) $(JAM_LIB_RELEASE))) \
+	threading=$(subst $(space),$(comma),$(strip $(JAM_LIB_SINGLE) $(JAM_LIB_MULTI))) \
+	link=shared \
+	toolset=gcc-$(PTXCONF_ARCH_STRING) \
+	target-os=linux
+
+JAM_MAKE_OPT	:= \
+	$(PARALLELMFLAGS) \
+	stage
+
+JAM_INSTALL_OPT	:= \
+	install
 
 # boost doesn't provide "no library" choice. If the library list is empty, it
 # goes for all libraries. We start at least with date_time lib here to avoid
 # this
-BOOST_LIBRARIES	:= date_time
+BOOST_LIBRARIES-y				:= date_time
 
-ifdef PTXCONF_BOOST_FILESYSTEM
-BOOST_LIBRARIES += filesystem
-endif
-ifdef PTXCONF_BOOST_REGEX
-BOOST_LIBRARIES += regex
-endif
-ifdef PTXCONF_BOOST_THREAD
-BOOST_LIBRARIES += thread
-endif
-ifdef PTXCONF_BOOST_PROGRAM_OPTIONS
-BOOST_LIBRARIES += program_options
-endif
-ifdef PTXCONF_BOOST_SERIALIZATION
-BOOST_LIBRARIES += serialization
-endif
-ifdef PTXCONF_BOOST_SIGNALS
-BOOST_LIBRARIES += signals
-endif
-ifdef PTXCONF_BOOST_IOSTREAMS
-BOOST_LIBRARIES += iostreams
-endif
-ifdef PTXCONF_BOOST_WAVE
-BOOST_LIBRARIES += wave
-endif
-ifdef PTXCONF_BOOST_TEST
-BOOST_LIBRARIES += test
-endif
-ifdef PTXCONF_BOOST_GRAPH
-BOOST_LIBRARIES += graph
-endif
+BOOST_LIBRARIES-$(PTXCONF_BOOST_CHRONO)		+= chrono
+BOOST_LIBRARIES-$(PTXCONF_BOOST_CONTEXT)	+= context
+BOOST_LIBRARIES-$(PTXCONF_BOOST_DATE_TIME)	+= date_time
+BOOST_LIBRARIES-$(PTXCONF_BOOST_EXCEPTION)	+= exception
+BOOST_LIBRARIES-$(PTXCONF_BOOST_FILESYSTEM)	+= filesystem
+BOOST_LIBRARIES-$(PTXCONF_BOOST_GRAPH)		+= graph
+BOOST_LIBRARIES-$(PTXCONF_BOOST_GRAPH_PARALLEL)	+= graph_parallel
+BOOST_LIBRARIES-$(PTXCONF_BOOST_IOSTREAMS)	+= iostreams
+BOOST_LIBRARIES-$(PTXCONF_BOOST_LOCALE)		+= locale
+BOOST_LIBRARIES-$(PTXCONF_BOOST_MATH)		+= math
+BOOST_LIBRARIES-$(PTXCONF_BOOST_MPI)		+= mpi
+BOOST_LIBRARIES-$(PTXCONF_BOOST_PROGRAM_OPTIONS)+= program_options
+BOOST_LIBRARIES-$(PTXCONF_BOOST_PYTHON)		+= python
+BOOST_LIBRARIES-$(PTXCONF_BOOST_RANDOM)		+= random
+BOOST_LIBRARIES-$(PTXCONF_BOOST_REGEX)		+= regex
+BOOST_LIBRARIES-$(PTXCONF_BOOST_SERIALIZATION)	+= serialization
+BOOST_LIBRARIES-$(PTXCONF_BOOST_SIGNALS)	+= signals
+BOOST_LIBRARIES-$(PTXCONF_BOOST_SYSTEM)		+= system
+BOOST_LIBRARIES-$(PTXCONF_BOOST_TEST)		+= test
+BOOST_LIBRARIES-$(PTXCONF_BOOST_THREAD)		+= thread
+BOOST_LIBRARIES-$(PTXCONF_BOOST_TIMER)		+= timer
+BOOST_LIBRARIES-$(PTXCONF_BOOST_WAVE)		+= wave
 
-BOOST_CONF := \
-	--with-bjam="$(BOOST_JAM)" \
-	--prefix="$(SYSROOT)/usr" \
-	--with-libraries="$(subst $(space),$(comma),$(BOOST_LIBRARIES))" \
+BOOST_PATH	:= PATH=$(CROSS_PATH)
+BOOST_CONF_TOOL	:= NO
+BOOST_CONF_OPT	:= \
+	--with-toolset=gcc \
+	--prefix="$(PKGDIR)/$(BOOST)/usr" \
+	--with-libraries="$(subst $(space),$(comma),$(BOOST_LIBRARIES-y))" \
 	--without-icu
 
-$(STATEDIR)/boost.prepare: $(boost_prepare_deps_default)
+$(STATEDIR)/boost.prepare:
 	@$(call targetinfo)
-	@cd $(BOOST_DIR)/tools/jam/src && \
-		sh build.sh gcc && mv bin.*/bjam .; \
-	cd $(BOOST_DIR) && \
-		$(BOOST_PATH) \
-		./configure $(BOOST_CONF);
-	echo "using gcc : `PATH=$(CROSS_PATH) $(PTXCONF_COMPILER_PREFIX)g++ -dumpversion` : $(PTXCONF_COMPILER_PREFIX)g++ ;" > $(BOOST_DIR)/user-config.jam
-	@$(call touch)
-
-# ----------------------------------------------------------------------------
-# Install
-# ----------------------------------------------------------------------------
-
-$(STATEDIR)/boost.install:
-	@$(call targetinfo)
-	@$(call install, BOOST)
-	@find $(SYSROOT) -name boost -type d -exec cp -a {} $(SYSROOT)/usr/include \;;
+	cd $(BOOST_DIR) && ./bootstrap.sh $(BOOST_CONF_OPT)
+	@cd $(BOOST_DIR) && \
+		echo "using gcc : $(PTXCONF_ARCH_STRING) : $(CROSS_CXX) ;" > $(BOOST_DIR)/user-config.jam
+	@echo "all:"					>  $(BOOST_DIR)/Makefile
+	@echo "	@$(BOOST_JAM) $(JAM_MAKE_OPT)"		>> $(BOOST_DIR)/Makefile
+	@echo "install:"				>> $(BOOST_DIR)/Makefile
+	@echo "	@$(BOOST_JAM) $(JAM_INSTALL_OPT)"	>> $(BOOST_DIR)/Makefile
 	@$(call touch)
 
 # ----------------------------------------------------------------------------
@@ -132,22 +121,19 @@ $(STATEDIR)/boost.install:
 # date_time is append to libraries list as minimum, however we only install it
 # to target if it is really selected
 ifndef PTXCONF_BOOST_DATE_TIME
-BOOST_INST_LIBRARIES := $$( echo $(BOOST_LIBRARIES) | sed "s/date_time //g" )
+BOOST_INST_LIBRARIES := $(filter-out date_time,$(BOOST_LIBRARIES-y))
 else
-BOOST_INST_LIBRARIES := $(BOOST_LIBRARIES)
+BOOST_INST_LIBRARIES := $(BOOST_LIBRARIES-y)
 endif
 
 $(STATEDIR)/boost.targetinstall:
 	@$(call targetinfo)
 
 	@$(call install_init, boost)
-	@$(call install_fixup,boost,PACKAGE,boost)
-	@$(call install_fixup,boost,PRIORITY,optional)
-	@$(call install_fixup,boost,VERSION,$(BOOST_VERSION))
-	@$(call install_fixup,boost,SECTION,base)
-	@$(call install_fixup,boost,AUTHOR,"Robert Schwebel <r.schwebel\@pengutronix.de>")
-	@$(call install_fixup,boost,DEPENDS,)
-	@$(call install_fixup,boost,DESCRIPTION,missing)
+	@$(call install_fixup, boost,PRIORITY,optional)
+	@$(call install_fixup, boost,SECTION,base)
+	@$(call install_fixup, boost,AUTHOR,"Robert Schwebel <r.schwebel@pengutronix.de>")
+	@$(call install_fixup, boost,DESCRIPTION,missing)
 
 # iterate for selected libraries
 # trim whitespaces added by make and go for single .so files depending on which
@@ -155,58 +141,49 @@ $(STATEDIR)/boost.targetinstall:
 	@for BOOST_LIB in $(BOOST_INST_LIBRARIES); do \
 		read BOOST_LIB <<< $$BOOST_LIB; \
 		if [ ! -z $(PTXCONF_BOOST_INST_NOMT_DBG) ]; then \
-			for SO_FILE in `find $(BOOST_DIR)/bin.v2/libs/$$BOOST_LIB/ \
-				 -name "*.so.*" -type f -path "*debug*" ! -path "*threading*"`; do \
-				$(call install_copy, boost, 0, 0, 0644, $$SO_FILE,\
+			for SO_FILE in `find $(BOOST_PKGDIR) -name "libboost_$$BOOST_LIB*.so.*" \
+				 -type f -name "*-d*" ! -name "*-mt*"`; do \
+				$(call install_copy, boost, 0, 0, 0644, -,\
 					/usr/lib/$$(basename $$SO_FILE)); \
-			        $(call install_link, boost, \
-		                	$$(basename $$SO_FILE), \
-			        	/usr/lib/$$(echo `basename $$SO_FILE` | cut -f 1 -d .).so); \
+				$(call install_link, boost, \
+					$$(basename $$SO_FILE), \
+					/usr/lib/$$(echo `basename $$SO_FILE` | cut -f 1 -d .).so); \
 			done; \
 		fi; \
 		if [ ! -z $(PTXCONF_BOOST_INST_NOMT_RED) ]; then \
-			for SO_FILE in `find $(BOOST_DIR)/bin.v2/libs/$$BOOST_LIB/ \
-				 -name "*.so.*" -type f -path "*profile*" ! -path "*threading*"`; do \
-				$(call install_copy, boost, 0, 0, 0644, $$SO_FILE,\
+			for SO_FILE in `find $(BOOST_PKGDIR) -name "libboost_$$BOOST_LIB*.so.*" \
+				 -type f ! -name "*-d*" ! -name "*-mt*"`; do \
+				$(call install_copy, boost, 0, 0, 0644, -,\
 					/usr/lib/$$(basename $$SO_FILE)); \
-			        $(call install_link, boost, \
-		                	$$(basename $$SO_FILE), \
-			        	/usr/lib/$$(echo `basename $$SO_FILE` | cut -f 1 -d .).so); \
+				$(call install_link, boost, \
+					$$(basename $$SO_FILE), \
+					/usr/lib/$$(echo `basename $$SO_FILE` | cut -f 1 -d .).so); \
 			done; \
 		fi; \
 		if [ ! -z $(PTXCONF_BOOST_INST_MT_DBG) ]; then \
-			for SO_FILE in `find $(BOOST_DIR)/bin.v2/libs/$$BOOST_LIB/ \
-				 -name "*.so.*" -type f -path "*debug*" -path "*threading*"`; do \
-				$(call install_copy, boost, 0, 0, 0644, $$SO_FILE,\
+			for SO_FILE in `find $(BOOST_PKGDIR) -name "libboost_$$BOOST_LIB*.so.*" \
+				  -type f -name "*-d*" -name "*-mt*"`; do \
+				$(call install_copy, boost, 0, 0, 0644, -,\
 					/usr/lib/$$(basename $$SO_FILE)); \
-			        $(call install_link, boost, \
-		                	$$(basename $$SO_FILE), \
-			        	/usr/lib/$$(echo `basename $$SO_FILE` | cut -f 1 -d .).so); \
+				$(call install_link, boost, \
+					$$(basename $$SO_FILE), \
+					/usr/lib/$$(echo `basename $$SO_FILE` | cut -f 1 -d .).so); \
 			done; \
 		fi; \
 		if [ ! -z $(PTXCONF_BOOST_INST_MT_RED) ]; then \
-			for SO_FILE in `find $(BOOST_DIR)/bin.v2/libs/$$BOOST_LIB/ \
-				 -name "*.so.*" -type f -path "*profile*" -path "*threading*"`; do \
-				$(call install_copy, boost, 0, 0, 0644, $$SO_FILE,\
+			for SO_FILE in `find $(BOOST_PKGDIR) -name "libboost_$$BOOST_LIB*.so.*" \
+				 -type f ! -name "*-d*" -name "*-mt*"`; do \
+				$(call install_copy, boost, 0, 0, 0644, -,\
 					/usr/lib/$$(basename $$SO_FILE)); \
-			        $(call install_link, boost, \
-		                	$$(basename $$SO_FILE), \
-			        	/usr/lib/$$(echo `basename $$SO_FILE` | cut -f 1 -d .).so); \
+				$(call install_link, boost, \
+					$$(basename $$SO_FILE), \
+					/usr/lib/$$(echo `basename $$SO_FILE` | cut -f 1 -d .).so); \
 			done; \
 		fi; \
 	done
 
-	@$(call install_finish,boost)
+	@$(call install_finish, boost)
 
 	@$(call touch)
-
-# ----------------------------------------------------------------------------
-# Clean
-# ----------------------------------------------------------------------------
-
-boost_clean:
-	rm -rf $(STATEDIR)/boost.*
-	rm -rf $(PKGDIR)/boost_*
-	rm -rf $(BOOST_DIR)
 
 # vim: syntax=make
