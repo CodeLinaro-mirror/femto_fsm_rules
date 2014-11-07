@@ -65,7 +65,7 @@ $(STATEDIR)/mongoose.prepare:
 	@echo '## see mongoose docs for compilation flags: http://cesanta.com/docs/Embed.shtml' >> $(MONGOOSE_MAKEFILE)
 	@echo 'MONGOOSE_FLAGS = -DMONGOOSE_NO_AUTH -DMONGOOSE_NO_CGI -DMONGOOSE_NO_DAV \' >> $(MONGOOSE_MAKEFILE)
 	@echo '                 -DMONGOOSE_NO_DIRECTORY_LISTING -DMONGOOSE_NO_LOGGING \' >> $(MONGOOSE_MAKEFILE)
-	@echo '                 -DMONGOOSE_NO_SSI' >> $(MONGOOSE_MAKEFILE)
+	@echo '                 -DMONGOOSE_NO_SSI -DNS_ENABLE_IPV6' >> $(MONGOOSE_MAKEFILE)
 	@echo 'CFLAGS = -W -Wall -std=c99 -pedantic -g -O0 $$(COPT)' >> $(MONGOOSE_MAKEFILE)
 	@echo 'LINFLAGS = -ldl -pthread $$(CFLAGS)' >> $(MONGOOSE_MAKEFILE)
 	@echo 'LIB = _$$(PROG).so' >> $(MONGOOSE_MAKEFILE)
