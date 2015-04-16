@@ -115,19 +115,19 @@ $(STATEDIR)/libxmlrpc.targetinstall:
 	@$(call install_fixup, libxmlrpc,DESCRIPTION,missing)
 
 	@$(call install_copy, libxmlrpc, 0, 0, 0644, $(LIBXMLRPC_DIR)/src/libxmlrpc.so, $(PTXCONF_QCOM_LIB_INSTALL_PATH)/libxmlrpc.so, y)
-	$(call install_link, libxmlrpc, libxmlrpc.so, $(PTXCONF_QCOM_LIB_INSTALL_PATH)/libxmlrpc.so.$(LIBXMLRPC_LIBSUFFIX))
+	@$(call install_link, libxmlrpc, libxmlrpc.so, $(PTXCONF_QCOM_LIB_INSTALL_PATH)/libxmlrpc.so.$(LIBXMLRPC_LIBSUFFIX))
 
 	@$(call install_copy, libxmlrpc, 0, 0, 0644, $(LIBXMLRPC_DIR)/src/libxmlrpc_server_abyss.so, $(PTXCONF_QCOM_LIB_INSTALL_PATH)/libxmlrpc_server_abyss.so, y)
-	$(call install_link, libxmlrpc, libxmlrpc_server_abyss.so, $(PTXCONF_QCOM_LIB_INSTALL_PATH)/libxmlrpc_server_abyss.so.$(LIBXMLRPC_LIBSUFFIX))
+	@$(call install_link, libxmlrpc, libxmlrpc_server_abyss.so, $(PTXCONF_QCOM_LIB_INSTALL_PATH)/libxmlrpc_server_abyss.so.$(LIBXMLRPC_LIBSUFFIX))
 
 	@$(call install_copy, libxmlrpc, 0, 0, 0644, $(LIBXMLRPC_DIR)/lib/libutil/libxmlrpc_util.so, $(PTXCONF_QCOM_LIB_INSTALL_PATH)/libxmlrpc_util.so, y)
-	$(call install_link, libxmlrpc, libxmlrpc_util.so, $(PTXCONF_QCOM_LIB_INSTALL_PATH)/libxmlrpc_util.so.$(LIBXMLRPC_LIBSUFFIX))
+	@$(call install_link, libxmlrpc, libxmlrpc_util.so, $(PTXCONF_QCOM_LIB_INSTALL_PATH)/libxmlrpc_util.so.$(LIBXMLRPC_LIBSUFFIX))
 
 	@$(call install_copy, libxmlrpc, 0, 0, 0644, $(LIBXMLRPC_DIR)/src/libxmlrpc_server.so, $(PTXCONF_QCOM_LIB_INSTALL_PATH)/libxmlrpc_server.so, y)
-	$(call install_link, libxmlrpc, libxmlrpc_server.so, $(PTXCONF_QCOM_LIB_INSTALL_PATH)/libxmlrpc_server.so.$(LIBXMLRPC_LIBSUFFIX))
+	@$(call install_link, libxmlrpc, libxmlrpc_server.so, $(PTXCONF_QCOM_LIB_INSTALL_PATH)/libxmlrpc_server.so.$(LIBXMLRPC_LIBSUFFIX))
 
 	@$(call install_copy, libxmlrpc, 0, 0, 0644, $(LIBXMLRPC_DIR)/lib/abyss/src/libxmlrpc_abyss.so, $(PTXCONF_QCOM_LIB_INSTALL_PATH)/libxmlrpc_abyss.so, y)
-	$(call install_link, libxmlrpc, libxmlrpc_abyss.so, $(PTXCONF_QCOM_LIB_INSTALL_PATH)/libxmlrpc_abyss.so.$(LIBXMLRPC_LIBSUFFIX))
+	@$(call install_link, libxmlrpc, libxmlrpc_abyss.so, $(PTXCONF_QCOM_LIB_INSTALL_PATH)/libxmlrpc_abyss.so.$(LIBXMLRPC_LIBSUFFIX))
 
 	@$(call install_finish, libxmlrpc)
 

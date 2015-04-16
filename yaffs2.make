@@ -67,7 +67,7 @@ host-yaffs2_extract: $(STATEDIR)/host-yaffs2.extract
 $(STATEDIR)/host-yaffs2.extract: $(host-yaffs2_extract_deps_default)
 	@$(call targetinfo, $@)
 	@$(call clean, $(HOST_YAFFS2_DIR))
-	$(call extract, HOST_YAFFS2, $(HOST_BUILDDIR))
+	@$(call extract, HOST_YAFFS2, $(HOST_BUILDDIR))
 #if downloaded from cvs, create a symlink because
 # ptxdist expects yaffs2-2007-12-04
 	cd $(HOST_BUILDDIR) && ln -sf yaffs2 $(HOST_YAFFS2)
