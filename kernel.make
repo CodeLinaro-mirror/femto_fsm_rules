@@ -343,7 +343,7 @@ $(STATEDIR)/kernel.targetinstall:
 # e.g. oprofile
 #
 ifdef PTXCONF_KERNEL_VMLINUX
-	$(call install_copy, kernel, 0, 0, 0644, $(KERNEL_OBJDIR)/vmlinux, /boot/vmlinux, n)
+	@$(call install_copy, kernel, 0, 0, 0644, $(KERNEL_OBJDIR)/vmlinux, /boot/vmlinux, n)
 endif
 
 ifdef PTXCONF_KERNEL_INSTALL
@@ -399,7 +399,7 @@ ifdef PTXCONF_KERNEL_MODULES_INSTALL
 
 # XXX move to generic rootfs handler
 # install .init_enable core
-	$(call install_copy, kernel-modules, 0, 0, 0644, $(PTXDIST_WORKSPACE)/projectroot/.init_enable_core, /.init_enable_core, n)
+	@$(call install_copy, kernel-modules, 0, 0, 0644, $(PTXDIST_WORKSPACE)/projectroot/.init_enable_core, /.init_enable_core, n)
 
 ifeq ($(PTXCONF_GCOV_SUPPORT),y)
 # install gcov scripts into /home
