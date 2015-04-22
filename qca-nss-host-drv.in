@@ -1,0 +1,30 @@
+config QCA_NSS_HOST_DRV
+   bool
+   select KERNEL
+   default n
+   prompt "QCA NSS Driver set "
+   help
+	  Proprietary QCA NSS Drivers
+
+if QCA_NSS_HOST_DRV
+	config QCA_NSS_HOST_DRV_URL
+		string
+		default "file:///prj/femtotools/release/nss/"
+		prompt "Directory Location of source package"
+		help
+			Location of QCA NSS Driver set
+
+	config QCA_NSS_CUSTOM_FW
+		bool
+		default n
+		prompt "Use Custom NSS Firmware"
+		help
+			Use Custom Firmware Image for NSS
+
+	config QCA_NSS_FIRMWARE_URL
+		string
+		prompt "Directory Location of the Custom Firmware"
+		depends on QCA_NSS_CUSTOM_FW
+		help
+			Location of QCA NSS Custom Firmware Image eg:file://nss_proc/bin/
+endif
