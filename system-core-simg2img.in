@@ -1,0 +1,6 @@
+config SYSTEM_CORE_SIMG2IMG
+	bool
+	prompt "simg2img                          "
+	select ZLIB
+	help
+	  A tool to convart Sparse Image to RAW Image.
