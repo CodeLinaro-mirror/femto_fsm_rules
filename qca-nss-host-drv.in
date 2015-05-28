@@ -4,7 +4,7 @@ config QCA_NSS_HOST_DRV
    default n
    prompt "QCA NSS Driver set "
    help
-	  Proprietary QCA NSS Drivers
+	  QCA NSS Drivers
 
 if QCA_NSS_HOST_DRV
 	config QCA_NSS_HOST_DRV_URL
