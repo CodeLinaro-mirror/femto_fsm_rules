@@ -13,7 +13,7 @@ PACKAGES-$(PTXCONF_QCA_NSS_HOST_DRV) += qca-nss-host-drv
 #
 # Paths and names
 #
-QCA_NSS_HOST_DRV_VERSION            := 1.1.0
+QCA_NSS_HOST_DRV_VERSION            := 1.1.1
 QCA_NSS_HOST_DRV                    := qca-nss-host-drv-$(QCA_NSS_HOST_DRV_VERSION)
 QCA_NSS_HOST_DRV_MODULE_GMAC	   := qca-nss-gmac
 QCA_NSS_HOST_DRV_MODULE_DRV	   := qca-nss-drv
@@ -45,6 +45,7 @@ QCA_NSS_HOST_DRV_BUILD_TOOLS:= \
 	LD=$(PTXCONF_COMPILER_PREFIX)ld \
 	CC=$(PTXCONF_COMPILER_PREFIX)gcc
 
+export QCA_NSS_HOST_DRV_VERSION
 # ----------------------------------------------------------------------------
 # Get
 # ----------------------------------------------------------------------------
@@ -141,10 +142,6 @@ $(STATEDIR)/qca-nss-host-drv.targetinstall:
 ifdef PTXCONF_QCA_NSS_HOST_DRV
 	$(call install_copy, qca-nss-host-drv, 0, 0, 0644, $(MODULE_TARGET_PATH)/qca-nss-gmac.ko, $(MODULE_INSTALL_PATH)/kernel/drivers/qca-nss-gmac.ko, n)
 	$(call install_copy, qca-nss-host-drv, 0, 0, 0644, $(MODULE_TARGET_PATH)/qca-nss-drv.ko, $(MODULE_INSTALL_PATH)/kernel/drivers/qca-nss-drv.ko, n)
-	$(call install_copy, qca-nss-host-drv, 0, 0, 0644, $(MODULE_TARGET_PATH)/qca-nss-ipsecmgr.ko, $(MODULE_INSTALL_PATH)/kernel/drivers/qca-nss-ipsecmgr.ko, n)
-	$(call install_copy, qca-nss-host-drv, 0, 0, 0644, $(MODULE_TARGET_PATH)/qca-nss-crypto.ko, $(MODULE_INSTALL_PATH)/kernel/drivers/qca-nss-crypto.ko, n)
-	$(call install_copy, qca-nss-host-drv, 0, 0, 0644, $(MODULE_TARGET_PATH)/qca-nss-crypto-tool.ko, $(MODULE_INSTALL_PATH)/kernel/drivers/qca-nss-crypto-tool.ko, n)
-	$(call install_copy, qca-nss-host-drv, 0, 0, 0644, $(MODULE_TARGET_PATH)/qca-nss-netlink.ko, $(MODULE_INSTALL_PATH)/kernel/drivers/qca-nss-netlink.ko, n)
 ifneq ($(PTXCONF_QCA_NSS_HOST_DRV_FIRMWARE_URL),)
 	cp $(PTXCONF_QCA_NSS_HOST_DRV_FIRMWARE_URL)/femto.bin $(IMAGEDIR)/.
 endif
