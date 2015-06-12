@@ -13,7 +13,7 @@ PACKAGES-$(PTXCONF_QCA_NSS_HOST_DRV) += qca-nss-host-drv
 #
 # Paths and names
 #
-QCA_NSS_HOST_DRV_VERSION            := 1.1.1
+QCA_NSS_HOST_DRV_VERSION            := 1.1.3
 QCA_NSS_HOST_DRV                    := qca-nss-host-drv-$(QCA_NSS_HOST_DRV_VERSION)
 QCA_NSS_HOST_DRV_MODULE_GMAC	   := qca-nss-gmac
 QCA_NSS_HOST_DRV_MODULE_DRV	   := qca-nss-drv
@@ -69,8 +69,6 @@ ifeq ($(wildcard $(BUILDDIR)/nss_code_source.txt),)
 endif
 	cp $(BUILDDIR)/$(QCA_NSS_HOST_DRV)/$(QCA_NSS_HOST_DRV_MODULE_GMAC)/ipq806x/exports/*.h $(PTXCONF_SYSROOT_TARGET)/include
 	cp $(BUILDDIR)/$(QCA_NSS_HOST_DRV)/$(QCA_NSS_HOST_DRV_MODULE_DRV)/exports/*.h $(PTXCONF_SYSROOT_TARGET)/include
-	cp $(BUILDDIR)/$(QCA_NSS_HOST_DRV)/$(QCA_NSS_HOST_DRV_MODULE_CRYPTO)/include/*.h $(PTXCONF_SYSROOT_TARGET)/include
-	cp $(BUILDDIR)/$(QCA_NSS_HOST_DRV)/$(QCA_NSS_HOST_DRV_MODULE_CLIENTS)/netlink/include/*.h $(PTXCONF_SYSROOT_TARGET)/include
 	@$(call touch, $@)
 
 # ----------------------------------------------------------------------------
@@ -95,13 +93,7 @@ ifdef PTXCONF_QCA_NSS_HOST_DRV
 	 mv Makefile Makefile.orig;      \
          cp -a Makefile.fsm Makefile;    \
          $(MAKEARCH) -C $(MODULE_BUILD_HEADERS_PATH) M=`pwd` modules;    \
-         mv Makefile.orig Makefile;	\
-	 cp $(QCA_NSS_HOST_DRV_DIR)/$(QCA_NSS_HOST_DRV_MODULE_DRV)/Module.symvers $(QCA_NSS_HOST_DRV_DIR)/$(QCA_NSS_HOST_DRV_MODULE_CRYPTO);	\
-	 cd $(QCA_NSS_HOST_DRV_DIR)/$(QCA_NSS_HOST_DRV_MODULE_CRYPTO);	\
-	 $(MAKEARCH) -C $(MODULE_BUILD_HEADERS_PATH) M=`pwd` modules;	\
-	 cp $(QCA_NSS_HOST_DRV_DIR)/$(QCA_NSS_HOST_DRV_MODULE_CRYPTO)/Module.symvers $(QCA_NSS_HOST_DRV_DIR)/$(QCA_NSS_HOST_DRV_MODULE_CLIENTS);	\
-	 cd $(QCA_NSS_HOST_DRV_DIR)/$(QCA_NSS_HOST_DRV_MODULE_CLIENTS);	\
-	 $(MAKEARCH) -C $(MODULE_BUILD_HEADERS_PATH) M=`pwd` modules;);
+         mv Makefile.orig Makefile;);
 
 endif
 
@@ -116,10 +108,6 @@ ifdef PTXCONF_QCA_NSS_HOST_DRV
 	mkdir -p $(MODULE_TARGET_PATH)/kernel
 	$(PTXCONF_COMPILER_PREFIX)strip --strip-debug -o $(MODULE_TARGET_PATH)/qca-nss-gmac.ko $(QCA_NSS_HOST_DRV_DIR)/$(QCA_NSS_HOST_DRV_MODULE_GMAC)/ipq806x/qca-nss-gmac.ko
 	$(PTXCONF_COMPILER_PREFIX)strip --strip-debug -o $(MODULE_TARGET_PATH)/qca-nss-drv.ko $(QCA_NSS_HOST_DRV_DIR)/$(QCA_NSS_HOST_DRV_MODULE_DRV)/qca-nss-drv.ko
-	$(PTXCONF_COMPILER_PREFIX)strip --strip-debug -o $(MODULE_TARGET_PATH)/qca-nss-ipsecmgr.ko $(QCA_NSS_HOST_DRV_DIR)/$(QCA_NSS_HOST_DRV_MODULE_CLIENTS)/nss_ipsecmgr.ko
-	$(PTXCONF_COMPILER_PREFIX)strip --strip-debug -o $(MODULE_TARGET_PATH)/qca-nss-crypto.ko $(QCA_NSS_HOST_DRV_DIR)/$(QCA_NSS_HOST_DRV_MODULE_CRYPTO)/src/qca-nss-crypto.ko
-	$(PTXCONF_COMPILER_PREFIX)strip --strip-debug -o $(MODULE_TARGET_PATH)/qca-nss-crypto-tool.ko $(QCA_NSS_HOST_DRV_DIR)/$(QCA_NSS_HOST_DRV_MODULE_CRYPTO)/tool/qca-nss-crypto-tool.ko
-	$(PTXCONF_COMPILER_PREFIX)strip --strip-debug -o $(MODULE_TARGET_PATH)/qca-nss-netlink.ko $(QCA_NSS_HOST_DRV_DIR)/$(QCA_NSS_HOST_DRV_MODULE_CLIENTS)/netlink/qca-nss-netlink.ko
 endif
 
 	@$(call touch)
