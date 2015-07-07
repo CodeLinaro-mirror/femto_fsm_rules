@@ -21,10 +21,9 @@ QCA_NSS_HOST_DRV_MODULE_CRYPTO	   := qca-nss-crypto
 QCA_NSS_HOST_DRV_MODULE_CLIENTS	   := qca-nss-clients
 QCA_NSS_HOST_DRV_MODULE_USER	   := qca-nss-cfi
 QCA_NSS_HOST_DRV_BIN_INSTALL_PATH   := "/sbin"
-QCA_NSS_HOST_DRV_FORMAT             := tar.gz
-QCA_NSS_HOST_DRV_URL                := $(PTXCONF_QCA_NSS_HOST_DRV_URL)/$(QCA_NSS_HOST_DRV).$(QCA_NSS_HOST_DRV_FORMAT)
+QCA_NSS_HOST_DRV_SRCDIR		    := $(PTXDIST_WORKSPACE)/../opensource/qca
+QCA_NSS_HOST_DRV_URL                := file://$(QCA_NSS_HOST_DRV_SRCDIR)
 QCA_NSS_HOST_DRV_DIR                := $(BUILDDIR)/$(QCA_NSS_HOST_DRV)
-QCA_NSS_HOST_DRV_SOURCE             := $(SRCDIR)/$(QCA_NSS_HOST_DRV).$(QCA_NSS_HOST_DRV_FORMAT)
 
 MODULE_BUILD_HEADERS_PATH := $(PTXDIST_PLATFORMDIR)/build-target/kernel
 
@@ -61,14 +60,11 @@ $(STATEDIR)/qca-nss-host-drv.get:
 $(STATEDIR)/qca-nss-host-drv.extract:
 	@$(call targetinfo, $@)
 	@$(call clean, $(QCA_NSS_HOST_DRV_DIR))
-ifneq ($(wildcard $(QCA_NSS_HOST_DRV_DIR)),)
-	mkdir -p $(QCA_NSS_HOST_DRV_DIR)
-endif
-ifeq ($(wildcard $(BUILDDIR)/nss_code_source.txt),)
-	tar -xvzf $(SRCDIR)/$(QCA_NSS_HOST_DRV).$(QCA_NSS_HOST_DRV_FORMAT) -C $(BUILDDIR)
-endif
-	cp $(BUILDDIR)/$(QCA_NSS_HOST_DRV)/$(QCA_NSS_HOST_DRV_MODULE_GMAC)/ipq806x/exports/*.h $(PTXCONF_SYSROOT_TARGET)/include
-	cp $(BUILDDIR)/$(QCA_NSS_HOST_DRV)/$(QCA_NSS_HOST_DRV_MODULE_DRV)/exports/*.h $(PTXCONF_SYSROOT_TARGET)/include
+
+	cp -r $(QCA_NSS_HOST_DRV_SRCDIR) $(QCA_NSS_HOST_DRV_DIR)
+
+	cp $(QCA_NSS_HOST_DRV_DIR)/$(QCA_NSS_HOST_DRV_MODULE_GMAC)/ipq806x/exports/*.h $(PTXCONF_SYSROOT_TARGET)/include
+	cp $(QCA_NSS_HOST_DRV_DIR)/$(QCA_NSS_HOST_DRV_MODULE_DRV)/exports/*.h $(PTXCONF_SYSROOT_TARGET)/include
 	@$(call touch, $@)
 
 # ----------------------------------------------------------------------------
