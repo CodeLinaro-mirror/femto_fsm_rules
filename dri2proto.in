@@ -1,5 +1,0 @@
-config DRI2PROTO
-	tristate
-	prompt "dri2proto"
-	help
-	  FIXME
