@@ -16,8 +16,8 @@ PACKAGES-$(PTXCONF_BUSYBOX) += busybox
 #
 # Paths and names
 #
-BUSYBOX_VERSION	:= 1.21.0
-BUSYBOX_MD5	:= d613f2e4b580305c1de8691f7b84285e
+BUSYBOX_VERSION	:= 1.23.1
+BUSYBOX_MD5	:= 5c94d6301a964cd91619bd4d74605245
 BUSYBOX		:= busybox-$(BUSYBOX_VERSION)
 BUSYBOX_SUFFIX	:= tar.bz2
 BUSYBOX_URL	:= http://www.busybox.net/downloads/$(BUSYBOX).$(BUSYBOX_SUFFIX)
@@ -55,7 +55,7 @@ BUSYBOX_MAKE_OPT := \
 
 BUSYBOX_MAKE_ENV := \
 	$(CROSS_ENV) \
-	CFLAGS="-isysroot=/dev/null -I `readlink -f $(BUILDDIR)/../selected_toolchain`/../arm-none-linux-gnueabi/libc/usr/include" \
+	CFLAGS="-I$(KERNEL_HEADERS_INCLUDE_DIR)" \
 	SKIP_STRIP=y
 
 BUSYBOX_INSTALL_ENV := \
@@ -163,6 +163,16 @@ ifneq ($(call remove_quotes,$(PTXCONF_BUSYBOX_TELNETD_BBINIT_LINK)),)
 endif
 endif
 
+ifdef PTXCONF_BUSYBOX_UDHCPD_STARTSCRIPT
+	@$(call install_alternative, busybox, 0, 0, 0755, /etc/init.d/udhcpd)
+
+ifneq ($(call remove_quotes,$(PTXCONF_BUSYBOX_UDHCPD_BBINIT_LINK)),)
+	@$(call install_link, busybox, \
+		../init.d/udhcpd, \
+		/etc/rc.d/$(PTXCONF_BUSYBOX_UDHCPD_BBINIT_LINK))
+endif
+endif
+
 ifdef PTXCONF_BUSYBOX_SYSLOGD_STARTSCRIPT
 	@$(call install_alternative, busybox, 0, 0, 0755, /etc/init.d/syslogd)
 
@@ -220,6 +230,10 @@ endif
 
 ifdef PTXCONF_BUSYBOX_FEATURE_MDEV_CONF
 	@$(call install_alternative, busybox, 0, 0, 0644, /etc/mdev.conf)
+endif
+
+ifdef PTXCONF_BUSYBOX_UDHCPD
+	@$(call install_alternative, busybox, 0, 0, 0644, /etc/udhcpd.conf)
 endif
 
 ifdef PTXCONF_BUSYBOX_UDHCPC

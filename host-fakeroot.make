@@ -17,8 +17,8 @@ HOST_PACKAGES-$(PTXCONF_HOST_FAKEROOT) += host-fakeroot
 #
 # Paths and names
 #
-HOST_FAKEROOT_VERSION	:= 1.14.4
-HOST_FAKEROOT_MD5	:= bea628be77838aaa7323a2f7601c2d7e
+HOST_FAKEROOT_VERSION  := 1.18.4
+HOST_FAKEROOT_MD5      := 706171d8d520b1ca1576ac73f2ceb4f3
 HOST_FAKEROOT_SUFFIX	:= tar.bz2
 HOST_FAKEROOT		:= fakeroot-$(HOST_FAKEROOT_VERSION)
 HOST_FAKEROOT_TARBALL	:= fakeroot_$(HOST_FAKEROOT_VERSION).orig.$(HOST_FAKEROOT_SUFFIX)
@@ -27,22 +27,22 @@ HOST_FAKEROOT_SOURCE	:= $(SRCDIR)/$(HOST_FAKEROOT_TARBALL)
 HOST_FAKEROOT_DIR	:= $(HOST_BUILDDIR)/$(HOST_FAKEROOT)
 
 # Build directories for 32-bit and 64-bit x86 architectures
-HOST_FAKEROOT_DIR32 := $(HOST_FAKEROOT_DIR)/build32
-HOST_FAKEROOT_DIR64 := $(HOST_FAKEROOT_DIR)/build64
+HOST_FAKEROOT_BLD_DIR32 := $(HOST_FAKEROOT_DIR)/build32
+HOST_FAKEROOT_BLD_DIR64 := $(HOST_FAKEROOT_DIR)/build64
 
 # ----------------------------------------------------------------------------
 # Prepare
 # ----------------------------------------------------------------------------
 
 # Arguments to configure script for 32-bit builds
-FAKEROOT_CONF32 := \
+HOST_FAKEROOT_CONF32_OPT := \
 	$(HOST_AUTOCONF) \
 	--libdir=/lib32/libfakeroot \
 	--host=i686-unknown-linux-gnu \
 	CFLAGS="-m32" CXXFLAGS="-m32" CPPFLAGS="-m32"
 
 # Arguments to configure script for 64-bit builds
-FAKEROOT_CONF64 := \
+HOST_FAKEROOT_CONF64_OPT := \
 	$(HOST_AUTOCONF) \
 	--libdir=/lib64/libfakeroot \
 	--host=x86_64-unknown-linux-gnu \
@@ -63,15 +63,15 @@ FAKEROOT_CONF64 := \
 # directories.
 $(STATEDIR)/host-fakeroot.prepare:
 	@$(call targetinfo)
-	mkdir -p $(HOST_FAKEROOT_DIR32)
-	mkdir -p $(HOST_FAKEROOT_DIR64)
-	cd $(HOST_FAKEROOT_DIR32) && ../configure $(FAKEROOT_CONF32)
-	cd $(HOST_FAKEROOT_DIR64) && ../configure $(FAKEROOT_CONF64)
+	mkdir -p $(HOST_FAKEROOT_BLD_DIR32)
+	mkdir -p $(HOST_FAKEROOT_BLD_DIR64)
+	cd $(HOST_FAKEROOT_BLD_DIR32) && ../configure $(HOST_FAKEROOT_CONF32_OPT)
+	cd $(HOST_FAKEROOT_BLD_DIR64) && ../configure $(HOST_FAKEROOT_CONF64_OPT)
 	cd $(HOST_FAKEROOT_DIR); \
 		echo 'all:' > Makefile; \
 		echo '%:' >> Makefile; \
-		echo -e '\tmake -C $(HOST_FAKEROOT_DIR32) $$@' >> Makefile; \
-		echo -e '\tmake -C $(HOST_FAKEROOT_DIR64) $$@' >> Makefile
+		echo -e '\tmake -C $(HOST_FAKEROOT_BLD_DIR32) $$@' >> Makefile; \
+		echo -e '\tmake -C $(HOST_FAKEROOT_BLD_DIR64) $$@' >> Makefile
 	@$(call touch)
 
 # ----------------------------------------------------------------------------

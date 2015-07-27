@@ -18,8 +18,8 @@ PACKAGES-$(PTXCONF_LIBXML2) += libxml2
 #
 # Paths and names
 #
-LIBXML2_VERSION	:= 2.9.1
-LIBXML2_MD5	:= 9c0cfef285d5c4a5c80d00904ddab380
+LIBXML2_VERSION	:= 2.9.2
+LIBXML2_MD5	:= 9e6a9aca9d155737868b3dc5fd82f788
 LIBXML2		:= libxml2-$(LIBXML2_VERSION)
 LIBXML2_SUFFIX	:= tar.gz
 LIBXML2_SOURCE	:= $(SRCDIR)/$(LIBXML2).$(LIBXML2_SUFFIX)
@@ -27,8 +27,7 @@ LIBXML2_DIR	:= $(BUILDDIR)/$(LIBXML2)
 LIBXML2_LICENSE	:= MIT
 
 LIBXML2_URL := \
-	ftp://xmlsoft.org/libxml2/$(LIBXML2).$(LIBXML2_SUFFIX) \
-	ftp://xmlsoft.org/libxml2/old/$(LIBXML2).$(LIBXML2_SUFFIX)
+	http://xmlsoft.org/sources/$(LIBXML2).$(LIBXML2_SUFFIX)
 
 # ----------------------------------------------------------------------------
 # Prepare
@@ -36,7 +35,6 @@ LIBXML2_URL := \
 
 LIBXML2_PATH	:= PATH=$(CROSS_PATH)
 LIBXML2_ENV	:= $(CROSS_ENV)
-LIBXML2_XML2_CONFIG := $(LIBXML2_DIR)/xml2-config.in
 
 #
 # autoconf
@@ -55,8 +53,10 @@ LIBXML2_AUTOCONF := \
 	--$(call ptx/wwo, PTXCONF_LIBXML2_HISTORY)-history \
 	--$(call ptx/wwo, PTXCONF_LIBXML2_HTML)-html \
 	--$(call ptx/wwo, PTXCONF_LIBXML2_HTTP)-http \
+	--without-icu \
 	--$(call ptx/wwo, PTXCONF_LIBXML2_ISO8859X)-iso8859x \
 	--$(call ptx/wwo, PTXCONF_LIBXML2_LEGACY)-legacy \
+	--$(call ptx/wwo, PTXCONF_LIBXML2_LZMA)-lzma \
 	--$(call ptx/wwo, PTXCONF_LIBXML2_MEM_DEBUG)-mem-debug \
 	--$(call ptx/wwo, PTXCONF_LIBXML2_MINIMUM)-minimum \
 	--$(call ptx/wwo, PTXCONF_LIBXML2_OUTPUT)-output \
@@ -97,16 +97,6 @@ else
 LIBXML2_AUTOCONF += --without-zlib
 endif
 
-#
-# Replace the prefix line for xml2-config.in file
-#
-$(STATEDIR)/libxml2.prepare:
-	@$(call targetinfo, $@)
-	sed -i -e 's/prefix=@prefix@/prefix=$${SYSROOT}@prefix@/' $(LIBXML2_XML2_CONFIG)
-	cd $(LIBXML2_DIR) && \
-                $(LIBXML2_PATH) $(LIBXML2_ENV) \
-                ./configure $(LIBXML2_AUTOCONF)
-	@$(call touch, $@)
 # ----------------------------------------------------------------------------
 # Target-Install
 # ----------------------------------------------------------------------------

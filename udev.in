@@ -1,8 +1,7 @@
 ## SECTION=shell_and_console
 menuconfig UDEV
 	tristate
-	prompt "udev"
-	select KERNEL
+	prompt "udev                          "
 	select ROOTFS_DEV
 	select ROOTFS_RUN	if !UDEV_LEGACY
 	select LIBC_RT
@@ -33,9 +32,9 @@ menuconfig UDEV
 
 if UDEV
 
-if !SYSTEMD
+if SYSTEMD = no
 
-menu "build options"
+menu "build options                 "
 
 config UDEV_LEGACY
 	bool
@@ -63,11 +62,12 @@ endmenu
 
 endif
 
-menu "install options"
+menu "install options               "
 
 config UDEV_ETC_CONF
 	bool
 	default y
+	depends on !SYSTEMD
 	prompt "install udev.conf"
 	help
 	  Installs /etc/udev/udev.conf. If you don't wish to install the
@@ -86,6 +86,7 @@ config UDEV_DRIVERS_RULES
 
 config UDEV_KEYMAPS
 	bool
+	depends on !SYSTEMD
 	prompt "install keymaps"
 	help
 	  This will install the keymaps shipped with udev. These are mostly
@@ -126,7 +127,7 @@ config UDEV_STARTSCRIPT
 
 endmenu
 
-menu "persistent device node links"
+menu "persistent device node links  "
 
 config UDEV_PERSISTENT_ATA
 	bool
@@ -141,9 +142,9 @@ config UDEV_PERSISTENT_EDD
 	depends on UDEV_LEGACY
 	prompt "BIOS EDD data"
 
-if !SYSTEMD
 config UDEV_PERSISTENT_GENERATOR
 	bool
+	depends on SYSTEMD = n
 	prompt "cd / network generator"
 	help
 	  This will generate udev-based persistent naming rules for
@@ -152,12 +153,13 @@ config UDEV_PERSISTENT_GENERATOR
 
 config UDEV_PERSISTENT_PCI
 	bool
+	depends on SYSTEMD = n
 	prompt "pci"
 
 config UDEV_PERSISTENT_USB
 	bool
+	depends on SYSTEMD = n
 	prompt "usb"
-endif
 
 config UDEV_PERSISTENT_SCSI
 	bool
@@ -169,7 +171,7 @@ config UDEV_PERSISTENT_V4L
 
 endmenu
 
-menu "misc helper"
+menu "misc helper                   "
 
 config UDEV_ACCELEROMETER
 	bool

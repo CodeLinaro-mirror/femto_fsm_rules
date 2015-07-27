@@ -15,6 +15,7 @@ PACKAGES-$(PTXCONF_LKSCTP_TOOLS) += lksctp-tools
 #
 LKSCTP_TOOLS_VERSION        := 1.0.16
 LKSCTP_TOOLS_PREFIX         := lksctp-tools
+LKSCTP_TOOLS_MD5            := 708bb0b5a6806ad6e8d13c55b067518e
 LKSCTP_TOOLS                := $(LKSCTP_TOOLS_PREFIX)-$(LKSCTP_TOOLS_VERSION)
 LKSCTP_TOOLS_SUFFIX         := tar.gz
 LKSCTP_TOOLS_URL            := http://sourceforge.net/projects/lksctp/files/lksctp-tools/$(LKSCTP_TOOLS).$(LKSCTP_TOOLS_SUFFIX)
@@ -82,9 +83,9 @@ $(STATEDIR)/lksctp-tools.install:
 	@mkdir -p $(PTXCONF_SYSROOT_TARGET)/usr/include/netinet
 	@cp -f $(LKSCTP_TOOLS_DIR)/$(LKSCTP_TOOLS)/src/include/netinet/sctp.h $(PTXCONF_SYSROOT_TARGET)/usr/include/netinet/
 	@cp -f $(LKSCTP_TOOLS_DIR)/$(LKSCTP_TOOLS)/src/lib/.libs/libsctp.so.1.0.16 $(PTXCONF_SYSROOT_TARGET)/usr/lib
-	@ln -s $(PTXCONF_SYSROOT_TARGET)/usr/lib/libsctp.so.1.0.16 \
+	@ln -sf $(PTXCONF_SYSROOT_TARGET)/usr/lib/libsctp.so.1.0.16 \
 		$(PTXCONF_SYSROOT_TARGET)/usr/lib/libsctp.so.1
-	@ln -s $(PTXCONF_SYSROOT_TARGET)/usr/lib/libsctp.so.1.0.16 \
+	@ln -sf $(PTXCONF_SYSROOT_TARGET)/usr/lib/libsctp.so.1.0.16 \
 		$(PTXCONF_SYSROOT_TARGET)/usr/lib/libsctp.so
 	@$(call touch, $@)
 

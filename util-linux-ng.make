@@ -17,11 +17,12 @@ PACKAGES-$(PTXCONF_UTIL_LINUX_NG) += util-linux-ng
 #
 # Paths and names
 #
-UTIL_LINUX_NG_VERSION	:= 2.22.2
-UTIL_LINUX_NG_MD5	:= 3e379b4d8b9693948d751c154614c73e
+UTIL_LINUX_NG_VERSION	:= 2.26.2
+UTIL_LINUX_NG_MAJOR_VERSION	:= 2.26
+UTIL_LINUX_NG_MD5	:= 9bdf368c395f1b70325d0eb22c7f48fb
 UTIL_LINUX_NG		:= util-linux-$(UTIL_LINUX_NG_VERSION)
-UTIL_LINUX_NG_SUFFIX	:= tar.bz2
-UTIL_LINUX_NG_URL	:= $(call ptx/mirror, KERNEL, utils/util-linux/v2.22/$(UTIL_LINUX_NG).$(UTIL_LINUX_NG_SUFFIX))
+UTIL_LINUX_NG_SUFFIX	:= tar.xz
+UTIL_LINUX_NG_URL	:= $(call ptx/mirror, KERNEL, utils/util-linux/v$(UTIL_LINUX_NG_MAJOR_VERSION)/$(UTIL_LINUX_NG).$(UTIL_LINUX_NG_SUFFIX))
 UTIL_LINUX_NG_SOURCE	:= $(SRCDIR)/$(UTIL_LINUX_NG).$(UTIL_LINUX_NG_SUFFIX)
 UTIL_LINUX_NG_DIR	:= $(BUILDDIR)/$(UTIL_LINUX_NG)
 UTIL_LINUX_NG_LICENSE	:= GPLv2, GPLv2+, GPLv3+, LGPLv2+, BSD, public_domain
@@ -30,8 +31,7 @@ UTIL_LINUX_NG_LICENSE	:= GPLv2, GPLv2+, GPLv3+, LGPLv2+, BSD, public_domain
 # Prepare
 # ----------------------------------------------------------------------------
 
-UTIL_LINUX_NG_PATH	:= PATH=$(CROSS_PATH)
-UTIL_LINUX_NG_ENV 	:= \
+UTIL_LINUX_NG_CONF_ENV	:= \
 	$(CROSS_ENV) \
 	$(call ptx/ncurses, PTXCONF_UTIL_LINUX_NG_USES_NCURSES) \
 	scanf_cv_type_modifier=as \
@@ -43,7 +43,8 @@ UTIL_LINUX_NG_ENV 	:= \
 #
 # autoconf
 #
-UTIL_LINUX_NG_AUTOCONF := \
+UTIL_LINUX_NG_CONF_TOOL	:= autoconf
+UTIL_LINUX_NG_CONF_OPT	:= \
 	$(CROSS_AUTOCONF_USR) \
 	--enable-shared \
 	--disable-static \
@@ -52,30 +53,35 @@ UTIL_LINUX_NG_AUTOCONF := \
 	--disable-nls \
 	--disable-rpath \
 	--disable-static-programs \
+	--enable-all-programs=undefined \
 	--enable-tls \
-	--disable-most-builds \
 	--$(call ptx/endis, PTXCONF_UTIL_LINUX_NG_LIBUUID)-libuuid \
 	--$(call ptx/endis, PTXCONF_UTIL_LINUX_NG_LIBBLKID)-libblkid \
 	--$(call ptx/endis, PTXCONF_UTIL_LINUX_NG_LIBMOUNT)-libmount \
-	--disable-deprecated-mount \
+	--$(call ptx/endis, PTXCONF_UTIL_LINUX_NG_LIBSMARTCOLS)-libsmartcols \
 	--$(call ptx/endis, PTXCONF_UTIL_LINUX_NG_MOUNT)-mount \
-	--disable-losetup \
+	--$(call ptx/endis, PTXCONF_UTIL_LINUX_NG_LOSETUP)-losetup \
 	--$(call ptx/endis, PTXCONF_UTIL_LINUX_NG_FSCK)-fsck \
 	--$(call ptx/endis, PTXCONF_UTIL_LINUX_NG_PARTX_TOOLS)-partx \
 	--$(call ptx/endis, PTXCONF_UTIL_LINUX_NG_UUIDD)-uuidd \
 	--$(call ptx/endis, PTXCONF_UTIL_LINUX_NG_MOUNTPOINT)-mountpoint \
 	--disable-fallocate \
 	--disable-unshare \
-	--disable-arch \
-	--$(call ptx/endis, PTXCONF_UTIL_LINUX_NG_DDATE)-ddate \
+	--disable-nsenter \
+	--disable-setpriv \
 	--disable-eject \
 	--$(call ptx/endis, PTXCONF_UTIL_LINUX_NG_AGETTY)-agetty \
 	--disable-cramfs \
+	--disable-bfs \
+	--disable-minix \
+	--disable-fdformat \
+	--$(call ptx/endis, PTXCONF_UTIL_LINUX_NG_HWCLOCK)-hwclock \
 	--disable-wdctl \
 	--disable-switch_root \
 	--disable-pivot_root \
-	--disable-elvtune \
+	--disable-tunelp \
 	--disable-kill \
+	--disable-deprecated-last \
 	--disable-last \
 	--disable-utmpdump \
 	--$(call ptx/endis, PTXCONF_UTIL_LINUX_NG_LINE)-line \
@@ -85,21 +91,28 @@ UTIL_LINUX_NG_AUTOCONF := \
 	--disable-reset \
 	--disable-vipw \
 	--disable-newgrp \
+	--disable-chfn-chsh-password \
 	--disable-chfn-chsh \
 	--disable-chsh-only-listed \
 	--disable-login \
 	--disable-login-chown-vcs \
 	--disable-login-stat-mail \
+	--disable-nologin \
 	--disable-sulogin \
 	--disable-su \
+	--disable-runuser \
+	--disable-ul \
+	--disable-more \
+	--$(call ptx/endis, PTXCONF_UTIL_LINUX_NG_SETTERM)-setterm \
+	--disable-pg \
 	--$(call ptx/endis, PTXCONF_UTIL_LINUX_NG_SCHEDUTILS)-schedutils \
 	--disable-wall \
 	--disable-write \
-	--disable-chkdupexe \
-	--disable-socket-activation \
+	--disable-bash-completion \
+	--disable-pylibmount \
 	--disable-pg-bell \
-	--enable-require-password \
 	--disable-use-tty-group \
+	--disable-sulogin-emergency-mount \
 	--disable-makeinstall-chown \
 	--disable-makeinstall-setuid \
 	--without-libiconv-prefix \
@@ -109,7 +122,12 @@ UTIL_LINUX_NG_AUTOCONF := \
 	--without-udev \
 	--$(call ptx/wwo, PTXCONF_UTIL_LINUX_NG_USES_NCURSES)-ncurses \
 	--without-slang \
-	--without-utempter
+	--without-utempter \
+	--without-user \
+	--without-systemd \
+	--with-systemdsystemunitdir=/lib/systemd/system \
+	--without-smack \
+	--without-python
 
 # ----------------------------------------------------------------------------
 # Target-Install
@@ -124,14 +142,24 @@ $(STATEDIR)/util-linux-ng.targetinstall:
 	@$(call install_fixup, util-linux-ng,AUTHOR,"Robert Schwebel <r.schwebel@pengutronix.de>")
 	@$(call install_fixup, util-linux-ng,DESCRIPTION,missing)
 
+ifdef PTXCONF_UTIL_LINUX_NG_LIBUUID
+	@$(call install_lib, util-linux-ng, 0, 0, 0644, libuuid)
+endif
+ifdef PTXCONF_UTIL_LINUX_NG_LIBBLKID
+	@$(call install_lib, util-linux-ng, 0, 0, 0644, libblkid)
+endif
+ifdef PTXCONF_UTIL_LINUX_NG_LIBMOUNT
+	@$(call install_lib, util-linux-ng, 0, 0, 0644, libmount)
+endif
+ifdef PTXCONF_UTIL_LINUX_NG_LIBSMARTCOLS
+	@$(call install_lib, util-linux-ng, 0, 0, 0644, libsmartcols)
+endif
+
 ifdef PTXCONF_UTIL_LINUX_NG_COLUMN
 	@$(call install_copy, util-linux-ng, root, root, 0755, -, /usr/bin/column)
 endif
 ifdef PTXCONF_UTIL_LINUX_NG_LINE
 	@$(call install_copy, util-linux-ng, 0, 0, 0755, -, /usr/bin/line)
-endif
-ifdef PTXCONF_UTIL_LINUX_NG_DDATE
-	@$(call install_copy, util-linux-ng, 0, 0, 0755, -, /usr/bin/ddate)
 endif
 ifdef PTXCONF_UTIL_LINUX_NG_MOUNTPOINT
 	@$(call install_copy, util-linux-ng, 0, 0, 0755, -, /bin/mountpoint)
@@ -154,6 +182,9 @@ endif
 ifdef PTXCONF_UTIL_LINUX_NG_SWAPON
 	@$(call install_copy, util-linux-ng, 0, 0, 0755, -, /sbin/swapon)
 	@$(call install_link, util-linux-ng, swapon, /sbin/swapoff)
+endif
+ifdef PTXCONF_UTIL_LINUX_NG_LOSETUP
+	@$(call install_copy, util-linux-ng, 0, 0, 0755, -, /sbin/losetup)
 endif
 ifdef PTXCONF_UTIL_LINUX_NG_MOUNT
 	@$(call install_copy, util-linux-ng, 0, 0, 0755, -, /bin/mount)
@@ -203,17 +234,8 @@ endif
 ifdef PTXCONF_UTIL_LINUX_NG_LDATTACH
 	@$(call install_copy, util-linux-ng, 0, 0, 0755, -, /usr/sbin/ldattach)
 endif
-ifdef PTXCONF_UTIL_LINUX_NG_LIBBLKID
-	@$(call install_lib, util-linux-ng, 0, 0, 0644, libblkid)
-endif
 ifdef PTXCONF_UTIL_LINUX_NG_BLKID
 	@$(call install_copy, util-linux-ng, 0, 0, 0755, -, /sbin/blkid)
-endif
-ifdef PTXCONF_UTIL_LINUX_NG_LIBUUID
-	@$(call install_lib, util-linux-ng, 0, 0, 0644, libuuid)
-endif
-ifdef PTXCONF_UTIL_LINUX_NG_LIBMOUNT
-	@$(call install_lib, util-linux-ng, 0, 0, 0644, libmount)
 endif
 ifdef PTXCONF_UTIL_LINUX_NG_UUIDD
 	@$(call install_copy, util-linux-ng, 0, 0, 0755, -, /usr/sbin/uuidd)

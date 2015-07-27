@@ -1,8 +1,8 @@
 # -*-makefile-*-
-# $Id: strace.make 9107 2008-11-12 10:54:39Z mkl $
 #
-# Copyright (C) 2003      by Auerswald GmbH & Co. KG, Schandelah, Germany
-#           (C) 2003-2008 by Pengutronix e.K., Hildesheim, Germany
+# Copyright (C) 2003 by Auerswald GmbH & Co. KG, Schandelah, Germany
+#               2003-2008 by Pengutronix e.K., Hildesheim, Germany
+#               2009, 2010, 2012 by Marc Kleine-Budde <mkl@pengutronix.de>
 #
 # See CREDITS for details about who has contributed to this project.
 #
@@ -18,12 +18,14 @@ PACKAGES-$(PTXCONF_STRACE) += strace
 #
 # Paths and names
 #
-STRACE_VERSION	:= 4.5.20
+STRACE_VERSION	:= 4.9
+STRACE_MD5	:= 885eafadb10f6c60464a266d3929a2a4
 STRACE		:= strace-$(STRACE_VERSION)
-STRACE_SUFFIX	:= tar.bz2
+STRACE_SUFFIX	:= tar.xz
 STRACE_URL	:= $(PTXCONF_SETUP_SFMIRROR)/strace/$(STRACE).$(STRACE_SUFFIX)
 STRACE_SOURCE	:= $(SRCDIR)/$(STRACE).$(STRACE_SUFFIX)
 STRACE_DIR	:= $(BUILDDIR)/$(STRACE)
+STRACE_LICENSE := BSD
 
 # ----------------------------------------------------------------------------
 # Get
@@ -38,11 +40,7 @@ $(STRACE_SOURCE):
 # ----------------------------------------------------------------------------
 
 STRACE_PATH	:= PATH=$(CROSS_PATH)
-STRACE_ENV 	:= $(CROSS_ENV)
-
-ifndef PTXCONF_STRACE_SHARED
-STRACE_ENV	+=  LDFLAGS=-static
-endif
+STRACE_CONF_TOOL := autoconf
 
 #
 # autoconf

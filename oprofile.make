@@ -1,9 +1,10 @@
 # -*-makefile-*-
 # $Id: oprofile.make 8285 2008-06-03 20:24:41Z rsc $
 #
-# Copyright (C) 2003      by Benedikt Spranger <b.spranger@pengutronix.de>
-# Copyright (C) 2003      by Auerswald GmbH & Co. KG, Schandelah, Germany
-# Copyright (C) 2003-2008 by Pengutronix e.K., Hildesheim, Germany
+# Copyright (C) 2003 by Benedikt Spranger <b.spranger@pengutronix.de>
+#               2003 by Auerswald GmbH & Co. KG, Schandelah, Germany
+#               2003-2009 by Pengutronix e.K., Hildesheim, Germany
+#               2010 by Marc Kleine-Budde <mkl@pengutronix.de>
 #
 # See CREDITS for details about who has contributed to this project.
 #
@@ -19,7 +20,8 @@ PACKAGES-$(PTXCONF_OPROFILE) += oprofile
 #
 # Paths and names
 #
-OPROFILE_VERSION	:= 0.9.8
+OPROFILE_VERSION	:= 1.0.0
+OPROFILE_MD5		:= ba0b340e5c421a93959776c836ed35b3
 OPROFILE		:= oprofile-$(OPROFILE_VERSION)
 OPROFILE_SUFFIX		:= tar.gz
 OPROFILE_URL		:= $(PTXCONF_SETUP_SFMIRROR)/oprofile/$(OPROFILE).$(OPROFILE_SUFFIX)
@@ -47,7 +49,8 @@ OPROFILE_ENV 	:= $(CROSS_ENV)
 OPROFILE_AUTOCONF := \
 	$(CROSS_AUTOCONF_USR) \
 	--target=$(PTXCONF_GNU_TARGET) \
-	--with-kernel-support \
+	--with-kernel=$(KERNEL_HEADERS_DIR) \
+	--without-java \
 	--without-x
 
 $(STATEDIR)/oprofile.prepare:
@@ -74,9 +77,37 @@ $(STATEDIR)/oprofile.targetinstall:
 	@$(call install_fixup, oprofile,DEPENDS,)
 	@$(call install_fixup, oprofile,DESCRIPTION,missing)
 
+	@$(call install_lib, oprofile, 0, 0, 0644, oprofile/libopagent)
+
+
 	@$(call install_copy, oprofile, 0, 0, 0755, \
-		$(OPROFILE_DIR)/utils/opcontrol, \
-		/usr/bin/opcontrol, 0 \
+		$(OPROFILE_DIR)/utils/ocount, \
+		/usr/bin/ocount, 0 \
+	)
+
+	@$(call install_copy, oprofile, 0, 0, 0755, \
+		$(OPROFILE_DIR)/utils/op-check-perfevents, \
+		/usr/bin/op-check-perfevents, 0 \
+	)
+
+	@$(call install_copy, oprofile, 0, 0, 0755, \
+		$(OPROFILE_DIR)/utils/opannotate, \
+		/usr/bin/opannotate, 0 \
+	)
+
+	@$(call install_copy, oprofile, 0, 0, 0755, \
+		$(OPROFILE_DIR)/utils/oparchive, \
+		/usr/bin/oparchive, 0 \
+	)
+
+	@$(call install_copy, oprofile, 0, 0, 0755, \
+		$(OPROFILE_DIR)/utils/operf, \
+		/usr/bin/operf, 0 \
+	)
+
+	@$(call install_copy, oprofile, 0, 0, 0755, \
+		$(OPROFILE_DIR)/utils/opgprof, \
+		/usr/bin/opgprof, 0 \
 	)
 
 	@$(call install_copy, oprofile, 0, 0, 0755, \
@@ -85,24 +116,25 @@ $(STATEDIR)/oprofile.targetinstall:
 	)
 
 	@$(call install_copy, oprofile, 0, 0, 0755, \
+		$(OPROFILE_DIR)/utils/opimport, \
+		/usr/bin/opimport \
+	)
+
+	@$(call install_copy, oprofile, 0, 0, 0755, \
+		$(OPROFILE_DIR)/utils/opjitconv, \
+		/usr/bin/opjitconv \
+	)
+
+	@$(call install_copy, oprofile, 0, 0, 0755, \
 		$(OPROFILE_DIR)/pp/opreport, \
 		/usr/bin/opreport \
 	)
 
-	@$(call install_copy, oprofile, 0, 0, 0755, \
-		$(OPROFILE_DIR)/daemon/oprofiled, \
-		/usr/bin/oprofiled \
+	@$(call install_tree, oprofile, 0, 0, 0755, \
+		$(OPROFILE_DIR)/utils/oprofile, \
+		/usr/bin/oprofile \
 	)
 
-	@cd $(OPROFILE_DIR)/events && \
-	find . \
-		-name "events" -o -name "unit_masks" | \
-		while read file; do \
-		$(call install_copy, oprofile, 0, 0, 0755, \
-			$(OPROFILE_DIR)/events/$$file, \
-			/usr/share/oprofile/$$file, 0 \
-		) \
-	done
 
 	@$(call install_finish, oprofile)
 

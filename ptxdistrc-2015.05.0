@@ -1,6 +1,6 @@
 #
 # Automatically generated file; DO NOT EDIT.
-# PTXdist 2013.09.0
+# PTXdist 2015.05.0
 #
 
 #
@@ -41,7 +41,7 @@ PTXCONF_SETUP_DEBMIRROR="http://ftp.uni-kl.de/debian"
 PTXCONF_SETUP_SFMIRROR="http://downloads.sourceforge.net/sourceforge"
 PTXCONF_SETUP_GNUMIRROR="http://ftp.uni-kl.de/pub/gnu"
 PTXCONF_SETUP_XORGMIRROR="http://ftp.sunet.se/pub/X11/ftp.x.org"
-PTXCONF_SETUP_KERNELMIRROR="https://www.kernel.org/pub/linux"
+PTXCONF_SETUP_KERNELMIRROR="https://www.kernel.org/pub/linux http://www.linux-mips.org/pub/linux/mips"
 # PTXCONF_SETUP_CHECK_ALWAYS is not set
 PTXCONF_SETUP_CHECK_NOTEMPTY=y
 # PTXCONF_SETUP_CHECK_NEVER is not set
@@ -65,6 +65,7 @@ PTXCONF_SETUP_ENV_WHITELIST="PLATFORM_ARCH TARGET_TYPE HW_TYPE HW_BUILD_DIR KERN
 # PTXCONF_SETUP_COMMON_CACHE is not set
 # PTXCONF_SETUP_GEN_DEP_TREE is not set
 # PTXCONF_SETUP_CHECK_EXIT_ON_ERROR is not set
+# PTXCONF_SETUP_ICECC is not set
 # PTXCONF_SETUP_CCACHE is not set
 # PTXCONF_SETUP_PATCHIN_GIT is not set
 # PTXCONF_SETUP_NFS_REL_SYMLINK is not set

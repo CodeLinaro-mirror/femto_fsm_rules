@@ -13,6 +13,7 @@ PACKAGES-$(PTXCONF_IPSEC_TOOLS) += ipsec-tools
 #
 IPSEC_TOOLS_VERSION        := 0.8.2
 IPSEC_TOOLS_PREFIX         := ipsec-tools
+IPSEC_TOOLS_MD5            := 8c222aedb897820e946aac203113b650
 IPSEC_TOOLS                := $(IPSEC_TOOLS_PREFIX)-$(IPSEC_TOOLS_VERSION)
 IPSEC_TOOLS_SUFFIX         := tar.gz
 IPSEC_TOOLS_URL            := ftp://ftp.netbsd.org/pub/NetBSD/misc/ipsec-tools/0.8/$(IPSEC_TOOLS).$(IPSEC_TOOLS_SUFFIX)

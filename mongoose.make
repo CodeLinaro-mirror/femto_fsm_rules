@@ -92,9 +92,9 @@ $(STATEDIR)/mongoose.install:
 	@cp -f $(MONGOOSE_DIR)/$(MONGOOSE)/mongoose.h $(PTXCONF_SYSROOT_TARGET)/usr/include
 	@cp -f $(MONGOOSE_DIR)/$(MONGOOSE)/_mongoose.so \
 		$(PTXCONF_SYSROOT_TARGET)/usr/lib/libmongoose.so.$(MONGOOSE_VERSION)
-	@ln -s $(PTXCONF_SYSROOT_TARGET)/usr/lib/libmongoose.so.$(MONGOOSE_VERSION) \
+	@ln -sf $(PTXCONF_SYSROOT_TARGET)/usr/lib/libmongoose.so.$(MONGOOSE_VERSION) \
 		$(PTXCONF_SYSROOT_TARGET)/usr/lib/libmongoose.so.5
-	@ln -s $(PTXCONF_SYSROOT_TARGET)/usr/lib/libmongoose.so.5 \
+	@ln -sf $(PTXCONF_SYSROOT_TARGET)/usr/lib/libmongoose.so.5 \
 		$(PTXCONF_SYSROOT_TARGET)/usr/lib/libmongoose.so
 	@$(call touch, $@)
 

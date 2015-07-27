@@ -18,8 +18,8 @@ PACKAGES-$(PTXCONF_OPENSSL) += openssl
 #
 # Paths and names
 #
-OPENSSL_VERSION	:= 1.0.1h
-OPENSSL_MD5	:= 8d6d684a9430d5cc98a62a5d8fbda8cf
+OPENSSL_VERSION	:= 1.0.1m
+OPENSSL_MD5	:= d143d1555d842a069cb7cc34ba745a06
 OPENSSL		:= openssl-$(OPENSSL_VERSION)
 OPENSSL_SUFFIX	:= tar.gz
 OPENSSL_URL	:= http://www.openssl.org/source/$(OPENSSL).$(OPENSSL_SUFFIX)
@@ -31,29 +31,31 @@ OPENSSL_LICENSE	:= openssl
 # Prepare
 # ----------------------------------------------------------------------------
 
-OPENSSL_CONF_ENV 	:= $(CROSS_ENV)
-OPENSSL_MAKE_VARS	:= -j1
+OPENSSL_CONF_ENV	:= $(CROSS_ENV)
+OPENSSL_MAKE_PAR	:= NO
 
-OPENSSL_ARCH-$(PTXCONF_ARCH_X86_I386)   += linux-i386
-OPENSSL_ARCH-$(PTXCONF_ARCH_X86_I486)   += linux-i386-i486
-OPENSSL_ARCH-$(PTXCONF_ARCH_X86_I586)   += linux-i386-i586
-OPENSSL_ARCH-$(PTXCONF_ARCH_X86_I686)   += linux-i386-i686/cmov
-OPENSSL_ARCH-$(PTXCONF_ARCH_X86_P2) += linux-i386-i686/cmov
-OPENSSL_ARCH-$(PTXCONF_ARCH_X86_P3M)    += linux-i386-i686/cmov
-OPENSSL_ARCH-$(PTXCONF_ARCH_M68K)   += linux-m68k
-OPENSSL_ARCH-$(PTXCONF_ARCH_PPC)    += linux-powerpc
-OPENSSL_ARCH-$(PTXCONF_ARCH_SPARC)  += linux-sparc
+OPENSSL_ARCH-$(PTXCONF_ARCH_X86_I386)	+= debian-i386
+OPENSSL_ARCH-$(PTXCONF_ARCH_X86_I486)	+= debian-i386-i486
+OPENSSL_ARCH-$(PTXCONF_ARCH_X86_I586)	+= debian-i386-i586
+OPENSSL_ARCH-$(PTXCONF_ARCH_X86_I686)	+= debian-i386-i686/cmov
+OPENSSL_ARCH-$(PTXCONF_ARCH_X86_P2)	+= debian-i386-i686/cmov
+OPENSSL_ARCH-$(PTXCONF_ARCH_X86_P3M)	+= debian-i386-i686/cmov
+OPENSSL_ARCH-$(PTXCONF_ARCH_X86_64)	+= debian-amd64
+OPENSSL_ARCH-$(PTXCONF_ARCH_M68K)	+= debian-m68k
+OPENSSL_ARCH-$(PTXCONF_ARCH_PPC)	+= debian-powerpc
+OPENSSL_ARCH-$(PTXCONF_ARCH_SPARC)	+= debian-sparc
+OPENSSL_ARCH-$(PTXCONF_ARCH_ARM64)	+= debian-arm64
 
 ifdef PTXCONF_ENDIAN_LITTLE
-OPENSSL_ARCH-$(PTXCONF_ARCH_ARM)    += linux-armv4
-OPENSSL_ARCH-$(PTXCONF_ARCH_MIPS)   += linux-mipsel
-OPENSSL_ARCH-$(PTXCONF_ARCH_SH_SH3) += linux-sh3
-OPENSSL_ARCH-$(PTXCONF_ARCH_SH_SH4) += linux-sh4
+OPENSSL_ARCH-$(PTXCONF_ARCH_ARM)	+= debian-armel
+OPENSSL_ARCH-$(PTXCONF_ARCH_MIPS)	+= debian-mipsel
+OPENSSL_ARCH-$(PTXCONF_ARCH_SH_SH3)	+= debian-sh3
+OPENSSL_ARCH-$(PTXCONF_ARCH_SH_SH4)	+= debian-sh4
 else
-OPENSSL_ARCH-$(PTXCONF_ARCH_ARM)    += linux-armeb
-OPENSSL_ARCH-$(PTXCONF_ARCH_MIPS)   += linux-mips
-OPENSSL_ARCH-$(PTXCONF_ARCH_SH_SH3) += linux-sh3eb
-OPENSSL_ARCH-$(PTXCONF_ARCH_SH_SH4) += linux-sh4eb
+OPENSSL_ARCH-$(PTXCONF_ARCH_ARM)	+= debian-armeb
+OPENSSL_ARCH-$(PTXCONF_ARCH_MIPS)	+= debian-mips
+OPENSSL_ARCH-$(PTXCONF_ARCH_SH_SH3)	+= debian-sh3eb
+OPENSSL_ARCH-$(PTXCONF_ARCH_SH_SH4)	+= debian-sh4eb
 endif
 
 ifdef PTXCONF_OPENSSL
@@ -62,54 +64,24 @@ $(error *** Sorry unsupported ARCH in openssl.make)
 endif
 endif
 
-# ----------------------------------------------------------------------------
-# Get
-# ----------------------------------------------------------------------------
-
-$(OPENSSL_SOURCE):
-	@$(call targetinfo)
-	@$(call get, OPENSSL)
-
-
 
 #
 # autoconf
 #
-OPENSSL_PKGDIR = $(SYSROOT)
 OPENSSL_CONF_OPT := \
 	--prefix=/usr \
 	--openssldir=/usr/lib/ssl \
-	--install_prefix=$(OPENSSL_PKGDIR)
+	--install_prefix=$(OPENSSL_PKGDIR) \
+	shared
 
-ifdef PTXCONF_OPENSSL_SHARED
-OPENSSL_CONF_OPT += shared
-else
-OPENSSL_CONF_OPT += no-shared
-endif
+OPENSSL_INSTALL_OPT := \
+	install_sw
 
 $(STATEDIR)/openssl.prepare:
 	@$(call targetinfo)
 	cd $(OPENSSL_DIR) && \
 		$(OPENSSL_PATH) $(OPENSSL_CONF_ENV) \
 		./Configure $(OPENSSL_ARCH-y) $(OPENSSL_CONF_OPT)
-	@$(call touch)
-
-# ----------------------------------------------------------------------------
-# Compile
-# ----------------------------------------------------------------------------
-
-$(STATEDIR)/openssl.compile:
-	@$(call targetinfo)
-	cd $(OPENSSL_DIR) && $(OPENSSL_PATH) $(MAKE) $(OPENSSL_MAKE_VARS)
-	@$(call touch)
-
-# ----------------------------------------------------------------------------
-# Install
-# ----------------------------------------------------------------------------
-
-$(STATEDIR)/openssl.install:
-	@$(call targetinfo)
-	$(OPENSSL_PATH) make -C $(OPENSSL_DIR) install $(OPENSSL_CONF_ENV) $(OPENSSL_MAKE_VARS)
 	@$(call touch)
 
 # ----------------------------------------------------------------------------
@@ -120,27 +92,22 @@ $(STATEDIR)/openssl.targetinstall:
 	@$(call targetinfo)
 
 	@$(call install_init, openssl)
-	@$(call install_fixup, openssl,PACKAGE,openssl)
 	@$(call install_fixup, openssl,PRIORITY,optional)
 	@$(call install_fixup, openssl,SECTION,base)
 	@$(call install_fixup, openssl,AUTHOR,"Marc Kleine-Budde <mkl@pengutronix.de>")
-	@$(call install_fixup, openssl,DEPENDS,)
 	@$(call install_fixup, openssl,DESCRIPTION,missing)
 
 ifdef PTXCONF_OPENSSL_BIN
 	@$(call install_copy, openssl, 0, 0, 0755, -, \
 		/usr/bin/openssl)
 endif
-ifdef PTXCONF_OPENSSL_SHARED
-	@$(call install_copy, openssl, 0, 0, 0644, $(OPENSSL_DIR)/libssl.so.1.0.0, /usr/lib/libssl.so.1.0.0)
-	@$(call install_link, openssl, libssl.so.1.0.0, /usr/lib/libssl.so.0)
-	@$(call install_link, openssl, libssl.so.1.0.0, /usr/lib/libssl.so)
 
-	@$(call install_copy, openssl, 0, 0, 0644, $(OPENSSL_DIR)/libcrypto.so.1.0.0, /usr/lib/libcrypto.so.1.0.0)
-	@$(call install_link, openssl, libcrypto.so.1.0.0, /usr/lib/libcrypto.so.0)
-	@$(call install_link, openssl, libcrypto.so.1.0.0, /usr/lib/libcrypto.so)
+	@$(call install_alternative, openssl, 0, 0, 0644, \
+		/usr/lib/ssl/openssl.cnf)
 
-endif
+	@$(call install_lib, openssl, 0, 0, 0644, libssl)
+	@$(call install_lib, openssl, 0, 0, 0644, libcrypto)
+
 	@$(call install_finish, openssl)
 
 	@$(call touch)
