@@ -49,7 +49,6 @@ BOOST_JAM	:= \
 	$(BOOST_DIR)/b2 \
 	--user-config=user-config.jam \
 	-q \
-	-d0 \
 	--layout=tagged \
 	-sNO_BZIP2=0 \
 	-sZLIB_INCLUDE=$(SYSROOT)/usr/include \
@@ -60,8 +59,20 @@ BOOST_JAM	:= \
 	toolset=gcc-$(PTXCONF_ARCH_STRING) \
 	target-os=linux
 
+BOOST_NCPUS := $(shell grep -cE '^(processor|cpu  )' /proc/cpuinfo)
+BOOST_NJOBS := $(subst -j,,$(PARALLELMFLAGS))
+
+ifeq ($(BOOST_NJOBS),$(PARALLELMFLAGS)) # no -j option present
+BOOST_NJOBS := $(BOOST_NCPUS)
+else
+ifeq ($(BOOST_NJOBS),) # -j option with no value
+BOOST_NJOBS := $(BOOST_NCPUS)
+endif
+endif
+
 JAM_MAKE_OPT	:= \
-	$(PARALLELMFLAGS) \
+	$(if $(shell test $(BOOST_NJOBS) -le 64 && echo 1),-j$(BOOST_NJOBS),-j64) \
+	$(PTXDIST_LOADMFLAGS_INTERN) \
 	stage
 
 JAM_INSTALL_OPT	:= \
