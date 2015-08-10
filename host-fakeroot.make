@@ -30,6 +30,8 @@ HOST_FAKEROOT_DIR	:= $(HOST_BUILDDIR)/$(HOST_FAKEROOT)
 HOST_FAKEROOT_BLD_DIR32 := $(HOST_FAKEROOT_DIR)/build32
 HOST_FAKEROOT_BLD_DIR64 := $(HOST_FAKEROOT_DIR)/build64
 
+$(STATEDIR)/host-fakeroot.extract.post: $(STATEDIR)/autogen-tools
+
 # ----------------------------------------------------------------------------
 # Prepare
 # ----------------------------------------------------------------------------

@@ -43,6 +43,8 @@ $(STATEDIR)/lksctp-tools.extract:
 	@$(call patchin, LKSCTP_TOOLS)
 	@$(call touch)
 
+$(STATEDIR)/lksctp-tools.extract.post: $(STATEDIR)/autogen-tools
+
 # ----------------------------------------------------------------------------
 # Prepare
 # ----------------------------------------------------------------------------
