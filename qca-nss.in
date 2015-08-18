@@ -1,0 +1,7 @@
+config QCA_NSS
+   bool
+   select KERNEL
+   default n
+   prompt "QCA NSS Driver set "
+   help
+	  QCA NSS Drivers
