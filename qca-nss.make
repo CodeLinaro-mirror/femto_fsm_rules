@@ -179,6 +179,6 @@ qca-nss_clean:
 	rm -rf $(QCA_BUILD_DIR)/qca-nss-gmac
 	rm -rf $(QCA_BUILD_DIR)/qca-nss-crypto
 	rm -rf $(QCA_BUILD_DIR)/qca-nss-drv
-	rm -rf $(QCA_BUILD_DIR)/qca-nss-netlink
+	rm -rf $(QCA_BUILD_DIR)/qca-nss-clients
 	rm -rf $(QCA_SYM_DIR)
 # vim: syntax=make
