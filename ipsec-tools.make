@@ -26,7 +26,7 @@ IPSEC_TOOLS_ARCH           := linux
 # ----------------------------------------------------------------------------
 
 IPSEC_TOOLS_PATH	:= PATH=$(CROSS_PATH)
-IPSEC_TOOLS_ENV 	:= $(CROSS_ENV)
+IPSEC_TOOLS_ENV 	:= $(CROSS_ENV) CFLAGS="$(CROSS_CFLAGS) -D_DEFAULT_SOURCE"
 
 #
 # autoconf
