@@ -1,9 +1,78 @@
-config STRONGSWAN_FSM
+menuconfig STRONGSWAN_FSM
 	bool
-	default n
 	select KERNEL
-	select OPENSSL
 	select HOST_GETTEXT
+	select QCA_NSS if STRONGSWAN_FSM_ENABLE
+	select QSECUREFSM if STRONGSWAN_FSM_ENABLE
+	select LIBNL3 if STRONGSWAN_FSM_ENABLE
+	select OPENSSL if STRONGSWAN_FSM_OPENSSL
+	select LIBGMP if STRONGSWAN_FSM_GMP
+	select STRONGSWAN_FSM_VICI if STRONGSWAN_FSM_SWANCTL
 	prompt "strongswan with FSM extensions"
 	help
 	  Build strongSwan IKE implementation for FSM9010 targets.
+
+if STRONGSWAN_FSM
+
+config STRONGSWAN_FSM_ENABLE
+	bool
+	default y
+	depends on STRONGSWAN_FSM
+	prompt "Enable FSM plugins"
+	help
+	  This includes FSM-specific plugins to interface with the
+	  Network Subsystem (NSS) drivers and provide secure operations
+	  via the qsecurefsm libraries.
+
+config STRONGSWAN_FSM_GCM
+	bool
+	default n
+	depends on STRONGSWAN_FSM
+	prompt "Enable gcm plugin"
+	help
+	  Enables the strongswan GCM AEAD crypto wrapper plugin.
+
+config STRONGSWAN_FSM_OPENSSL
+	bool
+	default y
+	depends on STRONGSWAN_FSM
+	prompt "Enable openSSL plugin"
+	help
+	  Enables the openSSL strongswan IKE plugin, which provides extra
+	  cryptographic support.
+
+config STRONGSWAN_FSM_AFALG
+	bool
+	default y
+	depends on STRONGSWAN_FSM
+	prompt "Enable af_alg plugin"
+	help
+	  Enables the af_alg plugin to strongswan which uses the AF_ALG
+	  Linux kernel crypto APIs.
+
+config STRONGSWAN_FSM_GMP
+	bool
+	default n
+	depends on STRONGSWAN_FSM
+	prompt "Enable gmp plugin"
+	help
+	  Enables the gmp strongswan plugin.
+
+config STRONGSWAN_FSM_VICI
+	bool
+	default y
+	depends on STRONGSWAN_FSM
+	prompt "Enable vici plugin"
+	help
+	  Enables the vici plugin and libvici, which is used by swanctl
+	  to communicate with the strongswan daemon.
+
+config STRONGSWAN_FSM_SWANCTL
+	bool
+	default y
+	depends on STRONGSWAN_FSM
+	prompt "Enable swanctl utility"
+	help
+	  Enables the swanctl strongswan utility, which uses the libvici
+	  interface to communicate to the strongswan daemon.
+endif
