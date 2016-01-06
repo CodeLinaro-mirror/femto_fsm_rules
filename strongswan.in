@@ -1,9 +1,0 @@
-config STRONGSWAN
-	bool
-	default n
-	select KERNEL
-	select OPENSSL
-	select HOST_GETTEXT
-	prompt "strongswan"
-	help
-	  Build strongSwan IKE implementation.
