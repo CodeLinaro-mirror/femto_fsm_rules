@@ -1,0 +1,9 @@
+config STRONGSWAN_FSM
+	bool
+	default n
+	select KERNEL
+	select OPENSSL
+	select HOST_GETTEXT
+	prompt "strongswan with FSM extensions"
+	help
+	  Build strongSwan IKE implementation for FSM9010 targets.
