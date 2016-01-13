@@ -1,0 +1,14 @@
+config QSECUREFSM
+	bool
+	prompt "qsecurefsm"
+	select KERNEL
+	default y
+	help
+	  Build qsecurefsm libs package.
+
+config QSECURE_IKE_TEST_APP
+	bool
+	select QSECUREFSM
+	prompt "IKE qsecurefsm API test App"
+	help
+	  Build and install secure IKE key mgmt tests
