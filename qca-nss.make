@@ -139,7 +139,7 @@ $(STATEDIR)/qca-nss.install:
 	@$(call qca_kmod_strip, qca-nss-crypto.ko, qca-nss-crypto/src)
 	@$(call qca_kmod_strip, qca-nss-crypto-tool.ko, qca-nss-crypto/tool)
 	@$(call qca_kmod_strip, qca-nss-netlink.ko, qca-nss-clients/netlink)
-	@$(call qca_kmod_strip, qca-nss-ipsecmgr.ko, qca-nss-clients)
+	@$(call qca_kmod_strip, qca-nss-ipsecmgr.ko, qca-nss-clients/ipsecmgr)
 
 
 	@$(call touch)
