@@ -1,0 +1,226 @@
+## SECTION=system_libraries
+# boost configuration
+
+menuconfig HOST_BOOST
+	tristate
+	select HOST_ZLIB      if HOST_BOOST_IOSTREAMS
+	select HOST_BZIP2     if HOST_BOOST_IOSTREAMS
+	select BZIP2_LIBBZ2   if HOST_BOOST_IOSTREAMS
+	prompt "boost                         "
+	help
+
+	  Boost provides free peer-reviewed portable C++ source libraries.  The
+	  project emphasizes libraries that work well with the C++ Standard
+	  Library.  Boost libraries are intended to be widely useful, and usable
+	  across a broad spectrum of applications. The Boost license encourages
+	  both commercial and non-commercial use.
+
+	  The boost team aims to establish "existing practice" and provide
+	  reference implementations so that Boost libraries are suitable for
+	  eventual standardization. Ten Boost libraries are already included in
+	  the C++ Standards Committee's Library Technical Report ( TR1) and in
+	  the new C++11 Standard. C++11 also includes several more Boost libraries
+	  in addition to those from TR1. More Boost libraries are proposed for TR2.
+
+	  For details see the project homepage:
+
+		http://www.boost.org/
+
+if HOST_BOOST
+comment "Hostinstall Options         "
+
+config HOST_BOOST_INST_NOMT_DBG
+	bool
+	prompt "Install binaries with debug functions"
+	help
+	  Installs binaries with debugging functions.
+
+config HOST_BOOST_INST_NOMT_RED
+	bool
+	prompt "Install reduced binaries"
+	default y
+	help
+	  Installs reduced binaries witout debugging functions.
+
+config HOST_BOOST_INST_MT_DBG
+	bool
+	select HOST_BOOST_THREAD
+	prompt "Install binaries with multithread support and debug functions"
+	help
+	  Installs binaries with multithread support, needs thread library.
+
+config HOST_BOOST_INST_MT_RED
+	bool
+	select HOST_BOOST_THREAD
+	prompt "Install reduced binaries with multithread support"
+	default y
+	help
+	  Installs binaries with multithread support, needs thread library.
+
+comment "Boost Libraries"
+
+config HOST_BOOST_ATOMIC
+	bool
+	select HOST_BOOST_SYSTEM
+	prompt "atomic"
+	help
+	  Boost atomic library
+
+config HOST_BOOST_CHRONO
+	bool
+	select HOST_BOOST_SYSTEM
+	prompt "chrono"
+	help
+	  Boost chrono library
+
+config HOST_BOOST_CONTEXT
+	bool
+	prompt "context"
+	help
+	  Boost context library
+
+config HOST_BOOST_COROUTINE
+	bool
+	select HOST_BOOST_CONTEXT
+	prompt "coroutine"
+	help
+	  Boost coroutine library
+
+config HOST_BOOST_DATE_TIME
+	bool
+	prompt "date_time"
+	help
+	  Boost date time library
+
+config HOST_BOOST_EXCEPTION
+	bool
+	prompt "exception"
+	help
+	  Boost exception library
+
+config HOST_BOOST_FILESYSTEM
+	bool
+	select HOST_BOOST_SYSTEM
+	prompt "filesystem"
+	help
+	  Boost filesystem library
+
+config HOST_BOOST_GRAPH
+	bool
+	select HOST_BOOST_REGEX
+	prompt "graph"
+	help
+	  Boost graph library
+
+config HOST_BOOST_GRAPH_PARALLEL
+	bool
+	prompt "graph_parallel"
+	help
+	  Boost graph_parallel library
+
+config HOST_BOOST_IOSTREAMS
+	bool
+	prompt "iostreams"
+	help
+	  Boost iostream library
+
+config HOST_BOOST_LOCALE
+	bool
+	select HOST_BOOST_SYSTEM
+	prompt "locale"
+	help
+	  Boost locale library
+
+config HOST_BOOST_LOG
+	bool
+	prompt "log"
+	help
+	  Boost log library
+
+config HOST_BOOST_MATH
+	bool
+	prompt "math"
+	help
+	  Boost iostream library
+
+config HOST_BOOST_MPI
+	bool
+	prompt "mpi"
+	help
+	  Boost iostream library
+
+config HOST_BOOST_PROGRAM_OPTIONS
+	bool
+	prompt "program options"
+	help
+	  Boost program option parser
+
+config HOST_BOOST_RANDOM
+	bool
+	prompt "random"
+	help
+	  Boost random library
+
+config HOST_BOOST_REGEX
+	bool
+	prompt "regex"
+	help
+	  Boost regex library
+
+config HOST_BOOST_SERIALIZATION
+	bool
+	prompt "serialization"
+	help
+	  Boost serialization library
+
+config HOST_BOOST_SIGNALS
+	bool
+	prompt "signals"
+	help
+	  Boost signals library
+
+config HOST_BOOST_SYSTEM
+	bool
+	prompt "system"
+	help
+	  Boost system library
+
+config HOST_BOOST_TEST
+	bool
+	prompt "test"
+	help
+	  Boost test framework
+
+config HOST_BOOST_THREAD
+	bool
+	select HOST_BOOST_CHRONO
+	select HOST_BOOST_SYSTEM
+	prompt "thread"
+	help
+	  Portable C++ multi-threading library
+
+config HOST_BOOST_TIMER
+	bool
+	select HOST_BOOST_CHRONO
+	select HOST_BOOST_SYSTEM
+	prompt "timer"
+	help
+	  Boost iostream library
+
+config HOST_BOOST_WAVE
+	bool
+	select HOST_BOOST_THREAD
+	select HOST_BOOST_CHRONO
+	select HOST_BOOST_FILESYSTEM
+	select HOST_BOOST_SYSTEM
+	prompt "wave"
+	help
+	  Boost wave library
+
+config HOST_BOOST_PYTHON
+	bool
+	prompt "python"
+	depends on BROKEN
+	help
+	  boost python support (still broken)
+endif
