@@ -278,7 +278,8 @@ ifndef PTXCONF_KERNEL_SAVEDEFCONFIG
 	cd $(KERNEL_DIR) && $(KERNEL_PATH) $(KERNEL_ENV) $(MAKE) \
 		-f Makefile $(KERNEL_MAKEVARS) oldconfig
 
-	cp -f $(KERNEL_OBJDIR)/.config $(KERNEL_CONFIG)
+	cmp -s $(KERNEL_OBJDIR)/.config $(KERNEL_CONFIG) || \
+		cp -f $(KERNEL_OBJDIR)/.config $(KERNEL_CONFIG)
 else
 	cd $(KERNEL_DIR) && $(KERNEL_PATH) $(KERNEL_ENV) $(MAKE) \
 		-f Makefile $(KERNEL_MAKEVARS) $(KERNEL_DEFCONFIG)
@@ -286,7 +287,8 @@ else
 	cd $(KERNEL_DIR) && $(KERNEL_PATH) $(KERNEL_ENV) $(MAKE) \
 		-f Makefile $(KERNEL_MAKEVARS) savedefconfig
 
-	cp -f $(KERNEL_OBJDIR)/defconfig $(KERNEL_CONFIG)
+	cmp -s $(KERNEL_OBJDIR)/defconfig $(KERNEL_CONFIG) || \
+		cp -f $(KERNEL_OBJDIR)/defconfig $(KERNEL_CONFIG)
 endif
 	@$(call touch, $@)
 
