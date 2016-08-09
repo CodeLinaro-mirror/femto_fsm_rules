@@ -141,6 +141,7 @@ ifdef PTXCONF_ROOTFS_QTI
 	@$(call install_copy, rootfs, 0, 0, 0755, /opt/qcom/bin)
 	@$(call install_copy, rootfs, 0, 0, 0755, /opt/qcom/bin/tests)
 	@$(call install_copy, rootfs, 0, 0, 0755, /opt/qcom/lib)
+	@$(call install_copy, rootfs, 0, 0, 0755, /opt/qcom/www)
 	@$(call install_copy, rootfs, 0, 0, 0644, \
 		$(PTXDIST_WORKSPACE)/projectroot/opt/qcom/version, \
 		/opt/qcom/version)
