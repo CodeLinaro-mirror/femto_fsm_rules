@@ -41,7 +41,8 @@ STRONGSWAN_FSM_CONF_OPT	:= \
 	--$(call ptx/endis, PTXCONF_STRONGSWAN_FSM_OPENSSL)-openssl \
 	--$(call ptx/endis, PTXCONF_STRONGSWAN_FSM_ENABLE)-fsm \
 	--$(call ptx/disen, PTXCONF_STRONGSWAN_FSM_ENABLE)-kernel-netlink \
-	--$(call ptx/endis, PTXCONF_STRONGSWAN_FSM_GCM)-gcm
+	--$(call ptx/endis, PTXCONF_STRONGSWAN_FSM_GCM)-gcm \
+	--$(call ptx/disen, PTXCONF_STRONGSWAN_FSM_ENABLE)-updown
 
 # ----------------------------------------------------------------------------
 # Target-Install
@@ -74,7 +75,6 @@ STRONGSWAN_FSM_PLUGINS := \
 	socket-default \
 	sshkey \
 	stroke \
-	updown \
 	x509 \
 	xauth-generic \
 	xcbc
@@ -97,6 +97,10 @@ endif
 
 ifeq "$(PTXCONF_STRONGSWAN_FSM_VICI)" "y"
 	STRONGSWAN_FSM_PLUGINS += vici
+endif
+
+ifneq "$(PTXCONF_STRONGSWAN_FSM_ENABLE)" "y"
+	STRONGSWAN_FSM_PLUGINS += updown
 endif
 
 $(STATEDIR)/strongswan-fsm.targetinstall:
