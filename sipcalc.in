@@ -1,0 +1,9 @@
+## SECTION=shell_and_console
+
+config SIPCALC
+	tristate
+	select GLIBC_NSL
+	prompt "sipcalc"
+	help
+	  Sipcalc is an "advanced" console based ip subnet calculator.
+	  It supports both IPv4 & IPv6.
