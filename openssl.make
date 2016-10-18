@@ -32,7 +32,7 @@ OPENSSL_LICENSE	:= openssl
 # ----------------------------------------------------------------------------
 
 OPENSSL_CONF_ENV 	:= $(CROSS_ENV)
-OPENSSL_MAKE_VARS	:= -j1
+OPENSSL_MAKE_PAR 	:= NO
 
 OPENSSL_ARCH-$(PTXCONF_ARCH_X86_I386)   += linux-i386
 OPENSSL_ARCH-$(PTXCONF_ARCH_X86_I486)   += linux-i386-i486
@@ -62,24 +62,16 @@ $(error *** Sorry unsupported ARCH in openssl.make)
 endif
 endif
 
-# ----------------------------------------------------------------------------
-# Get
-# ----------------------------------------------------------------------------
-
-$(OPENSSL_SOURCE):
-	@$(call targetinfo)
-	@$(call get, OPENSSL)
-
-
 
 #
 # autoconf
 #
-OPENSSL_PKGDIR = $(SYSROOT)
 OPENSSL_CONF_OPT := \
 	--prefix=/usr \
 	--openssldir=/usr/lib/ssl \
 	--install_prefix=$(OPENSSL_PKGDIR)
+OPENSSL_INSTALL_OPT := \
+	install_sw
 
 ifdef PTXCONF_OPENSSL_SHARED
 OPENSSL_CONF_OPT += shared
@@ -95,24 +87,6 @@ $(STATEDIR)/openssl.prepare:
 	@$(call touch)
 
 # ----------------------------------------------------------------------------
-# Compile
-# ----------------------------------------------------------------------------
-
-$(STATEDIR)/openssl.compile:
-	@$(call targetinfo)
-	cd $(OPENSSL_DIR) && $(OPENSSL_PATH) $(MAKE) $(OPENSSL_MAKE_VARS)
-	@$(call touch)
-
-# ----------------------------------------------------------------------------
-# Install
-# ----------------------------------------------------------------------------
-
-$(STATEDIR)/openssl.install:
-	@$(call targetinfo)
-	$(OPENSSL_PATH) make -C $(OPENSSL_DIR) install $(OPENSSL_CONF_ENV) $(OPENSSL_MAKE_VARS)
-	@$(call touch)
-
-# ----------------------------------------------------------------------------
 # Target-Install
 # ----------------------------------------------------------------------------
 
@@ -120,11 +94,9 @@ $(STATEDIR)/openssl.targetinstall:
 	@$(call targetinfo)
 
 	@$(call install_init, openssl)
-	@$(call install_fixup, openssl,PACKAGE,openssl)
 	@$(call install_fixup, openssl,PRIORITY,optional)
 	@$(call install_fixup, openssl,SECTION,base)
 	@$(call install_fixup, openssl,AUTHOR,"Marc Kleine-Budde <mkl@pengutronix.de>")
-	@$(call install_fixup, openssl,DEPENDS,)
 	@$(call install_fixup, openssl,DESCRIPTION,missing)
 
 ifdef PTXCONF_OPENSSL_BIN
@@ -132,14 +104,8 @@ ifdef PTXCONF_OPENSSL_BIN
 		/usr/bin/openssl)
 endif
 ifdef PTXCONF_OPENSSL_SHARED
-	@$(call install_copy, openssl, 0, 0, 0644, $(OPENSSL_DIR)/libssl.so.1.0.0, /usr/lib/libssl.so.1.0.0)
-	@$(call install_link, openssl, libssl.so.1.0.0, /usr/lib/libssl.so.0)
-	@$(call install_link, openssl, libssl.so.1.0.0, /usr/lib/libssl.so)
-
-	@$(call install_copy, openssl, 0, 0, 0644, $(OPENSSL_DIR)/libcrypto.so.1.0.0, /usr/lib/libcrypto.so.1.0.0)
-	@$(call install_link, openssl, libcrypto.so.1.0.0, /usr/lib/libcrypto.so.0)
-	@$(call install_link, openssl, libcrypto.so.1.0.0, /usr/lib/libcrypto.so)
-
+	@$(call install_lib, openssl, 0, 0, 0644, libssl)
+	@$(call install_lib, openssl, 0, 0, 0644, libcrypto)
 endif
 	@$(call install_finish, openssl)
 
