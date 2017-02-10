@@ -1,15 +1,15 @@
+#!/usr/bin/make
+#
+# -*- makefile -*-
+#
 
-# Explicitly export make flags because Toplevel.make is unexporting it
-export MAKEFLAGS MAKELEVEL MFLAGS
-
-# Prefix the compile macro expansion with a '+' sign so that the ptxdist
-# top level make would pass down the job server information to sub-make.
-world/compile = +: 2>/dev/null; \
-        $(call world/env, $(1)) \
-        ptxd_make_world_compile
-
-compile = +: 2>/dev/null; \
-        $(call world/env, $(1)) \
-        pkg_make_opt="$(2)" \
-        ptxd_make_world_compile
+#
+# PTXDist Toplevel.make explicitly unexports MAKEFLAGS which usually is not a
+# problem because the appropriate make flags for internal makes are passed via
+# PARALLEMFLAGS=${PARALLEMFLAGS_INTERN}. Some modules unfortunately uses a
+# separate build script/tool that internally invokes make and the only way to
+# pass any additional options (like jobserver fds) to it is via MAKEFLAGS env
+# var. So explicitly export MAKEFLAGS overriding the Toplevel.make directive.
+#
+export MAKEFLAGS
 

@@ -1,3 +1,5 @@
+## SECTION=hosttools_platform
+
 config HOST_SYSTEM_CORE_FASTBOOT
     bool
     default n

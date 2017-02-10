@@ -1,7 +1,0 @@
-config LIBXMLRPC
-        select LIBXML2
-	bool
-        default n
-        prompt "libxmlrpc"
-        help
-         XmlRpc library based on http://xmlrpc.org implementations

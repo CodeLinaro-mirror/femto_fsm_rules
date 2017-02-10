@@ -1,5 +1,0 @@
-config LIBRPC
-	bool
-	prompt "librpc"
-	help
-	  FIXME

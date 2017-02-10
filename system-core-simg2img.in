@@ -1,3 +1,5 @@
+## SECTION=bootloader
+
 config SYSTEM_CORE_SIMG2IMG
 	bool
 	prompt "simg2img                          "

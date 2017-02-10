@@ -14,10 +14,15 @@ PACKAGES-$(PTXCONF_STRONGSWAN_FSM) += strongswan-fsm
 # Paths and names
 #
 STRONGSWAN_FSM_VERSION	:= 5.3.5
-STRONGSWAN_FSM		:= strongswan-fsm
+STRONGSWAN_FSM		:= strongswan-fsm-$(STRONGSWAN_FSM_VERSION)
 STRONGSWAN_FSM_SRCDIR	:= $(PTXDIST_WORKSPACE)/../opensource/strongswan
 STRONGSWAN_FSM_URL	:= lndir://$(STRONGSWAN_FSM_SRCDIR)
-STRONGSWAN_FSM_DIR	:= $(BUILDDIR)/$(STRONGSWAN_FSM)-$(STRONGSWAN_FSM_VERSION)
+STRONGSWAN_FSM_DIR	:= $(BUILDDIR)/$(STRONGSWAN_FSM)
+
+STRONGSWAN_FSM_PATH := PATH=$(CROSS_PATH)
+STRONGSWAN_FSM_ENV  := \
+	$(CROSS_ENV) \
+	CPPFLAGS="-isystem $(KERNEL_HEADERS_INCLUDE_DIR)/qca $(CROSS_CPPFLAGS)"
 
 # ----------------------------------------------------------------------------
 # Extract
@@ -25,7 +30,8 @@ STRONGSWAN_FSM_DIR	:= $(BUILDDIR)/$(STRONGSWAN_FSM)-$(STRONGSWAN_FSM_VERSION)
 
 $(STATEDIR)/strongswan-fsm.extract.post: $(STATEDIR)/autogen-tools
 	@$(call targetinfo)
-	cd $(STRONGSWAN_FSM_DIR) && $(CROSS_ENV) PATH=$(CROSS_PATH) sh autogen.sh
+	cd $(STRONGSWAN_FSM_DIR) && \
+		$(STRONGSWAN_FSM_PATH) $(STRONGSWAN_FSM_ENV) sh autogen.sh
 	@$(call touch)
 
 # ----------------------------------------------------------------------------

@@ -1,10 +1,10 @@
 ## SECTION=test_suites
-config IPERF
+config IPERF_2_0_4
 	tristate
 	select LIBC_PTHREAD
 	select GCCLIBS_GCC_S
 	select GCCLIBS_CXX
-	prompt "iperf"
+	prompt "iperf-2.0.4"
 	help
 	  Iperf is a tool to measure maximum TCP bandwidth, allowing the tuning
 	  of various parameters and UDP characteristics. Iperf reports

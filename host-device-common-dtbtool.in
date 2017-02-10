@@ -1,3 +1,5 @@
+## SECTION=hosttools_platform
+
 config HOST_DEVICE_COMMON_DTBTOOL
     bool
     default n

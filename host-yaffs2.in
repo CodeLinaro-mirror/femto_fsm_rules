@@ -1,7 +1,0 @@
-config HOST_YAFFS2
-    bool
-    select MTD_UTILS
-    default y
-    prompt "yaffs2"
-    help
-      Yaffs2 utilities?

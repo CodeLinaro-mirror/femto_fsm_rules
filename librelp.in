@@ -1,6 +1,9 @@
+## SECTION=networking
+## SECTION=qti_oss_platform
+
 config LIBRELP
 	bool
-        default n
-        prompt "librelp"
-        help
-         LibRelp library for rsyslog reliable transport http://www.librelp.com
+	default n
+	prompt "librelp"
+	help
+	  LibRelp library for rsyslog reliable transport http://www.librelp.com

@@ -41,7 +41,9 @@ endif
 # Prepare
 # ----------------------------------------------------------------------------
 QSECUREFSM_PATH	:= PATH=$(CROSS_PATH)
-QSECUREFSM_ENV 	:= $(CROSS_ENV)
+QSECUREFSM_ENV 	:= \
+	$(CROSS_ENV) \
+	pkg_cppflags="-I$(KERNEL_HEADERS_INCLUDE_DIR) $(CROSS_CPPFLAGS)"
 
 # Build in the platform-XXXX/build-<host|target> directory
 QSECUREFSM_MAKEVARS += -C $(QSECUREFSM_DIR)

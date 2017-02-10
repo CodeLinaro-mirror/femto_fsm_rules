@@ -1,8 +1,10 @@
+## SECTION=qti_oss_platform
+
 config QSECUREFSM
 	bool
 	prompt "qsecurefsm"
 	select KERNEL
-	default y
+	default n
 	help
 	  Build qsecurefsm libs package.
 

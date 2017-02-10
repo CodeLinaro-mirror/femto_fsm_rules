@@ -1,6 +1,11 @@
-
+#!/usr/bin/make
+#
+# -*-makefile-*-
+#
 # Override targetinfo and touch macros' silent mode output to avoid using
 # terminal colors and prefix each line with platform sub-type information
+#
+
 
 PLATFORM_SUBTYPE_SPACED := $(shell printf '%-15s' '$(PLATFORM_SUBTYPE)')
 
@@ -23,4 +28,6 @@ ifdef PTXDIST_FD_STDOUT
 _touch_opt_output := echo "[$(PLATFORM_SUBTYPE_SPACED)] finished: $${target}" >&$(PTXDIST_FD_STDOUT);
 endif
 endif
+
+# vim: syntax=make
 

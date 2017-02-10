@@ -1,3 +1,6 @@
+## SECTION=networking
+## SECTION=qti_oss_platform
+
 config MONGOOSE
 	bool
 	default n

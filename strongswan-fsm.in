@@ -1,3 +1,5 @@
+## SECTION=qti_oss_platform
+
 menuconfig STRONGSWAN_FSM
 	bool
 	select KERNEL

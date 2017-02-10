@@ -3,27 +3,24 @@ HOST_PACKAGES-$(PTXCONF_HOST_LIBSELINUX) += host-libselinux
 
 # Paths and names
 HOST_LIBSELINUX_VERSION := 1.0
+HOST_LIBSELINUX_MD5     := none
 HOST_LIBSELINUX         := libselinux-$(HOST_LIBSELINUX_VERSION)
 # path to directory containing source files
 HOST_LIBSELINUX_SRCDIR  := $(PTXDIST_WORKSPACE)/../opensource/libselinux
 HOST_LIBSELINUX_URL     := file://$(HOST_LIBSELINUX_SRCDIR)
 HOST_LIBSELINUX_DIR     := $(HOST_BUILDDIR)/$(HOST_LIBSELINUX)
 
+# Explicitly set HOST_LIBSELINUX_SOURCE, otherwise it will use the value
+# of LIBSELINUX_SOURCE and download the tarball.
+HOST_LIBSELINUX_SOURCE  :=
+
 LIBSELINUX_MK = $(HOST_LIBSELINUX_DIR)/Makefile
-
-# ----------------------------------------------------------------------------
-# Get
-# ----------------------------------------------------------------------------
-
-$(STATEDIR)/host-libselinux.get: $(host-libselinux_get_deps_default)
-	@$(call targetinfo, $@)
-	@$(call touch, $@)
 
 # ----------------------------------------------------------------------------
 # Extract
 # ----------------------------------------------------------------------------
 
-$(STATEDIR)/host-libselinux.extract: $(host-libselinux_extract_deps_default)
+$(STATEDIR)/host-libselinux.extract:
 	@$(call targetinfo, $@)
 	mkdir -p $(HOST_LIBSELINUX_DIR)
 	@$(call touch, $@)
@@ -34,9 +31,7 @@ $(STATEDIR)/host-libselinux.extract: $(host-libselinux_extract_deps_default)
 
 HOST_LIBSELINUX_MAKEVARS += $(PARALLELMFLAGS)
 
-host-libselinux_prepare: $(STATEDIR)/host-libselinux.prepare
-
-$(STATEDIR)/host-libselinux.prepare: $(host-libselinux_prepare_deps_default)
+$(STATEDIR)/host-libselinux.prepare:
 	@$(call targetinfo, $@)
 	@echo 'CC = $(HOSTCC)' > $(LIBSELINUX_MK)
 	@echo 'AR = ar' >> $(LIBSELINUX_MK)
@@ -62,9 +57,7 @@ $(STATEDIR)/host-libselinux.prepare: $(host-libselinux_prepare_deps_default)
 # Compile
 # ----------------------------------------------------------------------------
 
-host-libselinux_compile: $(STATEDIR)/host-libselinux.compile
-
-$(STATEDIR)/host-libselinux.compile: $(host-libselinux_compile_deps_default)
+$(STATEDIR)/host-libselinux.compile:
 	@$(call targetinfo, $@)
 	$(HOST_LIBSELINUX_PATH) $(MAKE) -C $(HOST_LIBSELINUX_DIR) SRCDIR=$(HOST_LIBSELINUX_SRCDIR) $(HOST_LIBSELINUX_MAKEVARS)
 	@$(call touch, $@)
@@ -73,9 +66,7 @@ $(STATEDIR)/host-libselinux.compile: $(host-libselinux_compile_deps_default)
 # Install
 # ----------------------------------------------------------------------------
 
-host-libselinux_install: $(STATEDIR)/host-libselinux.install
-
-$(STATEDIR)/host-libselinux.install: $(host-libselinux_install_deps_default)
+$(STATEDIR)/host-libselinux.install:
 	@$(call targetinfo, $@)
 	@-cp -f $(HOST_LIBSELINUX_DIR)/libselinux.a $(PTXCONF_SYSROOT_HOST)/lib
 	@mkdir -p $(PTXCONF_SYSROOT_HOST)/include/selinux
@@ -83,10 +74,3 @@ $(STATEDIR)/host-libselinux.install: $(host-libselinux_install_deps_default)
 		$(PTXCONF_SYSROOT_HOST)/include/selinux/
 	@$(call touch, $@)
 
-# ----------------------------------------------------------------------------
-# Clean
-# ----------------------------------------------------------------------------
-host-libselinux_clean: $(STATEDIR)/host-libselinux.clean
-$(STATEDIR)/host-libselinux.clean:
-	rm -rf $(STATEDIR)/host-libselinux.*
-	rm -rf $(HOST_LIBSELINUX_DIR)

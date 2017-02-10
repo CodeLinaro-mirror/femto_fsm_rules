@@ -13,29 +13,24 @@ PACKAGES-$(PTXCONF_LKSCTP_TOOLS) += lksctp-tools
 #
 # Paths and names
 #
-LKSCTP_TOOLS_VERSION        := 1.0.16
+LKSCTP_TOOLS_VERSION        := 1.0.17
 LKSCTP_TOOLS_PREFIX         := lksctp-tools
-LKSCTP_TOOLS_MD5            := 708bb0b5a6806ad6e8d13c55b067518e
+LKSCTP_TOOLS_MD5            := 68e9b8fa4d4e331029b247b72d46d7a5
 LKSCTP_TOOLS                := $(LKSCTP_TOOLS_PREFIX)-$(LKSCTP_TOOLS_VERSION)
 LKSCTP_TOOLS_SUFFIX         := tar.gz
-LKSCTP_TOOLS_URL            := http://sourceforge.net/projects/lksctp/files/lksctp-tools/$(LKSCTP_TOOLS).$(LKSCTP_TOOLS_SUFFIX)
+LKSCTP_TOOLS_URL            := $(call ptx/mirror, SF, lksctp/$(LKSCTP_TOOLS).$(LKSCTP_TOOLS_SUFFIX))
 LKSCTP_TOOLS_SOURCE         := $(SRCDIR)/$(LKSCTP_TOOLS).$(LKSCTP_TOOLS_SUFFIX)
 LKSCTP_TOOLS_DIR            := $(BUILDDIR)/$(LKSCTP_TOOLS)
-
-# Run bootstrap to generate configure script during extract.post stage which
-# is where ptxdist usually apply patches and run autogen.
-$(STATEDIR)/lksctp-tools.extract.post:
-	@$(call targetinfo)
-	cd $(LKSCTP_TOOLS_DIR) && \
-		$(CROSS_ENV) PATH=$(CROSS_PATH) ./bootstrap
-	@$(call touch)
+LKSCTP_TOOLS_LICENSE        := GPL-2.0
 
 # ----------------------------------------------------------------------------
 # Prepare
 # ----------------------------------------------------------------------------
 
 LKSCTP_TOOLS_PATH := PATH=$(CROSS_PATH)
-LKSCTP_TOOLS_ENV  := $(CROSS_ENV) CFLAGS="$(CROSS_CFLAGS) -D_DEFAULT_SOURCE"
+LKSCTP_TOOLS_ENV  := \
+	$(CROSS_ENV) \
+	CFLAGS="$(CROSS_CFLAGS) -D_DEFAULT_SOURCE"
 
 # ----------------------------------------------------------------------------
 # Target-Install

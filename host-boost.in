@@ -1,11 +1,9 @@
-## SECTION=system_libraries
-# boost configuration
+## SECTION=hosttools_platform
 
 menuconfig HOST_BOOST
 	tristate
 	select HOST_ZLIB      if HOST_BOOST_IOSTREAMS
 	select HOST_BZIP2     if HOST_BOOST_IOSTREAMS
-	select BZIP2_LIBBZ2   if HOST_BOOST_IOSTREAMS
 	prompt "boost                         "
 	help
 

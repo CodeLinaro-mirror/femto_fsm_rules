@@ -1,11 +1,12 @@
-################################################################################
+# -*-makefile-*-
+#
+# Copyright (C) 2011 by Michael Olbrich <m.olbrich@pengutronix.de>
 #
 # See CREDITS for details about who has contributed to this project.
 #
 # For further information about the PTXdist project and license conditions
 # see the README file.
 #
-################################################################################
 
 #
 # We provide this package
@@ -15,169 +16,166 @@ PACKAGES-$(PTXCONF_RSYSLOG) += rsyslog
 #
 # Paths and names
 #
-RSYSLOG_VERSION	:= 5.8.5
-RSYSLOG_MD5     := a73cb577cb4bc5b9c8f0d217eb054ad2
-RSYSLOG_PREFIX	:= rsyslog
-RSYSLOG		:= $(RSYSLOG_PREFIX)-$(RSYSLOG_VERSION)
+RSYSLOG_VERSION	:= 8.8.0
+RSYSLOG_MD5	:= 188088dc496fb0a121edb8816d1fac83
+RSYSLOG		:= rsyslog-$(RSYSLOG_VERSION)
 RSYSLOG_SUFFIX	:= tar.gz
-RSYSLOG_URL	:= http://rsyslog.com/files/download/rsyslog/$(RSYSLOG).$(RSYSLOG_SUFFIX)
-RSYSLOG_DIR	:= $(BUILDDIR)/$(RSYSLOG)
+RSYSLOG_URL	:= http://www.rsyslog.com/files/download/rsyslog/$(RSYSLOG).$(RSYSLOG_SUFFIX)
 RSYSLOG_SOURCE	:= $(SRCDIR)/$(RSYSLOG).$(RSYSLOG_SUFFIX)
-ifeq ($(PTXCONF_RSYSLOG_CUSTOM_CONFIG),y)
-RSYSLOG_ETC_DIR	:= $(PTXDIST_WORKSPACE)/projectroot/etc
-RSYSLOG_CONF	:= $(RSYSLOG_ETC_DIR)/$(RSYSLOG_PREFIX).conf
-RSYSLOG_INIT	:= $(RSYSLOG_ETC_DIR)/init.d/rsyslogd
-RSYSLOG_ROTATE	:= $(RSYSLOG_ETC_DIR)/log_rotation_script
-else
-RSYSLOG_CONF	:= $(BUILDDIR)/$(RSYSLOG)/$(RSYSLOG_PREFIX).conf
-endif
-
-RSYSLOG_LIB1	:= $(BUILDDIR)/$(RSYSLOG)/runtime/.libs/lmnet.so
-RSYSLOG_LIB2	:= $(BUILDDIR)/$(RSYSLOG)/plugins/imklog/.libs/imklog.so
-RSYSLOG_LIB3	:= $(BUILDDIR)/$(RSYSLOG)/plugins/imuxsock/.libs/imuxsock.so
-RSYSLOG_LIB4	:= $(BUILDDIR)/$(RSYSLOG)/runtime/.libs/lmnetstrms.so
-RSYSLOG_LIB5	:= $(BUILDDIR)/$(RSYSLOG)/.libs/lmtcpclt.so
-RSYSLOG_LIB6	:= $(BUILDDIR)/$(RSYSLOG)/plugins/immark/.libs/immark.so
-RSYSLOG_LIB7	:= $(BUILDDIR)/$(RSYSLOG)/runtime/.libs/lmnsd_ptcp.so
-RSYSLOG_LIB8	:= $(BUILDDIR)/$(RSYSLOG)/plugins/omrelp/.libs/omrelp.so
-RSYSLOG_DSTLIB	:= /usr/lib/$(RSYSLOG_PREFIX)
-
-
-# ----------------------------------------------------------------------------
-# Get
-# ----------------------------------------------------------------------------
-
-$(RSYSLOG_SOURCE):
-	@$(call targetinfo)
-	@$(call get, RSYSLOG)
-
-# ----------------------------------------------------------------------------
-# Extract
-# ----------------------------------------------------------------------------
-
-$(STATEDIR)/rsyslog.extract:
-	@$(call targetinfo)
-	@$(call clean, $(RSYSLOG_DIR))
-	@$(call extract, RSYSLOG)
-	@$(call touch, $@)
+RSYSLOG_DIR	:= $(BUILDDIR)/$(RSYSLOG)
+RSYSLOG_LICENSE	:= GPL-3.0, LGPL-3.0, Apache
+RSYSLOG_LICENSE_FILES := \
+	file://COPYING;md5=51d9635e646fb75e1b74c074f788e973 \
+	file://COPYING.LESSER;md5=cb7903f1e5c39ae838209e130dca270a \
+	file://COPYING.ASL20;md5=052f8a09206615ab07326ff8ce2d9d32
 
 # ----------------------------------------------------------------------------
 # Prepare
 # ----------------------------------------------------------------------------
-RSYSLOG_PATH	:= PATH=$(CROSS_PATH)
-RSYSLOG_ENV 	:= $(CROSS_ENV)
-
 
 #
 # autoconf
 #
-RSYSLOG_AUTOCONF := $(CROSS_AUTOCONF_USR) --sbindir=/sbin --enable-relp
+RSYSLOG_CONF_TOOL	:= autoconf
+RSYSLOG_CONF_OPT	:= \
+	$(CROSS_AUTOCONF_USR) \
+	$(GLOBAL_LARGE_FILE_OPTION) \
+	--$(call ptx/endis, PTXCONF_RSYSLOG_REGEXP)-regexp \
+	--disable-gssapi-krb5 \
+	--$(call ptx/endis, PTXCONF_RSYSLOG_IMKLOG)-klog \
+	--enable-kmsg \
+	--$(call ptx/endis, PTXCONF_RSYSLOG_SYSTEMD)-imjournal \
+	--$(call ptx/endis, PTXCONF_RSYSLOG_INET)-inet \
+	--disable-jemalloc \
+	--enable-unlimited-select \
+	--disable-debug \
+	--disable-rtinst \
+	--disable-debugless \
+	--disable-valgrind \
+	--disable-memcheck \
+	--disable-diagtools \
+	--disable-usertools \
+	--disable-mysql \
+	--disable-pgsql \
+	--disable-libdbi \
+	--disable-snmp \
+	--disable-uuid \
+	--disable-elasticsearch \
+	--disable-gnutls \
+	--disable-libgcrypt \
+	--enable-rsyslogrt \
+	--enable-rsyslogd \
+	--disable-mysql-tests \
+	--disable-mail \
+	--$(call ptx/endis, PTXCONF_RSYSLOG_IMDIAG)-imdiag \
+	--disable-mmnormalize \
+	--disable-mmjsonparse \
+	--disable-mmaudit \
+	--disable-mmanon \
+	--disable-mmutf8fix \
+	--disable-mmcount \
+	--disable-mmsequence \
+	--disable-mmfields \
+	--disable-mmpstrucdata \
+	--disable-mmrfc5424addhmac \
+	--$(call ptx/endis, PTXCONF_RSYSLOG_RELP)-relp \
+	--disable-guardtime \
+	--disable-liblogging-stdlog \
+	--disable-rfc3195 \
+	--disable-testbench \
+	--$(call ptx/endis, PTXCONF_RSYSLOG_IMFILE)-imfile \
+	--disable-imsolaris \
+	--$(call ptx/endis, PTXCONF_RSYSLOG_IMPTCP)-imptcp \
+	--$(call ptx/endis, PTXCONF_RSYSLOG_IMPSTATS)-impstats \
+	--$(call ptx/endis, PTXCONF_RSYSLOG_OMPROG)-omprog \
+	--$(call ptx/endis, PTXCONF_RSYSLOG_OMUDPSPOOF)-omudpspoof \
+	--$(call ptx/endis, PTXCONF_RSYSLOG_OMSTDOUT)-omstdout \
+	--$(call ptx/endis, PTXCONF_RSYSLOG_SYSTEMD)-omjournal \
+	--$(call ptx/endis, PTXCONF_RSYSLOG_PMLASTMSG)-pmlastmsg \
+	--disable-pmcisconames \
+	--disable-pmciscoios \
+	--disable-pmaixforwardedfrom \
+	--disable-pmsnare \
+	--disable-omruleset \
+	--$(call ptx/endis, PTXCONF_RSYSLOG_OMUXSOCK)-omuxsock \
+	--disable-mmsnmptrapd \
+	--disable-omhdfs \
+	--disable-omkafka \
+	--disable-ommongodb \
+	--disable-imzmq3 \
+	--disable-imczmq \
+	--disable-omzmq3 \
+	--disable-omczmq \
+	--disable-omrabbitmq \
+	--disable-omhiredis \
+	--disable-generate-man-pages
 
-$(STATEDIR)/rsyslog.prepare:
-	@$(call targetinfo, $@)
-	cd $(RSYSLOG_DIR) && \
-		$(RSYSLOG_PATH) $(RSYSLOG_ENV) \
-		./configure $(RSYSLOG_AUTOCONF)
-	@$(call touch, $@)
+ifdef PTXCONF_RSYSLOG_SYSTEMD_UNIT
+RSYSLOG_CONF_OPT += --with-systemdsystemunitdir=/lib/systemd/system
+else
+RSYSLOG_CONF_OPT += --without-systemdsystemunitdir
+endif
 
-# ----------------------------------------------------------------------------
-# Compile
-# ----------------------------------------------------------------------------
-
-$(STATEDIR)/rsyslog.compile:
-	@$(call targetinfo, $@)
-	$(RSYSLOG_PATH) $(RSYSLOG_ENV) $(MAKE) -C $(RSYSLOG_DIR)
-	@$(call touch, $@)
-
-# ----------------------------------------------------------------------------
-# Install
-# ----------------------------------------------------------------------------
-
-$(STATEDIR)/rsyslog.install:
-	@$(call targetinfo, $@)
-	@$(call touch, $@)
+RSYSLOG_PLUGINS-$(PTXCONF_RSYSLOG_IMDIAG)	+= imdiag
+RSYSLOG_PLUGINS-$(PTXCONF_RSYSLOG_IMFILE)	+= imfile
+RSYSLOG_PLUGINS-$(PTXCONF_RSYSLOG_IMKLOG)	+= imklog
+RSYSLOG_PLUGINS-$(PTXCONF_RSYSLOG_SYSTEMD)	+= imjournal
+RSYSLOG_PLUGINS-$(PTXCONF_RSYSLOG_IMMARK)	+= immark
+RSYSLOG_PLUGINS-$(PTXCONF_RSYSLOG_IMPSTATS)	+= impstats
+RSYSLOG_PLUGINS-$(PTXCONF_RSYSLOG_IMPTCP)	+= imptcp
+RSYSLOG_PLUGINS-$(PTXCONF_RSYSLOG_IMTCP)	+= imtcp
+RSYSLOG_PLUGINS-$(PTXCONF_RSYSLOG_IMUDP)	+= imudp
+RSYSLOG_PLUGINS-$(PTXCONF_RSYSLOG_IMUXSOCK)	+= imuxsock
+RSYSLOG_PLUGINS-$(PTXCONF_RSYSLOG_INET)		+= lmnet
+RSYSLOG_PLUGINS-$(PTXCONF_RSYSLOG_INET)		+= lmnetstrms
+RSYSLOG_PLUGINS-$(PTXCONF_RSYSLOG_INET)		+= lmnsd_ptcp
+RSYSLOG_PLUGINS-$(PTXCONF_RSYSLOG_REGEXP)	+= lmregexp
+RSYSLOG_PLUGINS-$(PTXCONF_RSYSLOG_INET)		+= lmstrmsrv
+RSYSLOG_PLUGINS-$(PTXCONF_RSYSLOG_INET)		+= lmtcpclt
+RSYSLOG_PLUGINS-$(PTXCONF_RSYSLOG_INET)		+= lmtcpsrv
+RSYSLOG_PLUGINS-y				+= lmzlibw
+RSYSLOG_PLUGINS-$(PTXCONF_RSYSLOG_OMPROG)	+= omprog
+RSYSLOG_PLUGINS-$(PTXCONF_RSYSLOG_OMSTDOUT)	+= omstdout
+RSYSLOG_PLUGINS-$(PTXCONF_RSYSLOG_SYSTEMD)	+= omjournal
+RSYSLOG_PLUGINS-$(PTXCONF_RSYSLOG_OMUDPSPOOF)	+= omudpspoof
+RSYSLOG_PLUGINS-$(PTXCONF_RSYSLOG_OMUXSOCK)	+= omuxsock
+RSYSLOG_PLUGINS-$(PTXCONF_RSYSLOG_PMLASTMSG)	+= pmlastmsg
+RSYSLOG_PLUGINS-$(PTXCONF_RSYSLOG_IMRELP)	+= imrelp
+RSYSLOG_PLUGINS-$(PTXCONF_RSYSLOG_OMRELP)	+= omrelp
 
 # ----------------------------------------------------------------------------
 # Target-Install
 # ----------------------------------------------------------------------------
 
 $(STATEDIR)/rsyslog.targetinstall:
-	@$(call targetinfo, $@)
+	@$(call targetinfo)
 
 	@$(call install_init, rsyslog)
-	@$(call install_fixup, rsyslog,PACKAGE,rsyslog)
 	@$(call install_fixup, rsyslog,PRIORITY,optional)
-	@$(call install_fixup, rsyslog,VERSION,$(RSYSLOG_VERSION))
 	@$(call install_fixup, rsyslog,SECTION,base)
-	@$(call install_fixup, rsyslog,AUTHOR,"Rainer Gerhards")
-	@$(call install_fixup, rsyslog,DEPENDS,)
+	@$(call install_fixup, rsyslog,AUTHOR,"Michael Olbrich <m.olbrich@pengutronix.de>")
+	@$(call install_fixup, rsyslog,DESCRIPTION,missing)
 
-	@$(call install_copy, rsyslog, 0, 0, 0755, \
-		$(RSYSLOG_DIR)/tools/rsyslogd, \
-		/usr/bin/rsyslogd);
+	@$(call install_copy, rsyslog, 0, 0, 0755, -, /usr/sbin/rsyslogd)
 
-	@$(call install_copy, rsyslog, 0, 0, 0644, \
-		$(RSYSLOG_CONF), \
-		/etc/rsyslog.conf.default);
+	@$(call install_alternative, rsyslog, 0, 0, 0644, /etc/rsyslog.conf)
 
-	@$(call install_copy, rsyslog, 0, 0, 0755, \
-		$(RSYSLOG_LIB1), \
-		$(RSYSLOG_DSTLIB)/lmnet.so);
-
-	@$(call install_copy, rsyslog, 0, 0, 0755, \
-		$(RSYSLOG_LIB2), \
-		$(RSYSLOG_DSTLIB)/imklog.so);
-
-	@$(call install_copy, rsyslog, 0, 0, 0755, \
-		$(RSYSLOG_LIB3), \
-		$(RSYSLOG_DSTLIB)/imuxsock.so);
-
-	@$(call install_copy, rsyslog, 0, 0, 0755, \
-		$(RSYSLOG_LIB4), \
-		$(RSYSLOG_DSTLIB)/lmnetstrms.so);
-
-	@$(call install_copy, rsyslog, 0, 0, 0755, \
-		$(RSYSLOG_LIB5), \
-		$(RSYSLOG_DSTLIB)/lmtcpclt.so);
-
-	@$(call install_copy, rsyslog, 0, 0, 0755, \
-		$(RSYSLOG_LIB6), \
-		$(RSYSLOG_DSTLIB)/immark.so);
-
-	@$(call install_copy, rsyslog, 0, 0, 0755, \
-		$(RSYSLOG_LIB7), \
-		$(RSYSLOG_DSTLIB)/lmnsd_ptcp.so);
-
-	@$(call install_copy, rsyslog, 0, 0, 0755, \
-		$(RSYSLOG_LIB8), \
-		$(RSYSLOG_DSTLIB)/omrelp.so);
-
-ifeq ($(PTXCONF_RSYSLOG_CUSTOM_CONFIG),y)
-	@$(call install_copy, rsyslog, 0, 0, 0755, \
-		$(RSYSLOG_INIT), \
-		/etc/init.d/rsyslogd);
-
-ifneq ($(PTXCONF_RSYSLOG__RC_D_LINK),"")
-	@$(call install_link, rsyslog, \
-		../init.d/rsyslogd, \
-		/etc/rc.d/$(PTXCONF_RSYSLOG__RC_D_LINK))
+ifdef PTXCONF_RSYSLOG_SYSTEMD_UNIT
+	@$(call install_copy, rsyslog, 0, 0, 0644, -, \
+		/lib/systemd/system/rsyslog.service)
+	@$(call install_link, rsyslog, ../rsyslog.service, \
+		/lib/systemd/system/multi-user.target.wants/rsyslog.service)
+	@$(call install_link, rsyslog, rsyslog.service, \
+		/lib/systemd/system/syslog.service)
 endif
 
-	@$(call install_copy, rsyslog, 0, 0, 0755, \
-		$(RSYSLOG_ROTATE), \
-		/etc/log_rotation_script);
-endif
+	@for plugin in $(RSYSLOG_PLUGINS-y); do \
+		$(call install_copy, rsyslog, 0, 0, 0644, -, \
+			/usr/lib/rsyslog/$$plugin.so); \
+	done
 
 	@$(call install_finish, rsyslog)
-	@$(call touch, $@)
 
-# ----------------------------------------------------------------------------
-# Clean
-# ----------------------------------------------------------------------------
-
-rsyslog_clean:
-	rm -rf $(STATEDIR)/rsyslog.*
-	rm -rf $(PKGDIR)/rsyslog_*
-	rm -rf $(RSYSLOG_DIR)
+	@$(call touch)
 
 # vim: syntax=make

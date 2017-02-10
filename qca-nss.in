@@ -1,7 +1,10 @@
+## SECTION=qti_oss_platform
+
 config QCA_NSS
-   bool
-   select KERNEL
-   default n
-   prompt "QCA NSS Driver set "
-   help
+	bool
+	select KERNEL
+	select KERNEL_HEADER
+	default n
+	prompt "QCA NSS Driver set "
+	help
 	  QCA NSS Drivers
