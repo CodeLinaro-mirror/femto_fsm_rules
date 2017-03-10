@@ -20,10 +20,7 @@ STRONGSWAN_FSM_URL	:= lndir://$(STRONGSWAN_FSM_SRCDIR)
 STRONGSWAN_FSM_DIR	:= $(BUILDDIR)/$(STRONGSWAN_FSM)
 
 STRONGSWAN_FSM_PATH := PATH=$(CROSS_PATH)
-STRONGSWAN_FSM_ENV  := \
-	$(CROSS_ENV) \
-	CPPFLAGS="-isystem $(KERNEL_HEADERS_INCLUDE_DIR)/qca $(CROSS_CPPFLAGS)"
-
+STRONGSWAN_FSM_CONF_ENV := $(CROSS_ENV)
 # ----------------------------------------------------------------------------
 # Extract
 # ----------------------------------------------------------------------------
@@ -31,13 +28,13 @@ STRONGSWAN_FSM_ENV  := \
 $(STATEDIR)/strongswan-fsm.extract.post: $(STATEDIR)/autogen-tools
 	@$(call targetinfo)
 	cd $(STRONGSWAN_FSM_DIR) && \
-		$(STRONGSWAN_FSM_PATH) $(STRONGSWAN_FSM_ENV) sh autogen.sh
+		$(STRONGSWAN_FSM_PATH) $(STRONGSWAN_FSM_CONF_ENV) sh autogen.sh
 	@$(call touch)
 
 # ----------------------------------------------------------------------------
 # Prepare
 # ----------------------------------------------------------------------------
-STRONGSWAN_FSM_CONF_TOOL	:= autoconf
+STRONGSWAN_FSM_CONF_TOOL := autoconf
 STRONGSWAN_FSM_CONF_OPT	:= \
 	$(CROSS_AUTOCONF_USR) \
 	--$(call ptx/endis, PTXCONF_STRONGSWAN_FSM_GMP)-gmp \
@@ -49,6 +46,15 @@ STRONGSWAN_FSM_CONF_OPT	:= \
 	--$(call ptx/disen, PTXCONF_STRONGSWAN_FSM_ENABLE)-kernel-netlink \
 	--$(call ptx/endis, PTXCONF_STRONGSWAN_FSM_GCM)-gcm \
 	--$(call ptx/disen, PTXCONF_STRONGSWAN_FSM_ENABLE)-updown
+
+# ----------------------------------------------------------------------------
+# Compile
+# ----------------------------------------------------------------------------
+STRONGSWAN_FSM_MAKE_PAR := YES
+STRONGSWAN_FSM_MAKE_ENV := \
+	$(CROSS_ENV) \
+	pkg_cppflags="-isystem $(KERNEL_HEADERS_INCLUDE_DIR)/qca $(CROSS_CPPFLAGS)" \
+	pkg_cflags="-isystem $(KERNEL_HEADERS_INCLUDE_DIR)/qca $(CROSS_CFLAGS)"
 
 # ----------------------------------------------------------------------------
 # Target-Install
