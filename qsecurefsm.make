@@ -15,7 +15,7 @@ QSECUREFSM_URL		:= file://$(QSECUREFSM_SRCDIR)
 QSECUREFSM_DIR		:= $(BUILDDIR)/$(QSECUREFSM)
 QSECUREFSM_LIBVER	:= $(QSECUREFSM_VERSION)
 QSECUREFSM_LIBMAJOR	:= $(basename $(basename $(QSECUREFSM_LIBVER)))
-QSECUREFSM_MAKESDIR    := $(QSECUREFSM_SRCDIR)/../../target/common/rules/common-makes
+QSECUREFSM_MAKESDIR    := $(PTXDIST_WORKSPACE)/../target/common/rules/common-makes
 
 # ----------------------------------------------------------------------------
 # Get
