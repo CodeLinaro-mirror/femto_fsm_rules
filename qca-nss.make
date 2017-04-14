@@ -35,7 +35,7 @@ QCA_NSS_MODULES_DIRS := \
 QCA_NSS_INCLUDE_DIRS := \
 	qca-nss-gmac/ipq806x/exports \
 	qca-nss-drv/exports \
-	qca-nss-crypto/include \
+	qca-nss-crypto/v1.0/include \
 	qca-nss-clients/netlink/include
 
 # Define a newline character
