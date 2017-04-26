@@ -7,7 +7,7 @@
 #
 
 
-PLATFORM_SUBTYPE_SPACED := $(shell printf '%-15s' '$(PLATFORM_SUBTYPE)')
+PLATFORM_SUBTYPE_SPACED := $(shell printf '%-25s' '$(PTXCONF_PLATFORM)')
 
 #
 # targetinfo
