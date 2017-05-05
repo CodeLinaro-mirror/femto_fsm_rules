@@ -48,10 +48,12 @@ HOST_BOOST_JAM   := \
 	toolset=gcc \
 	target-os=linux
 
-HOST_JAM_MAKE_OPT     := \
-	$(if $(shell test $(BOOST_NJOBS) -le 64 && echo 1),-j$(BOOST_NJOBS),-j64) \
-	$(PTXDIST_LOADMFLAGS_INTERN) \
-	stage
+HOST_JAM_PAR := \
+	$(filter -j%,$(if $(PTXDIST_PARALLELMFLAGS),\
+		$(PTXDIST_PARALLELMFLAGS),$(PARALLELMFLAGS)))
+HOST_JAM_MAKE_OPT := \
+	$(if $(shell test $(subst -j,,$(HOST_JAM_PAR)) -le 64 && echo 1),\
+		$(HOST_JAM_PAR),-j64) stage
 
 HOST_JAM_INSTALL_OPT  := \
 	install
