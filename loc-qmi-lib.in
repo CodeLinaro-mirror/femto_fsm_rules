@@ -1,0 +1,9 @@
+## SECTION=qti_oss_platform
+
+config LOC_QMI_LIB
+    bool
+    default n
+    prompt "LOC QMI LIB"
+    select QMI_FRAMEWORK
+    help
+      Creates Location QMI library

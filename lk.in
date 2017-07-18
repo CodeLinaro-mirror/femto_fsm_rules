@@ -1,0 +1,7 @@
+## SECTION=bootloader
+
+config LK
+	bool
+	prompt "LK Bootloader"
+	help
+	  (L)ittle (K)ernel based Android bootloader
