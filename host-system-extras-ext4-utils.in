@@ -1,9 +1,13 @@
 ## SECTION=hosttools_platform
 
 config HOST_SYSTEM_EXTRAS_EXT4_UTILS
-    bool
-    select HOST_LIBSELINUX
-    select HOST_ZLIB
-    select HOST_SYSTEM_CORE_LIBSPARSE
-    default n
-    prompt "System extras ext4 utils"
+	bool
+	select HOST_LIBSELINUX
+	select HOST_ZLIB
+	select HOST_SYSTEM_CORE_LIBSPARSE
+	default n
+	prompt "System extras ext4 utils"
+	help
+	  Builds extras ext4 host utils
+
+# vim: syntax=kconfig

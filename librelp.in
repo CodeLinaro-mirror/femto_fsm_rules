@@ -7,3 +7,5 @@ config LIBRELP
 	prompt "librelp"
 	help
 	  LibRelp library for rsyslog reliable transport http://www.librelp.com
+
+# vim: syntax=kconfig

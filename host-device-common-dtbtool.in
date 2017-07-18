@@ -7,3 +7,4 @@ config HOST_DEVICE_COMMON_DTBTOOL
     help
       Creates dtbtool
 
+# vim: syntax=kconfig

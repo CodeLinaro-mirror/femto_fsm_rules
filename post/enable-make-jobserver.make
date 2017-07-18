@@ -1,4 +1,3 @@
-#!/usr/bin/make
 #
 # -*- makefile -*-
 #
@@ -13,3 +12,4 @@
 #
 export MAKEFLAGS
 
+# vim: syntax=make

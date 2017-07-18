@@ -6,3 +6,5 @@ config SYSTEM_CORE_SIMG2IMG
 	select ZLIB
 	help
 	  A tool to convart Sparse Image to RAW Image.
+
+# vim: syntax=kconfig

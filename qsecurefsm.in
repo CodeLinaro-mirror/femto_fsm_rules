@@ -14,3 +14,5 @@ config QSECURE_IKE_TEST_APP
 	prompt "IKE qsecurefsm API test App"
 	help
 	  Build and install secure IKE key mgmt tests
+
+# vim: syntax=kconfig

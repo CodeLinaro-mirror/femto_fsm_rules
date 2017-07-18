@@ -8,3 +8,5 @@ config QCA_NSS
 	prompt "QCA NSS Driver set "
 	help
 	  QCA NSS Drivers
+
+# vim: syntax=kconfig

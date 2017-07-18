@@ -60,3 +60,5 @@ $(STATEDIR)/iperf-204.targetinstall:
 	@$(call install_finish, iperf-204)
 
 	@$(call touch)
+
+# vim: syntax=make

@@ -1,6 +1,10 @@
 ## SECTION=hosttools_platform
 
 config HOST_SYSTEM_CORE_LIBMINCRYPT
-    bool
-    default n
-    prompt "System core libmincrypt"
+	bool
+	default n
+	prompt "System core libmincrypt"
+	help
+	  Build libmincrypt host lib
+
+# vim: syntax=kconfig

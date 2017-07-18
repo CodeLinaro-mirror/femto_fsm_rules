@@ -7,3 +7,5 @@ config SIPCALC
 	help
 	  Sipcalc is an "advanced" console based ip subnet calculator.
 	  It supports both IPv4 & IPv6.
+
+# vim: syntax=kconfig

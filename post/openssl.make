@@ -1,4 +1,3 @@
-#!/usr/bin/make
 #
 # -*-makefile-*-
 #
@@ -21,3 +20,4 @@
 
 OPENSSL_MAKE_PAR := NO
 
+# vim: syntax=make

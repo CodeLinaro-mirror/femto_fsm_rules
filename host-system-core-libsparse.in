@@ -1,8 +1,11 @@
 ## SECTION=hosttools_platform
 
 config HOST_SYSTEM_CORE_LIBSPARSE
-    bool
-    default n
-    select HOST_ZLIB
-    prompt "System core libsparse"
+	bool
+	default n
+	select HOST_ZLIB
+	prompt "System core libsparse"
+	help
+	  Build libsparse host lib
 
+# vim: syntax=kconfig

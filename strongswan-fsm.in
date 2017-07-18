@@ -78,3 +78,5 @@ config STRONGSWAN_FSM_SWANCTL
 	  Enables the swanctl strongswan utility, which uses the libvici
 	  interface to communicate to the strongswan daemon.
 endif
+
+# vim: syntax=kconfig

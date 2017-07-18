@@ -1,4 +1,3 @@
-#!/usr/bin/make
 #
 # -*-makefile-*-
 #
@@ -44,11 +43,10 @@ $(STATEDIR)/kernel.extract:
 # Prepare
 # ----------------------------------------------------------------------------
 
-KERNEL_PATH := PATH=$(CROSS_PATH)
-KERNEL_ENV  := \
-	KCONFIG_NOTIMESTAMP=1
+KERNEL_PATH = PATH=$(CROSS_PATH)
+KERNEL_MAKE_ENV := KCONFIG_NOTIMESTAMP=1
 
-KERNEL_MAKEVARS := \
+KERNEL_MAKE_OPT = \
 	$(PARALLELMFLAGS) \
 	V=$(PTXDIST_VERBOSE) \
 	ARCH=$(PTXCONF_KERNEL_ARCH_STRING) \
@@ -59,7 +57,7 @@ KERNEL_MAKEVARS := \
 	$(call remove_quotes,$(PTXCONF_KERNEL_EXTRA_MAKEVARS))
 
 ifdef PTXCONF_KERNEL_MODULES_INSTALL
-KERNEL_MAKEVARS += \
+KERNEL_MAKE_OPT += \
 	DEPMOD=$(PTXCONF_SYSROOT_HOST)/sbin/depmod
 endif
 
@@ -69,7 +67,8 @@ endif
 KERNEL_IMAGE := $(call remove_quotes, $(PTXCONF_KERNEL_IMAGE))
 
 # these are sane default
-KERNEL_IMAGE_PATH_y := $(KERNEL_DIR)/arch/$(PTXCONF_KERNEL_ARCH_STRING)/boot/$(KERNEL_IMAGE)
+KERNEL_IMAGE_PATH_y := \
+	$(KERNEL_DIR)/arch/$(PTXCONF_KERNEL_ARCH_STRING)/boot/$(KERNEL_IMAGE)
 
 # vmlinux is special
 KERNEL_IMAGE_PATH_$(PTXCONF_KERNEL_IMAGE_VMLINUX) := $(KERNEL_DIR)/vmlinux
@@ -91,13 +90,10 @@ endif
 
 $(STATEDIR)/kernel.prepare: $(KERNEL_CONFIG)
 	@$(call targetinfo)
-
 	@echo "Using kernel config file: $(KERNEL_CONFIG)"
-	@+cd $(KERNEL_SRCDIR) && $(KERNEL_PATH) $(KERNEL_ENV) $(MAKE) \
-		$(KERNEL_MAKEVARS) $(notdir $(KERNEL_CONFIG))
-
+	@+cd $(KERNEL_SRCDIR) && $(KERNEL_PATH) $(KERNEL_MAKE_ENV) $(MAKE) \
+		$(KERNEL_MAKE_OPT) $(notdir $(KERNEL_CONFIG))
 	@$(call ptx/oldconfig, KERNEL)
-
 	@$(call touch)
 
 # ----------------------------------------------------------------------------
@@ -106,8 +102,8 @@ $(STATEDIR)/kernel.prepare: $(KERNEL_CONFIG)
 
 $(STATEDIR)/kernel.tags:
 	@$(call targetinfo)
-	@+cd $(KERNEL_SRCDIR) && $(KERNEL_PATH) $(KERNEL_ENV) $(MAKE) \
-		$(KERNEL_MAKEVARS) tags TAGS cscope
+	@+cd $(KERNEL_SRCDIR) && $(KERNEL_PATH) $(KERNEL_MAKE_ENV) $(MAKE) \
+		$(KERNEL_MAKE_OPT) tags TAGS cscope
 	@$(call touch)
 
 # ----------------------------------------------------------------------------
@@ -120,13 +116,10 @@ endif
 
 $(STATEDIR)/kernel.compile:
 	@$(call targetinfo)
-
-	@+cd $(KERNEL_SRCDIR) && $(KERNEL_PATH) $(KERNEL_ENV) $(MAKE) \
-		$(KERNEL_MAKEVARS) $(KERNEL_DTBS)
-
-	@+cd $(KERNEL_SRCDIR) && $(KERNEL_PATH) $(KERNEL_ENV) $(MAKE) \
-		$(KERNEL_MAKEVARS) $(KERNEL_IMAGE) $(PTXCONF_KERNEL_MODULES_BUILD)
-
+	@+cd $(KERNEL_SRCDIR) && $(KERNEL_PATH) $(KERNEL_MAKE_ENV) $(MAKE) \
+		$(KERNEL_MAKE_OPT) $(KERNEL_DTBS)
+	@+cd $(KERNEL_SRCDIR) && $(KERNEL_PATH) $(KERNEL_MAKE_ENV) $(MAKE) \
+		$(KERNEL_MAKE_OPT) $(KERNEL_IMAGE) $(PTXCONF_KERNEL_MODULES_BUILD)
 	@$(call touch)
 
 # ----------------------------------------------------------------------------
@@ -135,17 +128,14 @@ $(STATEDIR)/kernel.compile:
 
 $(STATEDIR)/kernel.install:
 	@$(call targetinfo)
-
-	@rm -rf $(KERNEL_PKGDIR) && mkdir -p $(KERNEL_PKGDIR)
+	@rm -rf $(KERNEL_PKGDIR) && install -v -m0755 -d $(KERNEL_PKGDIR)/bin/dtc
 ifdef PTXCONF_KERNEL_MODULES_INSTALL
-	@cd $(KERNEL_SRCDIR) && $(KERNEL_PATH) $(KERNEL_ENV) $(MAKE) \
-		$(KERNEL_MAKEVARS) modules_install
+	@cd $(KERNEL_SRCDIR) && $(KERNEL_PATH) $(KERNEL_MAKE_ENV) $(MAKE) \
+		$(KERNEL_MAKE_OPT) modules_install
 endif
-
 ifdef PTXCONF_KERNEL_DTC
-	@install -m 755 "$(KERNEL_SRCDIR)/scripts/dtc/dtc" "$(PTXCONF_SYSROOT_HOST)/bin/dtc"
+	@install -v -m0755 $(KERNEL_SRCDIR)/scripts/dtc/dtc $(KERNEL_PKGDIR)/bin/dtc/
 endif
-
 	@$(call touch)
 
 
@@ -155,31 +145,26 @@ endif
 
 $(STATEDIR)/kernel.targetinstall:
 	@$(call targetinfo)
-
 # delete the kernel image, it might be out-of-date
 	@rm -f $(IMAGEDIR)/linuximage
-
 ifdef PTXCONF_KERNEL_XPKG
 	@$(call install_init,  kernel)
 	@$(call install_fixup, kernel, PRIORITY,optional)
 	@$(call install_fixup, kernel, SECTION,base)
 	@$(call install_fixup, kernel, AUTHOR,"Robert Schwebel <r.schwebel@pengutronix.de>")
 	@$(call install_fixup, kernel, DESCRIPTION,missing)
-
 	@$(call install_copy, kernel, 0, 0, 0755, /boot);
-
 ifdef PTXCONF_KERNEL_INSTALL
-	@$(call install_copy, kernel, 0, 0, 0644, $(KERNEL_IMAGE_PATH_y), /boot/$(KERNEL_IMAGE), n)
+	@$(call install_copy, kernel, 0, 0, 0644, $(KERNEL_IMAGE_PATH_y), \
+		/boot/$(KERNEL_IMAGE), n)
 endif
-
 # install the ELF kernel image for debugging purpose
 ifdef PTXCONF_KERNEL_VMLINUX
-	@$(call install_copy, kernel, 0, 0, 0644, $(KERNEL_DIR)/vmlinux, /boot/vmlinux, n)
+	@$(call install_copy, kernel, 0, 0, 0644, $(KERNEL_DIR)/vmlinux, \
+		/boot/vmlinux, n)
 endif
-
 	@$(call install_finish, kernel)
 endif
-
 	@$(call touch)
 
 
@@ -196,20 +181,16 @@ endif
 
 $(STATEDIR)/kernel.targetinstall.post:
 	@$(call targetinfo)
-
 ifdef PTXCONF_KERNEL_MODULES_INSTALL
 	@$(call install_init,  kernel-modules)
 	@$(call install_fixup, kernel-modules, PRIORITY,optional)
 	@$(call install_fixup, kernel-modules, SECTION,base)
 	@$(call install_fixup, kernel-modules, AUTHOR,"Robert Schwebel <r.schwebel@pengutronix.de>")
 	@$(call install_fixup, kernel-modules, DESCRIPTION,missing)
-
 	@$(call install_glob, kernel-modules, 0, 0, -, /lib/modules, *.ko,, k)
 	@$(call install_glob, kernel-modules, 0, 0, -, /lib/modules,, *.ko */build */source, n)
-
 	@$(call install_finish, kernel-modules)
 endif
-
 	@$(call touch)
 
 
@@ -219,15 +200,12 @@ endif
 
 kernel_oldconfig kernel_menuconfig kernel_nconfig: $(STATEDIR)/kernel.extract
 ifdef PTXCONF_KERNEL_SAVEDEFCONFIG
-	@+cd $(KERNEL_SRCDIR) && $(KERNEL_PATH) $(KERNEL_ENV) $(MAKE) \
-		$(KERNEL_MAKEVARS) $(notdir $(KERNEL_CONFIG))
-
-	@+cd $(KERNEL_SRCDIR) && $(KERNEL_PATH) $(KERNEL_ENV) $(MAKE) \
-		$(KERNEL_MAKEVARS) $(subst kernel_,,$@)
-
-	@+cd $(KERNEL_SRCDIR) &&  $(KERNEL_PATH) $(KERNEL_ENV) $(MAKE) \
-		$(KERNEL_MAKEVARS) savedefconfig
-
+	@+cd $(KERNEL_SRCDIR) && $(KERNEL_PATH) $(KERNEL_MAKE_ENV) $(MAKE) \
+		$(KERNEL_MAKE_OPT) $(notdir $(KERNEL_CONFIG))
+	@+cd $(KERNEL_SRCDIR) && $(KERNEL_PATH) $(KERNEL_MAKE_ENV) $(MAKE) \
+		$(KERNEL_MAKE_OPT) $(subst kernel_,,$@)
+	@+cd $(KERNEL_SRCDIR) &&  $(KERNEL_PATH) $(KERNEL_MAKE_ENV) $(MAKE) \
+		$(KERNEL_MAKE_OPT) savedefconfig
 	@if cmp -s $(KERNEL_DIR)/defconfig $(KERNEL_CONFIG); then \
 		echo "kernel configuration unchanged"; \
 	else \
@@ -237,10 +215,9 @@ else
 	@if [ -e $(KERNEL_CONFIG) ]; then \
 		cp $(KERNEL_CONFIG) $(KERNEL_DIR)/.config; \
 	fi
-
 	@+cd $(KERNEL_SRCDIR) && \
-		$(KERNEL_PATH) $(KERNEL_ENV) $(MAKE) $(KERNEL_MAKEVARS) $(subst kernel_,,$@)
-
+		$(KERNEL_PATH) $(KERNEL_MAKE_ENV) $(MAKE) $(KERNEL_MAKE_OPT) \
+		$(subst kernel_,,$@)
 	@if cmp -s $(KERNEL_DIR)/.config $(KERNEL_CONFIG); then \
 		echo "kernel configuration unchanged"; \
 	else \

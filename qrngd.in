@@ -1,12 +1,18 @@
 ## SECTION=qti_oss_platform
 
 config QRNGD
-    bool
-    default n
-    prompt "Random Number Generator Daemon"
+	bool
+	default n
+	prompt "Random Number Generator Daemon"
+	help
+	  Build the Random Number Generator Daemon.
 
 config QRNGD_TEST
-    bool
-    depends on QRNGD
-    default n
-    prompt "qrngd Test Program"
+	bool
+	depends on QRNGD
+	default n
+	prompt "qrngd Test Program"
+	help
+	  Build the qrngd test program
+
+# vim: syntax=kconfig

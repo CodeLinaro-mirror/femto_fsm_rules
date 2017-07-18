@@ -6,7 +6,6 @@ menuconfig HOST_BOOST
 	select HOST_BZIP2     if HOST_BOOST_IOSTREAMS
 	prompt "boost                         "
 	help
-
 	  Boost provides free peer-reviewed portable C++ source libraries.  The
 	  project emphasizes libraries that work well with the C++ Standard
 	  Library.  Boost libraries are intended to be widely useful, and usable
@@ -222,3 +221,5 @@ config HOST_BOOST_PYTHON
 	help
 	  boost python support (still broken)
 endif
+
+# vim: syntax=kconfig

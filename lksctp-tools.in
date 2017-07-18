@@ -2,9 +2,11 @@
 ## SECTION=qti_oss_platform
 
 config LKSCTP_TOOLS
-       bool
-       default n
-       prompt "lksctp-tools"
-       help
-         For details about this project see the homepage at
-               http://lksctp.sourceforge.net/
+	bool
+	default n
+	prompt "lksctp-tools"
+	help
+	  For details about this project see the homepage at
+	  http://lksctp.sourceforge.net/
+
+# vim: syntax=kconfig

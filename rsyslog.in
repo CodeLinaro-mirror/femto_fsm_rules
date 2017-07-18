@@ -118,3 +118,4 @@ config RSYSLOG_OMRELP
 
 endif
 
+# vim: syntax=kconfig

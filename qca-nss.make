@@ -1,7 +1,3 @@
-#!/usr/bin/make
-#
-# We provide this package
-#
 PACKAGES-$(PTXCONF_QCA_NSS) += qca-nss
 
 #
@@ -9,17 +5,17 @@ PACKAGES-$(PTXCONF_QCA_NSS) += qca-nss
 #
 QCA_NSS_VERSION := 1.1.3
 QCA_NSS         := qca-nss-$(QCA_NSS_VERSION)
-QCA_NSS_SRCDIR  := $(PTXDIST_WORKSPACE)/../opensource/qca
+QCA_NSS_SRCDIR  := $(PTXDIST_WORKSPACE)/opensource/qca
 QCA_NSS_URL     := lndir://$(QCA_NSS_SRCDIR)
 QCA_NSS_DIR     := $(BUILDDIR)/$(QCA_NSS)
 
 # Can not use := since KERNEL_* variables may not necessarily resolve now
 QCA_NSS_PATH = $(KERNEL_PATH)
-QCA_NSS_ENV  = $(KERNEL_ENV)
+QCA_NSS_MAKE_ENV = $(KERNEL_MAKE_ENV)
 
-QCA_NSS_MAKEVARS = \
-	$(KERNEL_MAKEVARS) \
-	-C $(KERNEL_SRCDIR) M=`pwd` \
+QCA_NSS_EXTRA_ENV = \
+	$(KERNEL_MAKE_OPT) \
+	-C $(KERNEL_SRCDIR) M=$(QCA_NSS_DIR) \
 	INSTALL_MOD_PATH=$(QCA_NSS_PKGDIR) \
 	INSTALL_MOD_DIR=qca
 
@@ -69,48 +65,35 @@ qca/headers_install = \
 # ----------------------------------------------------------------------------
 # Prepare
 # ----------------------------------------------------------------------------
+QCA_NSS_CONF_TOOL := NO
 
 $(STATEDIR)/qca-nss.prepare:
 	@$(call targetinfo)
-
 	$(foreach mod, $(QCA_NSS_MODULES_DIRS), \
 		$(call qca/fix_makefile, $(mod)) $(qca/nl))
-
 	@rm -f $(QCA_NSS_DIR)/Makefile
 	@$(foreach moddir, $(QCA_NSS_MODULES_DIRS), \
 		echo "obj-y += $(moddir)/" >> $(QCA_NSS_DIR)/Makefile $(qca/nl))
-
 	@$(foreach incdir, $(QCA_NSS_INCLUDE_DIRS), \
 		echo "subdir-ccflags-y += -I$(QCA_NSS_DIR)/$(incdir)" >> $(QCA_NSS_DIR)/Makefile $(qca/nl))
-
 	@$(call touch)
 
 # ----------------------------------------------------------------------------
 # Compile
 # ----------------------------------------------------------------------------
-$(STATEDIR)/qca-nss.compile:
-	@$(call targetinfo)
-
-	@cd $(QCA_NSS_DIR) && \
-		$(QCA_NSS_PATH) $(QCA_NSS_ENV) $(MAKE) $(QCA_NSS_MAKEVARS) \
-			modules
-
-	@$(call touch)
+QCA_NSS_MAKE_OPT = $(QCA_NSS_EXTRA_ENV) modules
 
 # ----------------------------------------------------------------------------
 # Install
 # ----------------------------------------------------------------------------
+QCA_NSS_INSTALL_OPT = $(QCA_NSS_EXTRA_ENV) modules_install
+
 $(STATEDIR)/qca-nss.install:
 	@$(call targetinfo)
-
-	@cd $(QCA_NSS_DIR) && \
-		$(QCA_NSS_PATH) $(QCA_NSS_ENV) $(MAKE) $(QCA_NSS_MAKEVARS) \
-			modules_install
-
-	@mkdir -p $(QCA_NSS_HEADERS_INSTALL_DIR)
+	@$(call world/install, QCA_NSS)
+	@install -v -m0755 -d $(QCA_NSS_HEADERS_INSTALL_DIR)
 	@$(foreach incdir, $(QCA_NSS_INCLUDE_DIRS), \
-		$(call qca/headers_install, $(incdir))  $(qca/nl))
-
+		$(call qca/headers_install, $(incdir)) $(qca/nl))
 	@$(call touch)
 
 # ----------------------------------------------------------------------------
@@ -118,7 +101,6 @@ $(STATEDIR)/qca-nss.install:
 # ----------------------------------------------------------------------------
 $(STATEDIR)/qca-nss.targetinstall:
 	@$(call targetinfo)
-
 	@$(call install_init, qca-nss)
 	@$(call install_fixup, qca-nss, PACKAGE, qca-nss)
 	@$(call install_fixup, qca-nss, PRIORITY, optional)
@@ -127,9 +109,7 @@ $(STATEDIR)/qca-nss.targetinstall:
 	@$(call install_fixup, qca-nss, AUTHOR, "")
 	@$(call install_fixup, qca-nss, DEPENDS,)
 	@$(call install_fixup, qca-nss, DESCRIPTION, missing)
-
 	@$(call install_glob, qca-nss, 0, 0, -, /lib/modules, *.ko,, k)
-
 	@$(call install_finish, qca-nss)
 	@$(call touch)
 

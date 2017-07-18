@@ -20,8 +20,8 @@ SIPCALC_LICENSE := BSD
 # Prepare
 # ----------------------------------------------------------------------------
 
-SIPCALC_PATH	:= PATH=$(CROSS_PATH)
-SIPCALC_ENV 	:= $(CROSS_ENV)
+SIPCALC_PATH = PATH=$(CROSS_PATH)
+SIPCALC_MAKE_ENV = $(CROSS_ENV)
 
 # ----------------------------------------------------------------------------
 # Target-Install
@@ -29,13 +29,14 @@ SIPCALC_ENV 	:= $(CROSS_ENV)
 
 $(STATEDIR)/sipcalc.targetinstall:
 	@$(call targetinfo)
-
 	@$(call install_init, sipcalc)
 	@$(call install_fixup, sipcalc,PRIORITY,optional)
 	@$(call install_fixup, sipcalc,SECTION,base)
 	@$(call install_fixup, sipcalc,AUTHOR,"")
 	@$(call install_fixup, sipcalc,DESCRIPTION,missing)
-	@$(call install_copy, sipcalc, 0, 0, 0755, $(SIPCALC_DIR)/src/sipcalc, /usr/bin/sipcalc)
+	@$(call install_copy, sipcalc, 0, 0, 0755, $(SIPCALC_DIR)/src/sipcalc, \
+		/usr/bin/sipcalc)
 	@$(call install_finish, sipcalc)
-
 	@$(call touch)
+
+# vim: syntax=make

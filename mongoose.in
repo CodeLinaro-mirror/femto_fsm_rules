@@ -7,4 +7,6 @@ config MONGOOSE
 	prompt "mongoose"
 	help
 	  For details about this project see the homepage at
-		http://code.google.com/p/mongoose/
+	  http://code.google.com/p/mongoose/
+
+# vim: syntax=kconfig

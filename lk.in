@@ -5,3 +5,5 @@ config LK
 	prompt "LK Bootloader"
 	help
 	  (L)ittle (K)ernel based Android bootloader
+
+# vim: syntax=kconfig
