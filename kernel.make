@@ -110,16 +110,48 @@ $(STATEDIR)/kernel.tags:
 # Compile
 # ----------------------------------------------------------------------------
 
+KERNEL_TOOL_PERF_OPTS := \
+	NO_LIBPERL=1 \
+	NO_LIBPYTHON=1 \
+	NO_NEWT=1 \
+	SLANG=1 \
+	NO_GTK2=1 \
+	DEMANGLE=1 \
+	LIBEL=1 \
+	NO_LIBUNWIND=1 \
+	BACKTRACE=1 \
+	NO_LIBNUMA=1 \
+	NO_LIBAUDIT=1 \
+	NO_LIBBIONIC=1 \
+	NO_LIBCRYPTO=1 \
+	LIBDW_DWARF_UNWIND=1 \
+	NO_PERF_READ_VDSO32=1 \
+	NO_PERF_READ_VDSOX32=1 \
+	NO_ZLIB=1 \
+	NO_LIBBABELTRACE=1 \
+	NO_LZMA=1 \
+	AUXTRACE=1 \
+	NO_LIBBPF=1 \
+	EXTRA_CFLAGS="-D_DEFAULT_SOURCE -Wno-maybe-uninitialized"
+
 ifdef PTXCONF_KERNEL_DTBS_LIST
   KERNEL_DTBS := dtbs
 endif
 
 $(STATEDIR)/kernel.compile:
 	@$(call targetinfo)
+
 	@+cd $(KERNEL_SRCDIR) && $(KERNEL_PATH) $(KERNEL_MAKE_ENV) $(MAKE) \
 		$(KERNEL_MAKE_OPT) $(KERNEL_DTBS)
+
 	@+cd $(KERNEL_SRCDIR) && $(KERNEL_PATH) $(KERNEL_MAKE_ENV) $(MAKE) \
 		$(KERNEL_MAKE_OPT) $(KERNEL_IMAGE) $(PTXCONF_KERNEL_MODULES_BUILD)
+
+ifdef PTXCONF_KERNEL_TOOL_PERF
+	@+cd $(KERNEL_SRCDIR) && $(KERNEL_PATH) $(KERNEL_MAKE_ENV) $(MAKE) \
+		$(KERNEL_MAKE_OPT) $(KERNEL_TOOL_PERF_OPTS) tools/perf
+endif
+
 	@$(call touch)
 
 # ----------------------------------------------------------------------------
@@ -145,26 +177,38 @@ endif
 
 $(STATEDIR)/kernel.targetinstall:
 	@$(call targetinfo)
+
 # delete the kernel image, it might be out-of-date
 	@rm -f $(IMAGEDIR)/linuximage
+
 ifdef PTXCONF_KERNEL_XPKG
 	@$(call install_init,  kernel)
 	@$(call install_fixup, kernel, PRIORITY,optional)
 	@$(call install_fixup, kernel, SECTION,base)
 	@$(call install_fixup, kernel, AUTHOR,"Robert Schwebel <r.schwebel@pengutronix.de>")
 	@$(call install_fixup, kernel, DESCRIPTION,missing)
+
 	@$(call install_copy, kernel, 0, 0, 0755, /boot);
+
 ifdef PTXCONF_KERNEL_INSTALL
 	@$(call install_copy, kernel, 0, 0, 0644, $(KERNEL_IMAGE_PATH_y), \
 		/boot/$(KERNEL_IMAGE), n)
 endif
+
 # install the ELF kernel image for debugging purpose
 ifdef PTXCONF_KERNEL_VMLINUX
 	@$(call install_copy, kernel, 0, 0, 0644, $(KERNEL_DIR)/vmlinux, \
 		/boot/vmlinux, n)
 endif
+
+ifdef PTXCONF_KERNEL_TOOL_PERF
+	@$(call install_copy, kernel, 0, 0, 0755, $(KERNEL_DIR)/tools/perf/perf, \
+		/usr/bin/perf)
+endif
+
 	@$(call install_finish, kernel)
 endif
+
 	@$(call touch)
 
 
