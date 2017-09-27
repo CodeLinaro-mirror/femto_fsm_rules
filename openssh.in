@@ -40,6 +40,20 @@ config OPENSSH_SSHD
 	  Install the openSSH server program (sshd) on the
 	  target
 
+config OPENSSH_SSHD_PASSWD_AUTH
+	bool "Enable Password Authentication"
+	default y
+	depends on OPENSSH_SSHD
+	help
+	  Sets PasswordAuthentication to 'yes' in sshd config
+
+config OPENSSH_SSHD_PERMIT_EMPTYPASSWD
+	bool "Permit Empty Passwords"
+	default n
+	depends on OPENSSH_SSHD_PASSWD_AUTH
+	help
+	  Sets PermitEmptyPasswords to 'yes' in sshd config
+
 config OPENSSH_SSHD_STARTSCRIPT
 	bool
 	default y

@@ -92,6 +92,10 @@ endif
 
 ifdef PTXCONF_OPENSSH_SSHD
 	@$(call install_alternative, openssh, 0, 0, 0644, /etc/ssh/sshd_config)
+	@$(call install_replace, openssh, /etc/ssh/sshd_config, @PASSWDAUTH@, \
+		$(call ptx/ifdef, PTXCONF_OPENSSH_SSHD_PASSWD_AUTH, yes, no))
+	@$(call install_replace, openssh, /etc/ssh/sshd_config, @EMPTYPASSWD@, \
+		$(call ptx/ifdef, PTXCONF_OPENSSH_SSHD_PERMIT_EMPTYPASSWD, yes, no))
 	@$(call install_copy, openssh, 0, 0, 0644, -, \
 		/etc/ssh/moduli)
 	@$(call install_copy, openssh, 0, 0, 0755, -, \
