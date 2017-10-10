@@ -1,0 +1,17 @@
+## SECTION=qti_oss_platform
+
+config SYSTEM_CORE_LIBSPARSE
+	bool
+	prompt "libsparse"
+	select ZLIB
+	help
+	  Build libsparse for target.
+
+config SYSTEM_CORE_SIMG2IMG
+	bool
+	prompt "simg2img"
+	select SYSTEM_CORE_LIBSPARSE
+	help
+	  A tool to convert Sparse Image to RAW Image.
+
+# vim: syntax=kconfig

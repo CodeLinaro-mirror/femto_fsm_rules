@@ -1,8 +1,0 @@
-## SECTION=hosttools_platform
-
-config HOST_LIBSELINUX
-	bool
-	default n
-	prompt "libselinux"
-
-# vim: syntax=kconfig

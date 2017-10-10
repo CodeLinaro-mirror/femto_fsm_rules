@@ -44,7 +44,7 @@ $(STATEDIR)/kernel.extract:
 # ----------------------------------------------------------------------------
 
 KERNEL_PATH = PATH=$(CROSS_PATH)
-KERNEL_MAKE_ENV := KCONFIG_NOTIMESTAMP=1
+KERNEL_MAKE_ENV := KCONFIG_NOTIMESTAMP=true
 
 KERNEL_MAKE_OPT = \
 	$(PARALLELMFLAGS) \
@@ -64,7 +64,7 @@ endif
 #
 # support the different kernel image formats
 #
-KERNEL_IMAGE := $(call remove_quotes, $(PTXCONF_KERNEL_IMAGE))
+KERNEL_IMAGE := $(call remove_quotes, $(PTXCONF_KERNEL_IMAGE))-dtb
 
 # these are sane default
 KERNEL_IMAGE_PATH_y := \
