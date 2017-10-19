@@ -1,0 +1,18 @@
+## SECTION=networking
+
+config SSHFS
+	bool
+	prompt "sshfs                         "
+	select GLIB
+	select FUSE
+	select FUSE__LIB
+	select FUSE__UTIL
+	select OPENSSH
+	select OPENSSH_SSH
+	select OPENSSH_SFTP
+	help
+	  This is a filesystem client implemented over the SSH File Transfer
+	  Protocol that is loosely based upon SSHFS filesystem distributed with
+	  LUFS. It uses Linux FUSE (Filesystem in Userspace) for mount operation
+	  and supports multi threading, large reads (64k), caching and reconnect
+	  on failure. For more details visit https://github.com/libfuse/sshfs.
