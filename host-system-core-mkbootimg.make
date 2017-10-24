@@ -21,6 +21,7 @@ $(STATEDIR)/host-system-core-mkbootimg.extract:
 # ----------------------------------------------------------------------------
 # Prepare
 # ----------------------------------------------------------------------------
+ifneq "$(PTXCONF_PLATFORM_FSM8998)" "y"
 MKBOOTIMG_SRC := mkbootimg.c
 MKBOOTIMG_MK := $(HOST_SYSTEM_CORE_MKBOOTIMG_DIR)/Makefile
 MKBOOTIMG_CFLAGS := \
@@ -43,6 +44,9 @@ $(STATEDIR)/host-system-core-mkbootimg.prepare:
 	@echo 'mkbootimg: $(MKBOOTIMG_SRC)' >> $(MKBOOTIMG_MK)
 	@echo '	$$(CC) $$(CFLAGS) $$(LDFLAGS) -o $$@ $$^ $$(LDLIBS)' >> $(MKBOOTIMG_MK)
 	@$(call touch)
+else
+HOST_SYSTEM_CORE_MKBOOTIMG_CONF_TOOL := NO
+endif
 
 # ----------------------------------------------------------------------------
 # Compile
@@ -50,14 +54,26 @@ $(STATEDIR)/host-system-core-mkbootimg.prepare:
 HOST_SYSTEM_CORE_MKBOOTIMG_PATH = PATH=$(HOST_PATH)
 HOST_SYSTEM_CORE_MKBOOTIMG_MAKE_ENV = $(HOST_ENV)
 
+# Nothing to compile for this target
+ifeq "$(PTXCONF_PLATFORM_FSM8998)" "y"
+$(STATEDIR)/host-system-core-mkbootimg.compile:
+	@$(call targetinfo)
+	@$(call touch)
+endif
 
 # ----------------------------------------------------------------------------
 # Install
 # ----------------------------------------------------------------------------
+ifeq "$(PTXCONF_PLATFORM_FSM8998)" "y"
+MKBOOTIMG_DIR := $(HOST_SYSTEM_CORE_MKBOOTIMG_SRCDIR)
+else
+MKBOOTIMG_DIR := $(HOST_SYSTEM_CORE_MKBOOTIMG_DIR)
+endif
+
 $(STATEDIR)/host-system-core-mkbootimg.install:
 	@$(call targetinfo)
 	@install -v -m0755 -d $(HOST_SYSTEM_CORE_MKBOOTIMG_PKGDIR)/bin
-	@install -v -m0755 $(HOST_SYSTEM_CORE_MKBOOTIMG_DIR)/mkbootimg \
+	@install -v -m0755 $(MKBOOTIMG_DIR)/mkbootimg \
 		$(HOST_SYSTEM_CORE_MKBOOTIMG_PKGDIR)/bin/
 	@$(call touch)
 
