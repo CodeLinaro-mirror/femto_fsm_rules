@@ -26,7 +26,8 @@ QCA_NSS_MODULES_DIRS := \
 	qca-nss-gmac \
 	qca-nss-drv \
 	qca-nss-crypto \
-	qca-nss-clients
+	qca-nss-clients \
+	qca-nss-ecm
 
 QCA_NSS_INCLUDE_DIRS := \
 	qca-nss-gmac/ipq806x/exports \
